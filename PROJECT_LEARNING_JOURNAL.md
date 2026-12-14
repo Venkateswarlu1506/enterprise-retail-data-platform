@@ -283,3 +283,14 @@ For every session, record:
 - Paused after fact/dimension Check 8. Check 9 (City -> DIM_CUSTOMER) was asked but not answered; it remains pending, not completed.
 - Covered classifications and concepts: CustomerName -> DIM_CUSTOMER; Quantity -> FACT_SALES (corrected); ProductCategory -> DIM_PRODUCT; SalesAmount -> FACT_SALES; OrderDate -> DateKey in FACT_SALES plus calendar attributes in DIM_DATE; Brand -> DIM_PRODUCT; OrderID -> FACT_SALES and degenerate-dimension concept; CustomerKey -> DIM_CUSTOMER PK and FACT_SALES FK.
 - Exact next action: resume with one worked SQL JOIN example using FACT_SALES and the three dimensions, then explain safe aggregation and avoiding double-counting. Avoid a long quiz; ask at most one check-in question after the worked example.
+
+
+### Worked lesson — SQL joins, aggregation and double-counting
+- Demonstrated INNER JOIN from FACT_SALES to DIM_CUSTOMER using CustomerKey.
+- Demonstrated joins from FACT_SALES to DIM_CUSTOMER, DIM_PRODUCT and DIM_DATE using their respective foreign-key/primary-key pairs.
+- Explained aliases, ON conditions and matching rows.
+- Demonstrated SUM(SalesAmount) with GROUP BY CustomerName; Ravi's two sample sales (80,000 + 15,000) total 95,000.
+- Explained grain and one-to-many join fan-out: a two-line order with 80,000 and 2,000 correctly totals 82,000 at order-line grain; joins that multiply fact rows can inflate measures.
+- Guidance: check key uniqueness/cardinality and intended aggregation grain before summing. In production, use stable customer identifiers when grouping, not names alone.
+- Learner preference: avoid repeated quizzes on a single topic. This session used a worked example without a quiz.
+- Exact next action: teach ETL vs ELT using the project's SQL Server -> ADF -> ADLS -> Snowflake -> dbt architecture.
