@@ -342,3 +342,37 @@ Architecture refinements:
 ### Next learning step
 
 Proceed to the next foundations topic: **OLTP vs OLAP**. Start with why the retail order application uses an operational database while business analysts need a separate analytical workload. Continue one concept and one learner check at a time.
+
+
+## Lesson 3 — OLTP vs OLAP (14 December 2026)
+
+### Core concepts
+
+**OLTP (Online Transaction Processing)** supports operational, day-to-day business transactions. In the retail platform, SQL Server is the operational source for orders, payments, inventory and customer transactions. Typical workloads are many small transactions with frequent INSERT/UPDATE/DELETE operations and a need for transactional consistency.
+
+**OLAP (Online Analytical Processing)** supports analytical queries and decision-making. In this platform, Snowflake is the analytical warehouse. Typical workloads include large reads, joins, aggregations and analysis across integrated datasets, often including historical data.
+
+### Why separate the workloads?
+
+Running large analytical scans and aggregations directly against a busy operational database can compete with order-entry and other transactional workloads for CPU, memory, storage I/O and concurrency. A separate analytical platform reduces that contention and provides data shaped for reporting. It does not mean OLTP can never be queried for analytics; the architecture separates workloads when scale, reliability and operational requirements justify it.
+
+### Learner answer and review
+
+Learner answer (faithfully recorded): "Operational data base OLTP is live data base where most of the real time operations are performed when we directly access the OLTP for dashboards the performance will become low. Hece we create OLAP data bases where all historical data ia loaded and we do reporting on top of it"
+
+Assessment: **Correct core understanding.** The learner correctly explained that OLTP supports live operational activity and that analytical dashboard queries can degrade operational performance, motivating a separate OLAP environment.
+
+Refinements:
+- OLTP is not simply a "live database"; it is optimized for transactional workloads such as creating orders, recording payments and updating stock.
+- OLAP is optimized for analytical workloads such as large scans, joins, aggregations and trend analysis.
+- OLAP commonly stores integrated historical data, but historical data alone does not define OLAP. An OLAP system may also contain recent or near-real-time data; its defining purpose is analytical querying.
+- Workload separation reduces contention for compute, memory, storage I/O and concurrency, but the degree of isolation depends on the architecture.
+- OLTP systems often use normalized relational models; analytical warehouses commonly use dimensional models such as facts and dimensions.
+
+### Interview-ready answer
+
+"OLTP systems such as SQL Server support day-to-day retail transactions—placing orders, updating order status, recording payments and changing inventory. They are optimized for many small, concurrent transactions. OLAP systems such as Snowflake support analytical workloads—large reads, joins and aggregations across integrated data for reporting and business decisions. Separating these workloads prevents heavy analytical queries from competing unnecessarily with operational transactions and allows the analytical data to be modeled for reporting."
+
+### Next learning step
+
+Compare OLTP and OLAP using their workload patterns, data models, query shapes and examples. Then introduce why analytical warehouses often use fact and dimension tables.
