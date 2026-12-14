@@ -593,3 +593,11 @@ Question: Where should SalesAmount (money for a particular order line) be stored
 Learner answer: In the fact table rather than the product dimension, because it is a quantitative value associated with a particular order line. Learner used the phrase "batch tables"; corrected terminology is "fact table."
 Assessment: Correct. SalesAmount is a numeric measure at the declared order-line grain and belongs in FACT_SALES. The same product can have different sales amounts across different order lines.
 Example: FACT_SALES can hold OrderID, OrderLineID, ProductKey, Quantity and SalesAmount.
+
+
+### Fact vs dimension column classification — Check 5
+
+Question: Where should OrderDate be represented?
+Learner answer: Both FACT_SALES and DIM_DATE, explaining that the fact records the sale and the date dimension provides the time context.
+Assessment: Correct concept (option C), with a modeling refinement.
+Correction/refinement: In this star-schema design, FACT_SALES stores DateKey as a foreign key to DIM_DATE. DIM_DATE stores FullDate and calendar attributes such as Day, Month, Quarter and Year. The fact table generally does not need to repeat all calendar attributes or a redundant full date when DateKey identifies the date. DateKey joins the fact to the date dimension for time-based analysis.
