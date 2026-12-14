@@ -376,3 +376,44 @@ Refinements:
 ### Next learning step
 
 Compare OLTP and OLAP using their workload patterns, data models, query shapes and examples. Then introduce why analytical warehouses often use fact and dimension tables.
+
+
+### Query classification check — OLTP vs OLAP
+
+Learner answer (faithfully recorded): "Query A is OLTP as we are updating the order status, whereas Query B is analytical because we are performing an analytical operation such as the sum of order amount by customer ID."
+
+Queries reviewed:
+
+```sql
+-- Query A
+UPDATE Orders
+SET OrderStatus = 'Shipped'
+WHERE OrderID = 1001;
+```
+
+```sql
+-- Query B
+SELECT
+    CustomerID,
+    SUM(OrderAmount) AS TotalSales
+FROM Orders
+GROUP BY CustomerID;
+```
+
+Assessment: **Correct.** The learner correctly classified Query A as OLTP because it updates an individual operational order, and Query B as OLAP because it reads and aggregates order amounts by customer for analysis.
+
+Clarifications:
+- OLTP is characterized by transactional work such as INSERT, UPDATE, DELETE and small operational reads; it is not limited to updates.
+- OLAP is characterized by analytical workloads such as large reads, joins, aggregations and trend analysis. It is not defined merely by the presence of SUM() or GROUP BY; the purpose and workload matter.
+- A single analytical query can be run against an OLTP database, but heavy reporting can compete with operational transactions for CPU, memory, storage I/O and concurrency.
+- Separating OLTP and OLAP workloads protects operational responsiveness and allows the analytical environment to use reporting-friendly models.
+
+Interview-ready answer:
+
+"Query A is OLTP because it changes the status of an individual order as part of day-to-day operations. Query B is OLAP because it reads order data and aggregates sales by customer to answer a business question. OLTP supports transactional consistency and many small concurrent operations, while OLAP is optimized for analytical reads, joins and aggregations used in reporting and decision-making."
+
+Assessment result: **Correct classification and sound reasoning.**
+
+### Exact next learning step
+
+Continue Lesson 3 by comparing OLTP and OLAP across workload patterns, data models, query shapes and concurrency. Then introduce the purpose of fact and dimension tables. Ask one question at a time and review the learner's answer before proceeding.
