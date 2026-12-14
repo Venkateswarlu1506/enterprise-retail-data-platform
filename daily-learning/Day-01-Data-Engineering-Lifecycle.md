@@ -1529,3 +1529,115 @@ SQL SERVER / APIs / CSV / JSON
 **Learner preference:** Use diagrams in GitHub notes for concepts where visuals improve understanding. Avoid a long quiz; this explanation used a worked architecture flow and no quiz.
 
 **Exact next action:** teach medallion architecture more deeply using one retail order example, distinguish logical zones from physical copies, and then continue the foundations curriculum without a repetitive quiz.
+
+
+### Worked retail example — one order through ADLS and Snowflake
+
+**Example source order**
+
+- OrderID: 1001
+- CustomerID: C101
+- Product: Laptop
+- Quantity: 1
+- UnitPrice: ₹80,000
+- OrderDate: 2026-12-14
+
+SQL Server stores the operational order and order-line records. It remains the operational source of truth for the order.
+
+**Step 1 — ADF ingestion into ADLS**
+
+ADF copies the selected source records into ADLS Gen2. An illustrative file layout is:
+
+```text
+/landing/orders/orders_20261214.csv
+/landing/order_details/details_20261214.csv
+
+/bronze/orders/orders_20261214.csv
+/bronze/order_details/details_20261214.csv
+```
+
+Landing is the arrival area and may be temporary. Bronze retains source-aligned data with traceability metadata such as ingestion timestamp and batch/run ID. Main business transformations have not yet occurred.
+
+**Step 2 — Load selected Bronze data into Snowflake RAW**
+
+ADF loads the selected source data into warehouse tables, for example RAW.ORDERS and RAW.ORDER_DETAILS. The Bronze CSV files and RAW tables are different physical representations in different environments: Bronze supports file-based preservation/replay; RAW provides a warehouse starting point for SQL transformations.
+
+**Step 3 — dbt builds STAGING models**
+
+Example cleanup:
+
+```sql
+SELECT
+    CustomerID,
+    TRIM(CustomerName) AS CustomerName
+FROM RAW.CUSTOMERS;
+```
+
+The source value `" Ravi "` becomes `"Ravi"`. Other staging tasks include consistent names/types, key validation, deduplication at the correct grain and explicit invalid-record handling.
+
+**Step 4 — dbt integrates CORE models**
+
+Staging models for orders, order details, customers and products are joined using their business keys/relationships. For the sample line, the integrated result can be:
+
+| OrderID | CustomerName | Product | Quantity | SalesAmount |
+|---|---|---|---:|---:|
+| 1001 | Ravi | Laptop | 1 | ₹80,000 |
+
+Illustrative calculation: Quantity × UnitPrice. Production metric definitions must explicitly address discounts, tax, cancellations and refunds.
+
+**Step 5 — dbt publishes MARTS**
+
+An example MARTS.SALES_BY_CUSTOMER model could report:
+
+| CustomerName | TotalSales |
+|---|---:|
+| Ravi | ₹80,000 |
+
+Production models should retain/group by stable customer identifiers as well as display names and document the metric's grain/definition. Power BI connects to the appropriate MARTS models for dashboards and reports.
+
+**End-to-end visual**
+
+```text
+SQL SERVER
+Orders + OrderDetails + Customers + Products
+                 |
+                 v
+        AZURE DATA FACTORY
+           copy/ingest
+                 |
+                 v
+             ADLS GEN2
+       +-------------------+
+       | LANDING           |  incoming files
+       | BRONZE            |  preserved source-aligned files
+       +-------------------+
+                 |
+                 | selected data loaded by ADF
+                 v
+             SNOWFLAKE
+       +-------------------+
+       | RAW               |  loaded source tables
+       | STAGING           |  cleaned source models
+       | CORE              |  integrated business models
+       | MARTS             |  reporting-ready models
+       +-------------------+
+                 ^
+                 |
+          dbt runs SQL models
+          inside Snowflake
+                 |
+                 v
+              POWER BI
+        reports and dashboards
+```
+
+**What is physically stored where?**
+
+- ADLS Landing/Bronze: files (for example CSV or Parquet).
+- Snowflake RAW/STAGING/CORE/MARTS: warehouse tables and/or views, depending on the model design.
+- dbt: project code, model definitions, tests and documentation; it orchestrates model builds but does not itself act as the data storage layer.
+- Power BI: consumes the published warehouse models.
+
+**Why keep both Bronze and RAW?** They serve different operational purposes. Bronze is the retained lake copy of source files; RAW is the loaded warehouse representation used by downstream SQL models. We should retain both only with a clear purpose and appropriate retention/cost policy. We do not need to build ADLS Silver/Gold in this first implementation because dbt/Snowflake will perform the main analytical refinement.
+
+**Learner preference:** This was taught as a worked example with diagrams, not a quiz. Continue with one useful check-in at most after a substantial explanation.
