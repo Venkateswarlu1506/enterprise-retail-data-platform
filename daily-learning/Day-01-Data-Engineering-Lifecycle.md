@@ -723,40 +723,232 @@ Status: ETL vs ELT explained with a retail example and mapped to the project. No
 Exact next topic: batch vs micro-batch vs streaming data processing, with retail examples and practical trade-offs.
 
 
+
 ## Lesson — Batch, micro-batch and streaming (14 December 2026)
 
-### Concepts learned
+**Status:** Explained with retail examples and diagrams. No quiz was given, respecting the learner's preference to avoid long or repetitive checks.
 
-The three patterns describe when/how records are processed:
+### First understand the basic idea
 
-- **Batch:** collect records over a period and process them together on a schedule. Retail example: load a day's orders overnight and refresh the daily sales model. It is often simpler and efficient for large scheduled workloads, but data freshness is limited by the schedule.
-- **Micro-batch:** process frequent, small groups of records. Retail example: process orders or inventory changes every five minutes. It improves freshness compared with a daily batch, but more frequent executions can increase orchestration overhead and cost. Overlapping runs, late records and retries need careful handling.
-- **Streaming:** process events continuously or as they arrive. Retail example: evaluate payment events quickly for fraud detection. It can provide low latency, but introduces complexity around ordering, duplicates, late events, replay, failure recovery and continuous monitoring.
+A retailer receives orders throughout the day. The key question is: **When should the data platform process those orders?**
 
-Latency depends on the source and implementation; illustrative descriptions such as seconds or milliseconds are not guaranteed service levels.
+The same source data can be processed in different ways:
 
-### Comparison and design trade-offs
+- **Batch:** wait, collect a larger group, then process it on a schedule.
+- **Micro-batch:** collect a small group and process it frequently.
+- **Streaming:** process events continuously as they arrive.
 
-| Dimension | Batch | Micro-batch | Streaming |
+### 1. Batch processing
+
+Batch processing collects records over a period and processes them together at a scheduled time.
+
+**Retail example:** Every night, process all orders received during the day and refresh the daily sales report.
+
+```text
+Orders arrive during the day
+   |   |   |   |   |
+   v   v   v   v   v
++----------------------+
+| Collect the day's    |
+| orders in one batch  |
++----------------------+
+           |
+           v
++----------------------+
+| Run scheduled load   |
+| (for example, night) |
++----------------------+
+           |
+           v
++----------------------+
+| Transform sales data |
++----------------------+
+           |
+           v
++----------------------+
+| Refresh daily report |
++----------------------+
+```
+
+**Advantages**
+- Good for large volumes of data.
+- Usually simpler to schedule, monitor and rerun.
+- Can be efficient when the business does not need immediate updates.
+
+**Trade-off:** The report is only as fresh as the schedule. If the pipeline runs once each night, today's report may not include the latest orders until that run completes.
+
+### 2. Micro-batch processing
+
+Micro-batch processing divides incoming records into small groups and processes those groups frequently.
+
+**Retail example:** Process new orders and inventory changes every five minutes.
+
+```text
+Orders and inventory events arrive
+       |
+       v
++---------------------+
+| Collect for 5 mins  |
++---------------------+
+       |
+       v
++---------------------+
+| Process small batch |
++---------------------+
+       |
+       v
++---------------------+
+| Update data models  |
++---------------------+
+       |
+       v
++---------------------+
+| Repeat every 5 mins |
++---------------------+
+       |
+       +------> next collection window
+```
+
+**Advantages**
+- Data becomes available sooner than with a once-daily batch.
+- Processing still happens in manageable groups.
+- Useful when business users need frequent updates but not event-by-event processing.
+
+**Trade-offs**
+- More frequent executions can increase orchestration and compute overhead.
+- The design must handle overlapping runs, late-arriving records, retries and duplicate prevention.
+- A five-minute schedule is only an example, not a guaranteed freshness target.
+
+### 3. Streaming
+
+Streaming processes events continuously or as they arrive, rather than waiting for a scheduled group.
+
+**Retail example:** A payment event arrives and a fraud-detection service evaluates it quickly.
+
+```text
+Customer makes payment
+         |
+         v
++----------------------+
+| Payment event arrives|
++----------------------+
+         |
+         v
++----------------------+
+| Process event        |
+| immediately/continuously
++----------------------+
+         |
+         v
++----------------------+
+| Evaluate risk        |
++----------------------+
+         |
+         v
++----------------------+
+| Take required action |
+| or raise an alert    |
++----------------------+
+```
+
+**Advantages**
+- Supports very low-latency reactions.
+- Useful for time-critical events such as fraud signals or live operational alerts.
+
+**Trade-offs**
+- More complex to build and operate.
+- Requires careful handling of duplicate events, event ordering, late arrivals, replay, failures and continuous monitoring.
+- Infrastructure may need to run continuously, creating ongoing cost.
+
+### 4. Compare the three patterns
+
+| Area | Batch | Micro-batch | Streaming |
 |---|---|---|---|
-| Processing | Scheduled groups | Frequent small groups | Continuous events |
-| Freshness | Often minutes to hours or longer | Often seconds to minutes | Often milliseconds to seconds |
+| How it processes | Scheduled groups | Frequent small groups | Continuous events |
+| Typical freshness | Minutes to hours or longer | Often seconds to minutes | Often milliseconds to seconds |
 | Complexity | Lower | Moderate | Higher |
-| Example | Daily sales report | Frequent inventory refresh | Payment fraud detection |
-| Cost considerations | Scheduled compute | More frequent executions | May require continuously running infrastructure |
+| Retail example | Daily sales report | Inventory refresh every few minutes | Payment fraud evaluation |
+| Cost consideration | Scheduled compute | More frequent executions | May need always-on infrastructure |
 
-### Project decision
+The freshness ranges are illustrative only. Actual results depend on source-system delays, processing time, scheduling, infrastructure and report refresh.
 
-Start this retail platform with **batch and incremental batch**:
+### 5. How this fits our retail data platform
 
-SQL Server -> ADF extraction of new/changed records -> ADLS Gen2 preservation -> Snowflake load -> dbt model updates -> Power BI reporting.
+Our initial platform will use batch and incremental batch processing.
 
-Use a suitable watermark or change-capture mechanism for incremental selection. Consider micro-batches only where the business requires more frequent updates. Add streaming only when a justified low-latency use case (such as payment risk evaluation) warrants its additional operational complexity and cost.
+```text
++----------------------+
+| SQL Server           |
+| Orders and customers |
++----------------------+
+           |
+           v
++----------------------+
+| Azure Data Factory   |
+| Extract new/changed  |
+| records on schedule  |
++----------------------+
+           |
+           v
++----------------------+
+| ADLS Gen2            |
+| Preserve source data |
++----------------------+
+           |
+           v
++----------------------+
+| Snowflake RAW        |
+| Load source records  |
++----------------------+
+           |
+           v
++----------------------+
+| dbt + Snowflake      |
+| Transform and model  |
++----------------------+
+           |
+           v
++----------------------+
+| Power BI             |
+| Sales reports        |
++----------------------+
+```
 
-**Important distinction:** batch/micro-batch/streaming describe processing cadence; incremental processing describes which records are selected. A scheduled batch can be incremental.
+**Why start with batch?**
 
-### Learner preference and status
+- Daily sales reporting does not necessarily require every order to appear immediately.
+- Batch ingestion is easier to learn, test and operate as our first end-to-end pipeline.
+- We can add a more frequent schedule if the business later needs fresher inventory or sales information.
+- We will consider streaming only if a real requirement—such as immediate payment-risk evaluation—justifies its complexity and cost.
 
-Explained with retail examples and trade-offs. No quiz was given, respecting the learner's request to avoid long or repetitive checks.
+### 6. Important distinction: batch versus incremental
 
-Exact next action: continue Day 01 foundations with data lake vs data warehouse vs lakehouse, then relate the concepts to ADLS Gen2 and Snowflake.
+These terms answer two different questions:
+
+- **Batch / micro-batch / streaming:** When and how often do we process data?
+- **Full / incremental:** Which records do we select for processing?
+
+For example, a nightly batch can be incremental: it runs once each night but selects only new or changed orders.
+
+```text
+Nightly scheduled batch
+          |
+          v
++-------------------------+
+| Select records changed  |
+| since the last watermark|
++-------------------------+
+          |
+          v
++-------------------------+
+| Load and process safely |
++-------------------------+
+```
+
+Incremental selection does not automatically guarantee idempotency. We must separately design retries and writes so that rerunning a batch does not create duplicate or incorrect target records.
+
+### Key takeaway
+
+Use **batch** when scheduled freshness is sufficient, **micro-batch** when frequent small updates are needed, and **streaming** when events must be processed continuously with low latency. Choose based on business requirements, reliability and cost—not because one pattern sounds more advanced.
+
+**Exact next topic:** Data Lake vs Data Warehouse vs Lakehouse, with diagrams showing how ADLS Gen2 and Snowflake fit into the architecture.
