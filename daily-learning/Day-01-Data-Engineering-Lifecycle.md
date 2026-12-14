@@ -2309,3 +2309,219 @@ Do not convert every incoming file to Parquet automatically. Preserve original s
 No quiz was given. The lesson used examples and row/column layout diagrams.
 
 **Next topic:** data engineering architecture patterns and how to choose between batch, incremental and event-driven ingestion at a high level before we move into SQL Server.
+
+
+## Lesson — High-level data engineering architecture patterns (14 December 2026)
+
+### What architecture describes
+
+Data engineering architecture is the overall design for moving data from source systems through ingestion, storage, transformation and serving to business consumers. It also addresses reliability, security, quality, monitoring, recovery and cost.
+
+```text
+SOURCES
+SQL Server | APIs | CSV | JSON | PDFs
+                 |
+                 v
+             INGESTION
+          Azure Data Factory
+                 |
+                 v
+              STORAGE
+             ADLS Gen2
+                 |
+                 v
+          DATA WAREHOUSE
+              Snowflake
+                 |
+                 v
+           TRANSFORMATIONS
+                 dbt
+                 |
+                 v
+               SERVING
+           Snowflake MARTS
+                 |
+                 v
+             CONSUMPTION
+               Power BI
+```
+
+### 1. Batch architecture
+
+Batch collects records and processes them together on a schedule. Retail example: accumulate orders throughout the day, run a nightly load, transform the data and refresh the sales report.
+
+```text
+ORDERS ARRIVE DURING DAY
+       |
+       v
+WAIT FOR SCHEDULE
+       |
+       v
+NIGHTLY BATCH
+       |
+       v
+ADLS -> SNOWFLAKE -> dbt
+       |
+       v
+POWER BI REPORT
+```
+
+Good fit: daily sales reports, inventory summaries and monthly finance reporting. Benefits include straightforward scheduling and bulk processing; trade-off is freshness delay until the next run.
+
+### 2. Incremental ingestion architecture
+
+Incremental ingestion selects new or changed source records since a prior successful point rather than copying the entire source every run.
+
+Example: a source table contains one million rows; a reliable change-detection method identifies 5,000 new/changed rows for this run.
+
+```text
+SQL SERVER
+1,000,000 existing records
+          |
+          v
+IDENTIFY NEW / CHANGED RECORDS
+          |
+          v
+5,000 selected records
+          |
+          v
+ADF INCREMENTAL LOAD
+          |
+          v
+ADLS / SNOWFLAKE
+          |
+          v
+TRANSFORM AND RECONCILE
+```
+
+Common techniques include a LastModifiedDate watermark, SQL Server Change Tracking and SQL Server Change Data Capture (CDC). Each has different semantics and implementation requirements; a timestamp watermark can miss changes if timestamps are unreliable or records are updated without changing the tracked field.
+
+Important distinctions:
+- Incremental describes which records are selected.
+- Batch describes when records are processed.
+- An incremental pipeline can run as a nightly batch.
+- Safe retry/replay and idempotent target handling are still required to prevent duplicates or incorrect state.
+
+### 3. Event-driven architecture
+
+An event occurrence triggers asynchronous processing. Retail example: a payment-confirmed event is published after a customer completes payment.
+
+```text
+CUSTOMER PAYS
+      |
+      v
+PAYMENT CONFIRMED EVENT
+      |
+      v
+EVENT PRODUCER
+      |
+      v
+MESSAGE / EVENT SERVICE
+      |
+      v
+EVENT CONSUMER
+      |
+      v
+UPDATE PAYMENT ANALYTICS
+```
+
+Potential uses: payment notifications, inventory-change alerts, order-status updates and fraud detection. Benefits include responsiveness and producer/consumer decoupling. Trade-offs include event delivery, duplicates, ordering, late arrivals, replay, monitoring and failure recovery.
+
+An event-driven trigger does not automatically mean continuous streaming. An event may trigger a small batch or asynchronous workflow; stream processing is one way to consume events continuously.
+
+### 4. Lambda architecture
+
+Lambda combines a batch path for historical processing and a speed path for low-latency recent events, with a serving layer that presents results from both.
+
+```text
+             DATA SOURCES
+                  |
+          +-------+-------+
+          |               |
+          v               v
+      BATCH LAYER     SPEED LAYER
+      Historical      Recent events
+      processing      low-latency
+          |               |
+          +-------+-------+
+                  |
+                  v
+            SERVING LAYER
+                  |
+                  v
+              ANALYTICS
+```
+
+Benefit: supports historical recomputation and low-latency results. Trade-off: two processing paths can duplicate logic and increase operational complexity.
+
+### 5. Kappa architecture
+
+Kappa uses a retained event log and stream-processing path as the primary processing approach. Historical reprocessing is performed by replaying retained events through the same processing path.
+
+```text
+EVENT SOURCES
+      |
+      v
+RETAINED EVENT LOG
+      |
+      v
+STREAM PROCESSING
+      |
+      v
+SERVING DATA
+      |
+      v
+ANALYTICS
+```
+
+It can suit event-centric systems, but depends on reliable event retention, replay, schema evolution and stream-processing operations.
+
+### Pattern comparison
+
+| Pattern | Trigger/cadence | Example | Complexity |
+|---|---|---|---|
+| Batch | Scheduled | Daily sales report | Low to moderate |
+| Incremental | Scheduled or triggered | New/changed orders | Moderate |
+| Event-driven | Event occurrence | Payment confirmation | Moderate to high |
+| Lambda | Batch and speed paths | Historical plus live analytics | High |
+| Kappa | Event stream and replay | Event-based analytics | High |
+
+Patterns can be combined; for example, an event can trigger an incremental batch pipeline.
+
+### Our initial architecture choice
+
+Start with scheduled incremental batch, not Lambda, Kappa or continuous streaming:
+
+```text
+SQL SERVER / APIs / FILES
+          |
+          v
+AZURE DATA FACTORY
+Scheduled incremental batch
+          |
+          v
+ADLS GEN2
+Landing -> Bronze
+          |
+          v
+SNOWFLAKE
+RAW -> STAGING -> CORE -> MARTS
+          ^
+          |
+         dbt
+          |
+          v
+       POWER BI
+```
+
+Design principles:
+1. Begin with scheduled batch ingestion.
+2. Introduce incremental selection using a suitable watermark or SQL Server Change Tracking/CDC when requirements justify it.
+3. Preserve source data for audit and replay.
+4. Make target transformations and loads safe to retry.
+5. Monitor counts, freshness, quality and reconciliation.
+6. Add event-driven or streaming components only when business latency requirements justify the complexity and cost.
+
+No quiz was given. The lesson used architecture diagrams and retail scenarios.
+
+**Next topic:** consolidate the foundations and begin SQL Server fundamentals: relational databases, tables, rows, columns, data types, keys and relationships.
