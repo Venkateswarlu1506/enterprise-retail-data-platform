@@ -632,3 +632,68 @@ Example: CustomerKey 101 in DIM_CUSTOMER identifies Ravi; CustomerKey 101 can ap
 Learner requested to stop the repeated classification questions and avoid overloading one topic. The practice round is paused after Check 8. Check 9 (City -> DIM_CUSTOMER) was presented but not answered; do not mark it complete or assume an answer.
 Progress covered: CustomerName -> DIM_CUSTOMER; Quantity -> FACT_SALES (correction); ProductCategory -> DIM_PRODUCT; SalesAmount -> FACT_SALES; OrderDate represented through DateKey in FACT_SALES and calendar attributes in DIM_DATE; Brand -> DIM_PRODUCT; OrderID -> FACT_SALES (degenerate dimension concept introduced); CustomerKey -> primary key in DIM_CUSTOMER and foreign key in FACT_SALES.
 Next session: do not continue with a long classification quiz. Resume gently with one worked SQL JOIN example showing FACT_SALES joined to DIM_CUSTOMER, DIM_PRODUCT and DIM_DATE, then explain safe aggregation and how to avoid double-counting. Ask at most one check-in question after teaching the example.
+
+
+## Worked example — Joining the retail star schema and aggregating sales
+
+### Sample logical tables
+- FACT_SALES: one row per order line; OrderID, CustomerKey, ProductKey, DateKey, SalesAmount (and in the full design OrderLineID, Quantity).
+- DIM_CUSTOMER: CustomerKey, CustomerName, City.
+- DIM_PRODUCT: ProductKey, ProductName, Category.
+- DIM_DATE: DateKey, FullDate, Month (and Day, Quarter, Year).
+
+### Join fact sales to customer
+Business question: show each order with its customer name and sales amount.
+```sql
+SELECT
+    f.OrderID,
+    c.CustomerName,
+    f.SalesAmount
+FROM FACT_SALES AS f
+INNER JOIN DIM_CUSTOMER AS c
+    ON f.CustomerKey = c.CustomerKey;
+```
+- f and c are table aliases.
+- INNER JOIN returns rows where a matching customer key exists in both tables.
+- ON specifies the matching key.
+- A customer can appear on multiple fact rows because a customer can make multiple purchases.
+
+### Join all three dimensions
+Business question: show sales transactions with customer, product category and month context.
+```sql
+SELECT
+    c.CustomerName,
+    p.Category,
+    d.Month,
+    f.SalesAmount
+FROM FACT_SALES AS f
+INNER JOIN DIM_CUSTOMER AS c
+    ON f.CustomerKey = c.CustomerKey
+INNER JOIN DIM_PRODUCT AS p
+    ON f.ProductKey = p.ProductKey
+INNER JOIN DIM_DATE AS d
+    ON f.DateKey = d.DateKey;
+```
+
+### Aggregate sales by customer
+```sql
+SELECT
+    c.CustomerName,
+    SUM(f.SalesAmount) AS TotalSales
+FROM FACT_SALES AS f
+INNER JOIN DIM_CUSTOMER AS c
+    ON f.CustomerKey = c.CustomerKey
+GROUP BY
+    c.CustomerName;
+```
+With sample sales for Ravi of 80,000 and 15,000, the result is 95,000. Priya's sample total is 42,000.
+- SUM adds the measure.
+- GROUP BY forms one output group per customer name in this simple example.
+- In a production model, group by a stable customer identifier as well as the display name if names may repeat or change.
+
+### Grain, join cardinality and double-counting
+Example order 1001 has two order lines: Laptop 80,000 and Mouse 2,000. Summing the order-line SalesAmount gives the correct order total of 82,000.
+A one-to-many join can multiply fact rows if the join relationship is not understood or if the joined table has multiple matching rows. That can inflate SUM results.
+Rule: understand the grain and relationship cardinality before joining; inspect row counts and key uniqueness; aggregate at the intended grain. Do not assume every join is one-to-one.
+
+Status: taught as a worked example; no quiz required in this session. Exact next step: continue with ETL vs ELT, using our SQL Server -> ADF -> ADLS -> Snowflake -> dbt project flow.
