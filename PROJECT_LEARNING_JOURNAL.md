@@ -436,3 +436,15 @@ The README and curriculum already contained high-level architecture flow diagram
 - Chose scheduled incremental batch as the initial project pattern; defer Lambda, Kappa and streaming until a real latency requirement justifies them.
 - Added retail architecture diagrams and pattern comparison to the daily learning note. No quiz was given.
 - Exact next action: consolidate foundations and begin SQL Server fundamentals—relational databases, tables, rows, columns, data types, keys and relationships.
+
+
+### Learning documentation structure — 14 December 2026
+
+- Created a dedicated living Markdown document for each of the 20 curriculum phases under `phases/`.
+- Added `phases/README.md` as the index and documented the standard structure for every phase.
+- Phase 1 is marked completed and includes a summary of learning, specific misunderstandings corrected, priority focus areas and a platform architecture diagram.
+- Phase 2 is marked in progress and contains its full topic checklist, learning approach and local SQL Server environment checkpoint.
+- Phases 3–20 are planned; their individual documents contain subtopic checklists and reserved sections for the actual learning summary, misunderstandings, focus areas and practical evidence. These sections will be completed only after those phases are taught.
+- Going forward, update the current phase document throughout its lessons. At phase completion, write the learning summary, highlight actual misunderstandings/corrections, list focus priorities and record the next phase. Start the next phase in its own document.
+- Preserve visual diagrams in the phase documents wherever they improve understanding. Continue updating the daily learning note and project journal as well.
+- Exact next action: begin Phase 2 with relational database fundamentals—database, schema, table, row, column and data types.
