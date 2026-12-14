@@ -560,3 +560,11 @@ Confirmed logical design:
 Status: learner acknowledged understanding of the fact/dimension responsibilities and their relationships. This is a logical design for learning; physical SQL implementation and further dimensional-modeling details remain for later phases.
 
 Exact next step: continue with a column-classification check, then explain how joining FACT_SALES to the dimensions supports sales by customer, product category and month without double-counting.
+
+
+### Fact vs dimension column classification — Check 1
+
+Question: Where should CustomerName be stored?
+Learner answer: DIM_CUSTOMER.
+Assessment: Correct. CustomerName is descriptive customer context, not a transactional measure. FACT_SALES stores CustomerKey as a foreign key to DIM_CUSTOMER rather than repeating the customer name on every order-line fact row.
+Example dimension attributes: CustomerKey, CustomerID, CustomerName, City.
