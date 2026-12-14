@@ -1982,3 +1982,152 @@ A successful ADF run alone does not prove that the final dashboard is complete, 
 No quiz was given. The lesson used a retail dashboard example, schedule and end-to-end monitoring diagram.
 
 **Next topic:** structured, semi-structured and unstructured data, using retail SQL tables, JSON APIs and PDF invoices.
+
+
+## Lesson — Structured, semi-structured and unstructured data (14 December 2026)
+
+### Structured data
+
+Structured data has a defined organization, commonly rows and columns with known data types and constraints.
+
+Example SQL Server Orders table:
+
+| OrderID | CustomerID | OrderDate | OrderAmount |
+|---:|---|---|---:|
+| 1001 | C101 | 2026-12-14 | 80000 |
+| 1002 | C102 | 2026-12-14 | 42000 |
+| 1003 | C103 | 2026-12-15 | 15000 |
+
+Retail examples: customers, products, orders, payments and inventory tables. Common processing includes SQL filtering, joins, constraints, type validation and relational transformations.
+
+```text
+SQL SERVER
+    |
+    v
+ORDERS TABLE
++---------+------------+-------------+
+| OrderID | CustomerID | OrderAmount |
++---------+------------+-------------+
+| 1001    | C101       | 80000       |
+| 1002    | C102       | 42000       |
+| 1003    | C103       | 15000       |
++---------+------------+-------------+
+```
+
+### Semi-structured data
+
+Semi-structured data does not require a fixed tabular layout at the source, but carries organization through keys, values, arrays, nested objects or tags.
+
+Example product catalogue JSON:
+
+```json
+{
+  "productId": "P101",
+  "productName": "Laptop",
+  "category": "Electronics",
+  "price": 80000,
+  "attributes": {
+    "brand": "ABC",
+    "ram": "16GB",
+    "storage": "512GB"
+  }
+}
+```
+
+Retail examples: REST API product responses, website click events, customer activity events and nested order payloads. Common processing includes Python JSON parsing, schema validation, nested-field extraction and Snowflake VARIANT/FLATTEN.
+
+### Unstructured data
+
+Unstructured data does not arrive as a consistent predefined row-and-column record structure. Examples include PDF invoices, scanned receipts, product images, audio and document files.
+
+A PDF invoice may visually show invoice number, supplier, product, quantity and amount, but these fields must be extracted before they can be queried as ordinary relational columns.
+
+Common processing: PDF text extraction, OCR for scanned documents, document parsing and validation. Retain the original file in ADLS Gen2; store extracted text and validated metadata/fields in Snowflake when useful.
+
+### Comparison
+
+| Feature | Structured | Semi-structured | Unstructured |
+|---|---|---|---|
+| Organization | Rows and columns | Keys, values, nested fields/tags | No consistent tabular record structure |
+| Schema | Usually predefined | Flexible or evolving | Often no fixed record schema |
+| Examples | SQL tables, fixed-column CSV | JSON, XML, event payloads | PDF, images, audio |
+| Processing | SQL and relational tools | Python parsing, schema validation, SQL | OCR, text extraction, document processing |
+| Retail example | Orders table | Product API response | Supplier invoice PDF |
+
+Important nuance: file extension alone does not determine data structure. A fixed-column CSV is generally structured; JSON is generally semi-structured; a PDF invoice is generally treated as an unstructured document even when people can recognize fields in it.
+
+### Retail platform ingestion pattern
+
+```text
+             RETAIL SOURCES
+        +----------+----------+
+        |          |          |
+        v          v          v
+    SQL SERVER   JSON API   PDF INVOICE
+    Structured   Semi-      Unstructured
+                 structured
+        |          |          |
+        +----------+----------+
+                   |
+                   v
+       ADF + PYTHON INGESTION
+                   |
+                   v
+                ADLS
+       +-----------+-----------+
+       |           |           |
+       v           v           v
+    CSV/Parquet   JSON     Original PDF
+       |           |           |
+       +-----------+-----------+
+                   |
+                   v
+               SNOWFLAKE
+       +-----------+-----------+
+       |           |           |
+       v           v           v
+     Tables     VARIANT   Extracted text
+                          and metadata
+                   |
+                   v
+             DBT BUSINESS MODELS
+                   |
+                   v
+                POWER BI
+```
+
+ADF can orchestrate and move files; Python can handle API ingestion and document extraction; ADLS retains source files; Snowflake stores queryable relational/semi-structured data and extracted document information; dbt models trusted business data.
+
+### Supplier invoice example
+
+A supplier sends a PDF invoice for one laptop:
+
+| Extracted field | Example value |
+|---|---|
+| InvoiceNo | INV-1001 |
+| Supplier | ABC Technologies |
+| Product | Laptop |
+| Quantity | 1 |
+| Amount | ₹80,000 |
+
+Processing sequence:
+1. Preserve the original PDF in ADLS.
+2. Extract text and candidate fields using Python/OCR as appropriate.
+3. Validate invoice number, date, supplier and amount.
+4. Quarantine uncertain or invalid extractions for review rather than silently accepting them.
+5. Load validated fields into Snowflake.
+6. Use dbt and Power BI for supplier-spending analysis.
+
+The original document is evidence; extracted fields make its contents queryable. Retain lineage linking extracted records to the original file.
+
+### Key takeaways
+
+1. Structured data has a defined tabular organization.
+2. Semi-structured data has flexible organization such as JSON keys and nested objects.
+3. Unstructured documents/media need extraction or interpretation before their content is queried as fields.
+4. File extension alone is not a perfect classification rule.
+5. Preserve original files and track extraction lineage; validate extracted fields before treating them as trusted business data.
+
+No quiz was given. The lesson used SQL, JSON and invoice examples plus an end-to-end architecture diagram.
+
+**Next topic:** data formats—CSV, JSON, XML, Parquet, Avro and ORC—and why engineers choose one format over another.
