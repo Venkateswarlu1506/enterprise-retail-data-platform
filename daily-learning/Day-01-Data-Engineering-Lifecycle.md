@@ -721,3 +721,42 @@ Nuance: ADF may do lightweight technical work during ingestion (copying, format 
 
 Status: ETL vs ELT explained with a retail example and mapped to the project. No quiz was given, in keeping with learner preference to avoid repeated questions on one topic.
 Exact next topic: batch vs micro-batch vs streaming data processing, with retail examples and practical trade-offs.
+
+
+## Lesson — Batch, micro-batch and streaming (14 December 2026)
+
+### Concepts learned
+
+The three patterns describe when/how records are processed:
+
+- **Batch:** collect records over a period and process them together on a schedule. Retail example: load a day's orders overnight and refresh the daily sales model. It is often simpler and efficient for large scheduled workloads, but data freshness is limited by the schedule.
+- **Micro-batch:** process frequent, small groups of records. Retail example: process orders or inventory changes every five minutes. It improves freshness compared with a daily batch, but more frequent executions can increase orchestration overhead and cost. Overlapping runs, late records and retries need careful handling.
+- **Streaming:** process events continuously or as they arrive. Retail example: evaluate payment events quickly for fraud detection. It can provide low latency, but introduces complexity around ordering, duplicates, late events, replay, failure recovery and continuous monitoring.
+
+Latency depends on the source and implementation; illustrative descriptions such as seconds or milliseconds are not guaranteed service levels.
+
+### Comparison and design trade-offs
+
+| Dimension | Batch | Micro-batch | Streaming |
+|---|---|---|---|
+| Processing | Scheduled groups | Frequent small groups | Continuous events |
+| Freshness | Often minutes to hours or longer | Often seconds to minutes | Often milliseconds to seconds |
+| Complexity | Lower | Moderate | Higher |
+| Example | Daily sales report | Frequent inventory refresh | Payment fraud detection |
+| Cost considerations | Scheduled compute | More frequent executions | May require continuously running infrastructure |
+
+### Project decision
+
+Start this retail platform with **batch and incremental batch**:
+
+SQL Server -> ADF extraction of new/changed records -> ADLS Gen2 preservation -> Snowflake load -> dbt model updates -> Power BI reporting.
+
+Use a suitable watermark or change-capture mechanism for incremental selection. Consider micro-batches only where the business requires more frequent updates. Add streaming only when a justified low-latency use case (such as payment risk evaluation) warrants its additional operational complexity and cost.
+
+**Important distinction:** batch/micro-batch/streaming describe processing cadence; incremental processing describes which records are selected. A scheduled batch can be incremental.
+
+### Learner preference and status
+
+Explained with retail examples and trade-offs. No quiz was given, respecting the learner's request to avoid long or repetitive checks.
+
+Exact next action: continue Day 01 foundations with data lake vs data warehouse vs lakehouse, then relate the concepts to ADLS Gen2 and Snowflake.
