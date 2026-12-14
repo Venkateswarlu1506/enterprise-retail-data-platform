@@ -616,3 +616,12 @@ Question: Where should OrderID be stored?
 Learner answer: FACT_SALES.
 Assessment: Correct. The fact grain is one row per order line, so an order containing multiple lines can have the same OrderID on multiple fact rows, with a different OrderLineID for each line.
 Refinement: OrderID is a transaction identifier retained in the fact table. When it has no separate descriptive dimension table, it is commonly called a degenerate dimension. This terminology will be taught in the dimensional-modeling phase.
+
+
+### Fact vs dimension column classification — Check 8
+
+Question: Where should CustomerKey be stored?
+Learner answer: Both FACT_SALES and DIM_CUSTOMER.
+Assessment: Correct.
+Explanation: DIM_CUSTOMER.CustomerKey is the primary key (PK) identifying a customer row. FACT_SALES.CustomerKey is a foreign key (FK) referencing that dimension row. The same customer key can occur in multiple fact rows when the customer makes multiple purchases.
+Example: CustomerKey 101 in DIM_CUSTOMER identifies Ravi; CustomerKey 101 can appear on several FACT_SALES order-line rows.
