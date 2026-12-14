@@ -294,3 +294,13 @@ For every session, record:
 - Guidance: check key uniqueness/cardinality and intended aggregation grain before summing. In production, use stable customer identifiers when grouping, not names alone.
 - Learner preference: avoid repeated quizzes on a single topic. This session used a worked example without a quiz.
 - Exact next action: teach ETL vs ELT using the project's SQL Server -> ADF -> ADLS -> Snowflake -> dbt architecture.
+
+
+### Learning session — ETL vs ELT
+- Explained ETL (Extract, Transform, Load): transformations occur before loading the final target.
+- Explained ELT (Extract, Load, Transform): source-aligned data is loaded first, then transformed in/near the target platform.
+- Used customer-data examples to show whitespace cleanup, identifier validation and city standardization.
+- Mapped project architecture: SQL Server/APIs/files -> ADF -> ADLS Gen2 Landing/Bronze -> Snowflake RAW -> dbt transformations in Snowflake -> STAGING/CORE/MARTS -> Power BI.
+- Project's primary warehouse transformation pattern is ELT. ADF may still perform lightweight technical ingestion tasks; major business transformations happen after loading with dbt/Snowflake.
+- No quiz was given, respecting learner preference to avoid repetitive questions.
+- Exact next action: teach batch vs micro-batch vs streaming, with retail examples and practical trade-offs.
