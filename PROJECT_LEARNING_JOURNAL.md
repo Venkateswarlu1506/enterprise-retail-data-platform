@@ -448,3 +448,14 @@ The README and curriculum already contained high-level architecture flow diagram
 - Going forward, update the current phase document throughout its lessons. At phase completion, write the learning summary, highlight actual misunderstandings/corrections, list focus priorities and record the next phase. Start the next phase in its own document.
 - Preserve visual diagrams in the phase documents wherever they improve understanding. Continue updating the daily learning note and project journal as well.
 - Exact next action: begin Phase 2 with relational database fundamentals—database, schema, table, row, column and data types.
+
+
+### Learning-note structure correction — 14 December 2026
+
+- Corrected the documentation layout to match the learner's intended structure: **one file per phase inside `daily-learning/`**, not one file per day and not a separate `phases/` folder.
+- Consolidated the complete existing Phase 1 learning record, including all previous explanations, worked examples, diagrams, learner answers and corrections, into `daily-learning/Phase-01-Data-Engineering-Foundations.md`.
+- Added a session log with the recorded learning date (14 December 2026) and a concise final summary at the bottom: what was learned, misunderstandings corrected and topics needing more focus.
+- Created Phase 2–20 phase files under `daily-learning/`. Each is a living document with a session log, subtopic checklist and a phase-end summary section to be completed only after that phase is taught.
+- Removed the old Day-01 file and the mistakenly created separate `phases/` documents. Added `daily-learning/README.md` as the index and updated the repository README.
+- Going forward: append each learning day/session to the current phase file; never create separate Day-XX notes. At phase completion, write a simple, concise summary at the bottom and then begin the next phase's file.
+- Exact next action: continue Phase 2 in `daily-learning/Phase-02-sql-server-relational-databases.md`, beginning with relational database fundamentals.
