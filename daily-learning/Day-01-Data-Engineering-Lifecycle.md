@@ -697,3 +697,27 @@ A one-to-many join can multiply fact rows if the join relationship is not unders
 Rule: understand the grain and relationship cardinality before joining; inspect row counts and key uniqueness; aggregate at the intended grain. Do not assume every join is one-to-one.
 
 Status: taught as a worked example; no quiz required in this session. Exact next step: continue with ETL vs ELT, using our SQL Server -> ADF -> ADLS -> Snowflake -> dbt project flow.
+
+
+## Topic — ETL vs ELT
+
+### Definitions
+- ETL = Extract, Transform, Load. Data is transformed before it is loaded into the final target.
+- ELT = Extract, Load, Transform. Data is loaded into the target first; transformations then run inside or close to the target platform.
+
+### ETL retail example
+Extract customer rows from SQL Server; clean whitespace, validate identifiers and standardize city values in an ETL processing layer; then load the transformed records into the warehouse. The transformation precedes the final warehouse load.
+
+### ELT retail example
+Extract customer records from SQL Server; load source-aligned records into Snowflake RAW; use SQL/dbt models in Snowflake to clean and standardize; publish trusted models in CORE/MARTS. The major transformations occur after loading.
+
+### Comparison
+ETL transforms before loading the final target. ELT loads first and transforms afterwards. Neither is universally superior; choose based on scale, complexity, security, target compute, operational needs and cost. ELT often fits cloud warehouses that can perform transformations using their own compute.
+
+### Our project pattern
+SQL Server / APIs / CSV / JSON -> Azure Data Factory for orchestration and ingestion -> ADLS Gen2 Landing/Bronze for source preservation -> Snowflake RAW -> dbt transformations in Snowflake -> STAGING / CORE / MARTS -> Power BI.
+Primary warehouse transformation pattern: ELT.
+Nuance: ADF may do lightweight technical work during ingestion (copying, format handling, basic validation). This does not change the overall pattern: major business transformations are performed after loading, using dbt and Snowflake.
+
+Status: ETL vs ELT explained with a retail example and mapped to the project. No quiz was given, in keeping with learner preference to avoid repeated questions on one topic.
+Exact next topic: batch vs micro-batch vs streaming data processing, with retail examples and practical trade-offs.
