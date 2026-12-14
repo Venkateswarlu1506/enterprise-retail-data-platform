@@ -417,3 +417,37 @@ Assessment result: **Correct classification and sound reasoning.**
 ### Exact next learning step
 
 Continue Lesson 3 by comparing OLTP and OLAP across workload patterns, data models, query shapes and concurrency. Then introduce the purpose of fact and dimension tables. Ask one question at a time and review the learner's answer before proceeding.
+
+
+### Star-schema understanding check — fact and dimension tables
+
+Learner answer (faithfully recorded): "As data in the facts and dim are splitted in diffrent tables easy yo join the data instead of doing self joins."
+
+Assessment: **Partially correct, with the main idea understood.** The learner recognized that facts and dimensions are stored separately and can be joined for reporting. The important refinement is that the main benefit is not specifically avoiding self-joins. A star schema simplifies analytical queries by connecting one central fact table directly to descriptive dimension tables, rather than requiring complex joins across many normalized operational tables.
+
+Concepts clarified:
+- **FACT_SALES** stores business events at a defined grain, numeric measures (for example, quantity and sales amount) and foreign keys to dimensions.
+- **DIM_CUSTOMER** stores descriptive customer attributes.
+- **DIM_PRODUCT** stores descriptive product attributes such as product name, category and brand.
+- **DIM_DATE** stores calendar attributes such as date, month, quarter and year.
+- A report joins the fact table to the relevant dimensions, then groups or filters by their descriptive attributes.
+- A fact table answers "what happened and how much?" Dimensions answer "who, what, where and when?"
+- Star schemas are designed to make analytical queries easier to understand and maintain, and can improve query performance depending on the platform and design.
+
+Example relationship:
+
+```text
+             DIM_CUSTOMER
+                   |
+DIM_PRODUCT -- FACT_SALES -- DIM_DATE
+```
+
+Interview-ready answer:
+
+"A star schema separates measurable business events from descriptive business context. The central fact table stores measures and keys, while dimension tables store attributes used to filter and group those measures. Analysts can join the fact table directly to dimensions such as customer, product and date to write clear reporting queries. This is generally simpler than navigating many normalized operational tables. The benefit is simpler analytical querying, not merely avoiding self-joins."
+
+Assessment result: **Partially correct; core intuition is good.** Revisit fact-table grain and dimension keys in the next modeling lesson.
+
+### Exact next learning step
+
+Continue Lesson 3 by comparing OLTP and OLAP across workload patterns, data models, query shapes and concurrency. Then reinforce the star schema with a concrete retail example and introduce fact-table grain. Ask one question at a time.
