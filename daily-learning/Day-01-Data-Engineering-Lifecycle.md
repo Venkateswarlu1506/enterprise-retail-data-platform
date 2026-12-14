@@ -1466,3 +1466,66 @@ A data lake is primarily about flexible storage of varied data; a data warehouse
 ### Exact next topic
 
 Medallion architecture — Landing, Bronze, Silver and Gold; how the lake zones differ from Snowflake RAW, STAGING, CORE and MARTS; and how to avoid unnecessary duplicate copies.
+
+
+### Learning session — 14 December 2026 (Day 01: ADLS lake zones vs Snowflake warehouse layers)
+
+**Learner doubt:** Why does ADLS Gen2 have Landing/Bronze/Silver/Gold while Snowflake has RAW/STAGING/CORE/MARTS? Does this mean we store and transform the same data twice?
+
+**Core explanation**
+
+ADLS Gen2 and Snowflake are different storage/processing environments. Their layer names organize data for different purposes; the two sets of names are not a mandatory one-to-one duplication plan.
+
+- **ADLS Gen2** is the file-based data lake. Its zones organize source and curated files:
+  - Landing: incoming files; may be transient.
+  - Bronze: durable, source-aligned preservation with minimal transformation and ingestion metadata for traceability/replay.
+  - Silver: optional cleaned/standardized/validated lake datasets.
+  - Gold: optional lake-based curated datasets for consumers that need files from the lake.
+- **Snowflake** is the analytical warehouse. Its layers organize warehouse tables/models:
+  - RAW: source-aligned data loaded into Snowflake.
+  - STAGING: standardized source models.
+  - CORE: integrated business models with consistent rules.
+  - MARTS: reporting-ready facts, dimensions and aggregates.
+
+**Recommended initial design for this project**
+
+We will keep the first implementation simple: preserve incoming files in ADLS Landing/Bronze, load selected source data into Snowflake RAW, and perform the main analytical transformations with dbt in Snowflake STAGING/CORE/MARTS. We do not need to build ADLS Silver and Gold unless a concrete requirement justifies lake-curated datasets—for example, another application or data-science workload needs curated Parquet files directly from ADLS.
+
+```text
+SQL SERVER / APIs / CSV / JSON
+              |
+              v
+       AZURE DATA FACTORY
+              |
+              v
+       ADLS GEN2
+       +-------------+
+       | LANDING     |  Incoming files (may be temporary)
+       | BRONZE      |  Preserved source-aligned data
+       +-------------+
+              |
+              | Load selected source data
+              v
+          SNOWFLAKE
+       +-------------+
+       | RAW         |  Loaded source data
+       | STAGING     |  Cleaned/standardized source models
+       | CORE        |  Integrated business models
+       | MARTS       |  Reporting-ready models
+       +-------------+
+              |
+              v
+           POWER BI
+```
+
+**Important design distinctions**
+
+1. A logical layer does not automatically require a separate physical copy, container or table. Choose physical storage based on retention, access, performance, governance and recovery requirements.
+2. Landing can be temporary; Bronze is the retained replay/audit layer. They need not both be long-term copies.
+3. ADLS Silver/Gold and Snowflake STAGING/CORE/MARTS can perform analogous refinement at different points in the architecture, but building both sets without separate consumers or requirements can add needless storage, compute, orchestration and maintenance.
+4. Snowflake views can expose logical transformations without storing another full copy; tables/materialized results do store data. Choose deliberately.
+5. Preserve source lineage, batch/run identifiers and safe retry/replay behavior when loading from Bronze into RAW.
+
+**Learner preference:** Use diagrams in GitHub notes for concepts where visuals improve understanding. Avoid a long quiz; this explanation used a worked architecture flow and no quiz.
+
+**Exact next action:** teach medallion architecture more deeply using one retail order example, distinguish logical zones from physical copies, and then continue the foundations curriculum without a repetitive quiz.
