@@ -100,6 +100,59 @@ Answer in your own words:
 - An API adds an optional JSON field. What should happen in a resilient ingestion design?
 - A pipeline is retried after a timeout. How do you prevent duplicate loads?
 
+
+## Lesson 1 — What is Data Engineering? (14 December 2026)
+
+**Status:** Discussed; understanding check completed. This is a learning record, not a claim that the full Day 01 worksheet is complete.
+
+### Concepts learned
+- Data engineering builds and operates systems that collect, integrate, process, preserve and serve reliable data for analytics and business decisions.
+- Data moves from operational sources through ingestion, storage and processing to analytical consumption.
+- The retail project uses SQL Server, APIs and files as sources; ADF/Python for ingestion and orchestration; ADLS Gen2 for lake storage; Snowflake for warehousing; dbt for transformations; and Power BI for reporting.
+- Medallion architecture was introduced:
+  - **Bronze:** preserved source data with minimal transformation; supports audit and replay.
+  - **Silver:** cleaned, standardized, validated and integrated data.
+  - **Gold:** business-ready analytical models, facts, dimensions, aggregates and marts.
+- Cross-cutting operational concerns include security, access control, logging, monitoring, data quality, lineage, scheduling, automation, CI/CD, error handling and recovery.
+
+### Learner answers and review
+
+**Check 1 — Main responsibility of data engineering**
+
+Learner selected: **A — Collect, integrate, process and provide reliable data for analytics.**
+
+Learner explanation (faithfully summarized): a data engineer collects data from different systems, preserves raw data, refines it through Bronze/Silver/Gold, applies business logic in the serving layer and supports reporting. The learner also identified security, logging, user management, CI/CD, automation, scheduling and error handling.
+
+Review: **Correct overall.** Refinements discussed:
+- Landing, raw and Bronze are not necessarily three separate copies. Landing is commonly a transient arrival area; Bronze is the durable, minimally transformed source-preservation layer.
+- Bronze is not automatically a second copy of a separate RAW zone. Physical zone names and logical medallion layers must be mapped deliberately.
+- Silver involves cleaning, type/code/date standardization, deduplication, validation and integration. Relational normalization (1NF/2NF/3NF) is a distinct topic.
+- Gold can include fact and dimension tables, aggregates, metrics and data marts, not only views.
+- Bronze is a replay foundation, but the authoritative business source can remain the originating system (for example, SQL Server for orders or a payment provider for payment confirmation).
+
+**Check 2 — Rebuild after a transformation bug**
+
+Learner answer: rebuild Silver from the 10,000 records already preserved in Bronze rather than unnecessarily extracting the historical records again from SQL Server.
+
+Review: **Correct.** Bronze supports controlled replay and reduces dependence on re-querying the source. Reprocessing still needs traceability, source/batch metadata and safe write semantics.
+
+**Check 3 — Replaying the same 10,000 records three times**
+
+Learner selected: **A — Silver should still contain 10,000 correct orders.**
+
+Learner reasoning: the target must not become 30,000 rows; duplicates must be avoided, potentially using an upsert instead of a plain insert.
+
+Review: **Correct and good technical reasoning.** UPSERT/MERGE is one possible implementation, not the definition of idempotency. Other controls include stable business keys, deduplication, batch/record tracking and deterministic transformation logic. Blindly updating every row is not always desirable.
+
+### Key distinctions recorded
+- **Bronze preservation enables replay.**
+- **Idempotency makes replay safe:** repeating the same operation should produce the same correct target state without duplicate business records.
+- **UPSERT/MERGE** is one possible technique for implementing safe repeat processing.
+- **Bronze is a preserved source-data layer**, not necessarily the authoritative system of record for every business entity.
+
+### Next learning step
+Continue Day 01 with the complete data engineering lifecycle: source, ingestion, storage, processing, serving and consumption. Review each stage with the retail order example and check the learner's understanding before moving on.
+
 ## Session evidence
 
 Fill this section during/after the lesson:
