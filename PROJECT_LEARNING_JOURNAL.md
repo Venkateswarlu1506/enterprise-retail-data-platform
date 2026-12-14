@@ -203,3 +203,13 @@ For every session, record:
 - Concepts reinforced: grain is the precise meaning of one fact row and must be defined before choosing keys/measures; OrderID + OrderLineID is a candidate key only if that combination is guaranteed unique; quantity and sales amount are measures; customer/product/date are examples of dimension references. Choosing order-level grain would lose product-line detail and can cause incorrect aggregation.
 - Interview-ready answer and example recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md.
 - Next action: identify the customer, product and date dimension keys/attributes around FACT_SALES, then reason about safe aggregation and avoiding double-counting. Continue one question at a time.
+
+
+### Learning session — 14 December 2026 (Day 01, Lesson 3: identifying fact and dimension tables)
+
+- Learner proposed separating time/order data and product data into tables, but included OrderID, OrderLineID, Quantity and SalesAmount in those proposed tables.
+- Assessment: partially correct. The learner recognized time and product as useful analytical subjects, but mixed transactional identifiers and measures into dimensions and omitted the customer dimension.
+- Correction taught: FACT_SALES retains the order-line grain, order identifiers, dimension foreign keys (DateKey, ProductKey, CustomerKey) and measures (Quantity, SalesAmount). DIM_DATE stores calendar descriptors; DIM_PRODUCT stores product descriptors; DIM_CUSTOMER stores customer descriptors. Dimensions do not store order-line measures.
+- Explained reporting joins: FACT_SALES to DIM_CUSTOMER for sales by customer, to DIM_PRODUCT for sales by category, and to DIM_DATE for sales by month.
+- Detailed illustrative table structures and the fact-versus-dimension rule recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md.
+- Next action: ask the learner to classify columns into FACT_SALES, DIM_DATE, DIM_PRODUCT and DIM_CUSTOMER in their own words, then check understanding of joins and aggregation. Continue one question at a time.
