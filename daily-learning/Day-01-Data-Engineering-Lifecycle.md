@@ -179,3 +179,48 @@ Fill this section during/after the lesson:
 - [ ] Changes reviewed for secrets and unsuitable data.
 - [ ] GitHub commit/PR published and verified.
 - [ ] Next session starting point recorded.
+
+
+## Lesson 2 — The Data Engineering Lifecycle (14 December 2026)
+
+**Status:** Lifecycle stages introduced; first understanding check reviewed.
+
+### Concepts learned
+
+The lifecycle for the retail platform is:
+
+1. **Data generation:** operational applications create or receive business events. Example: a customer places an order and SQL Server stores the order transaction.
+2. **Data ingestion:** data is moved or captured from source systems into the data platform. Example: Azure Data Factory copies order data from SQL Server into ADLS Gen2. Ingestion can be full or incremental, and batch, micro-batch or streaming.
+3. **Data storage:** ingested data is retained in suitable storage. In this project, ADLS Gen2 preserves files/data in lake zones; Snowflake stores data for warehouse workloads.
+4. **Transformation and processing:** data is cleaned, validated, standardized, deduplicated, integrated and shaped for business use. dbt manages transformations in Snowflake.
+5. **Data serving:** trusted, documented datasets and models are made available to consumers. Examples include Snowflake marts such as FACT_SALES, DIM_CUSTOMER, DIM_PRODUCT and DIM_DATE.
+6. **Data consumption:** analysts and business users query the curated data, build Power BI reports and use the results for decisions.
+
+**Important distinction:** ADF orchestrates and moves/copies data; dbt defines and executes warehouse transformation logic. Tools can have overlapping capabilities, but their responsibilities should be designed clearly.
+
+### Cross-cutting engineering concerns
+
+Security and access control, data quality, metadata and lineage, logging and monitoring, retries, error handling, recovery/replay, reconciliation, performance and cost apply across the lifecycle rather than belonging to only one stage.
+
+### Learner answer and review
+
+**Check 1 — SQL Server to ADLS Gen2 using Azure Data Factory**
+
+Learner answer (faithfully recorded): "Data Ingestion: We copy the exact data from source (SQL Server). Whenever we need the source data we can just collect it from here and also we can use it for idempotency meaning only changed/newly added rows we can pass to next stage."
+
+Assessment: **Mostly correct.** The learner correctly identified Data Ingestion and understood that copying source data into the platform makes it available for downstream work and can support replay. The answer also recognized the value of processing only newly added or changed rows.
+
+Corrections and refinements:
+- The ADF copy from SQL Server to ADLS Gen2 is the **ingestion** stage because it transfers/captures source data into the data platform.
+- Preserving a raw copy supports audit, replay and reprocessing. It avoids repeatedly querying the operational source for every downstream rebuild, although SQL Server may remain the authoritative system of record for orders.
+- Selecting only new or changed rows is **incremental ingestion**. Common mechanisms include a watermark, SQL Server Change Tracking or CDC. The selected change set must also account for updates, deletes, late-arriving data and recovery.
+- **Idempotency is not the same as incremental ingestion.** Idempotency means rerunning the same operation produces the same correct target state without duplicate or incorrect business records. Incremental ingestion can still create duplicates if its write/retry design is unsafe.
+- Safe ingestion commonly combines stable keys, batch/run tracking, deduplication and deterministic writes such as a carefully designed upsert/merge. The implementation depends on the source and target semantics.
+
+### Interview-ready answer
+
+"Azure Data Factory is performing data ingestion: it extracts or copies data from the operational SQL Server source into ADLS Gen2 so downstream processing can use it without repeatedly placing analytical workloads on the OLTP system. Preserving the raw data supports audit and replay. If we need to move only new or changed records, we implement incremental ingestion using a watermark, Change Tracking or CDC. We separately design idempotent writes so retries or replays do not create duplicate or incorrect target records."
+
+### Next learning step
+
+Continue the lifecycle lesson by examining the difference between **data storage** and **data ingestion**, then distinguish **transformation/processing**, **serving** and **consumption** with the retail order example. Ask the learner to explain the next stage before advancing.
