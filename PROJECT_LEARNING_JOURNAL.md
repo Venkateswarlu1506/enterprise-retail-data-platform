@@ -174,3 +174,12 @@ For every session, record:
 - Retail mapping: SQL Server is the OLTP/source system; Snowflake is the OLAP warehouse; Power BI consumes analytical models.
 - Detailed explanation and interview-ready answer recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md under Lesson 3.
 - Next action: compare OLTP and OLAP by workload, data model and query examples, then introduce fact and dimension modeling.
+
+
+### Learning session — 14 December 2026 (Day 01, Lesson 3: query classification check)
+
+- Learner correctly classified the order-status UPDATE as OLTP and the customer-level SUM/GROUP BY query as OLAP.
+- Assessment: correct classification with sound reasoning.
+- Refinements taught: OLTP includes transactional inserts, updates, deletes and operational reads; OLAP is defined by analytical workload and purpose, not simply by use of SUM/GROUP BY or by historical data alone. Heavy analytical queries can compete with operational transactions for compute, memory, storage I/O and concurrency.
+- Interview-ready explanation and both SQL examples recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md.
+- Next action: compare OLTP and OLAP by workload patterns, data models, query shapes and concurrency; then introduce fact and dimension tables. Continue one question at a time.
