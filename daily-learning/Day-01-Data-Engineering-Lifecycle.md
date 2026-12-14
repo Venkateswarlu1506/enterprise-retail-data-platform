@@ -1734,3 +1734,113 @@ A layer is a logical responsibility, not automatically a physical copy. Use view
 No quiz was given; the lesson used a retail example and diagrams, respecting the learner's preference to avoid repetitive questions.
 
 **Next topic:** cloud, on-premises and hybrid data-platform deployment models, with examples and a diagram.
+
+
+## Lesson — On-premises vs Cloud vs Hybrid data platforms (14 December 2026)
+
+### On-premises
+
+The company owns or manages infrastructure in its own data centre: physical servers, storage, networking, database servers and ETL/reporting servers.
+
+- Benefits: direct infrastructure control; may support specific internal, connectivity or data-residency requirements.
+- Trade-offs: company manages hardware lifecycle, capacity, patching, backups, resilience and disaster recovery.
+
+```text
+RETAIL COMPANY DATA CENTRE
++------------------------------+
+| SQL Server                   |
+| Storage                      |
+| ETL / application servers    |
+| Reporting infrastructure     |
++------------------------------+
+              |
+           Employees
+```
+
+### Cloud
+
+The company consumes infrastructure and managed services from a cloud provider such as Azure, AWS or Google Cloud rather than owning all the underlying physical hardware.
+
+- Benefits: services can be provisioned on demand; capacity can often be scaled more easily; managed services can reduce infrastructure administration.
+- Trade-offs: services can incur ongoing usage charges; configuration, identity, network and data security remain the customer's responsibility; provider dependency and connectivity need consideration.
+
+```text
+RETAIL COMPANY
+      |
+  Cloud access
+      |
+      v
+AZURE CLOUD SERVICES
++------------------------------+
+| Azure Data Factory            |
+| ADLS Gen2                     |
++------------------------------+
+      |
+      v
+SNOWFLAKE (cloud warehouse)
+      |
+      v
+POWER BI
+```
+
+Cloud is not automatically free. For this project, use eligible free options where possible, explain costs before any billable resource is provisioned, and obtain explicit approval first.
+
+### Hybrid
+
+Hybrid combines on-premises infrastructure with cloud services. A retailer may keep its operational SQL Server in its data centre while using Azure for ingestion and lake storage and Snowflake for analytical warehousing.
+
+```text
+ON-PREMISES DATA CENTRE
++------------------------------+
+| SQL Server (orders, customers)|
++------------------------------+
+              |
+      Secure connectivity
+              |
+              v
+AZURE CLOUD
++------------------------------+
+| ADF (with SHIR if required)   |
+| ADLS Gen2                     |
++------------------------------+
+              |
+              v
+SNOWFLAKE
+              |
+              v
+POWER BI
+```
+
+For an on-premises SQL Server source, Azure Data Factory can use a Self-hosted Integration Runtime (SHIR) to reach the source system and move data to Azure. Network design, firewall rules, credentials/identity, high availability and monitoring must be designed deliberately.
+
+### Comparison
+
+| Area | On-premises | Cloud | Hybrid |
+|---|---|---|---|
+| Physical hardware | Company manages | Cloud provider manages underlying hardware | Both |
+| Scaling | Often requires capacity planning/procurement | Often easier to provision and scale | Depends on each side |
+| Operations | Mostly company-managed | Shared responsibility | Responsibility spans both |
+| Cost pattern | Hardware and operating costs | Service/usage charges | Combination |
+| Connectivity | Primarily internal networks | Cloud connectivity | Secure links between environments |
+
+Cloud providers manage some layers of infrastructure, but customers still own important security responsibilities such as identities, permissions, data protection, application configuration and access governance.
+
+### How to classify our project
+
+The services selected do not by themselves determine whether the design is cloud or hybrid; the hosting location of the source systems matters.
+
+- If SQL Server is in the retailer's own data centre and ADF, ADLS and Snowflake are cloud services, the end-to-end design is hybrid.
+- If SQL Server is also hosted in Azure and the other components are cloud services, it may be a cloud-hosted architecture.
+- We have not yet committed to where SQL Server will run; treat its deployment location as an architecture decision to make when the environment is designed.
+
+### Key takeaways
+
+1. On-premises: company-managed infrastructure in its own environment.
+2. Cloud: consume provider infrastructure and services.
+3. Hybrid: connect and operate both environments.
+4. Hybrid connectivity, identity, security, monitoring and failure recovery need explicit design.
+5. Do not assume a cloud service is free; review pricing and obtain approval before provisioning billable resources.
+
+No quiz was given; the lesson used retail architecture diagrams and a comparison table.
+
+**Next topic:** requirements, SLAs and SLOs for a data pipeline, using a retail daily-sales report as the example.
