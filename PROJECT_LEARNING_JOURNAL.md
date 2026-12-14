@@ -356,3 +356,14 @@ The README and curriculum already contained high-level architecture flow diagram
 - Explained logical layers versus physical copies, transient Landing versus retained Bronze, Snowflake views versus stored tables, and the need for lineage/run metadata and safe replay.
 - Added a complete text flow diagram to the daily learning note. No quiz was given, respecting the learner's preference for worked explanations.
 - Exact next action: deepen medallion architecture with one retail order example, distinguish logical zones from physical copies, and continue the foundations curriculum without a repetitive quiz.
+
+
+### Worked retail example — one order through ADLS and Snowflake
+
+- Traced sample OrderID 1001 (customer C101, Laptop, quantity 1, unit price ₹80,000, order date 2026-12-14) from SQL Server through ADF, ADLS Landing/Bronze, Snowflake RAW/STAGING/CORE/MARTS and Power BI.
+- Explained that SQL Server remains the operational source of truth; ADF copies source records to ADLS; Landing is the arrival area and may be temporary; Bronze retains source-aligned files with ingestion/run metadata.
+- Explained that ADF loads selected Bronze data into Snowflake RAW tables. Bronze files and RAW tables are different physical representations with distinct replay and warehouse-transformation roles.
+- Demonstrated a dbt STAGING cleanup using TRIM(CustomerName), then described CORE integration of order, order-line, customer and product models.
+- Illustrated a MARTS customer sales model and Power BI consumption. Clarified that production sales metrics need documented rules for discounts, tax, cancellations and refunds, and stable customer identifiers.
+- Added the complete retail-order walkthrough and text architecture diagram to the daily learning note. No quiz was used.
+- Exact next action: briefly consolidate the responsibilities of Landing, Bronze, RAW, STAGING, CORE and MARTS; then proceed to the next foundations topic without a repetitive quiz.
