@@ -33,6 +33,37 @@ Python supports API ingestion, document extraction, validation and focused utili
 
 This is a target architecture, not a claim that cloud resources have already been provisioned. Cloud services will not be created until their costs and free-tier constraints have been reviewed and explicitly approved.
 
+
+### Architecture at a glance
+
+```text
+Operational sources                 Analytics platform
++--------------------+              +----------------------+
+| SQL Server         |              | ADLS Gen2            |
+| CSV / REST / JSON  | ---> ADF --->| Landing / Raw        |
+| PDF / TXT          |              | Processed / Curated  |
++--------------------+              +----------+-----------+
+                                               |
+                                               v
+                                    +----------------------+
+                                    | Snowflake            |
+                                    | RAW -> STAGING       |
+                                    | -> CORE -> MARTS     |
+                                    +----------+-----------+
+                                               |
+                                               v
+                                    +----------------------+
+                                    | dbt transformations  |
+                                    +----------+-----------+
+                                               |
+                                               v
+                                    +----------------------+
+                                    | Power BI             |
+                                    +----------------------+
+```
+
+The daily learning notes include deeper concept diagrams, table relationships and worked data flows. The diagrams are explanatory views of the target design, not evidence that cloud resources have been provisioned.
+
 ## Learning principles
 
 - Learn one concept at a time, then apply it to this project.
