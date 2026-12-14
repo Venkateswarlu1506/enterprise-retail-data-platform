@@ -545,3 +545,18 @@ Key rule reinforced: **facts contain measurements and dimension keys; dimensions
 ### Exact next learning step
 
 Ask the learner to explain, in their own words, which columns belong in FACT_SALES and which belong in DIM_DATE, DIM_PRODUCT and DIM_CUSTOMER. Then use a small join/aggregation example to check how the three requested reports are produced. Continue one question at a time.
+
+
+### Star-schema design confirmation
+
+Learner confirmed that the initial FACT_SALES and dimension-table design is clear.
+
+Confirmed logical design:
+- FACT_SALES: one row per order line; OrderID, OrderLineID, DateKey, ProductKey, CustomerKey, Quantity and SalesAmount.
+- DIM_DATE: DateKey and calendar descriptors such as FullDate, Month, Quarter and Year.
+- DIM_PRODUCT: ProductKey, ProductID and descriptive product attributes such as ProductName, Category and Brand.
+- DIM_CUSTOMER: CustomerKey, CustomerID and descriptive customer attributes such as CustomerName and City.
+
+Status: learner acknowledged understanding of the fact/dimension responsibilities and their relationships. This is a logical design for learning; physical SQL implementation and further dimensional-modeling details remain for later phases.
+
+Exact next step: continue with a column-classification check, then explain how joining FACT_SALES to the dimensions supports sales by customer, product category and month without double-counting.
