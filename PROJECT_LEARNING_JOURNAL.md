@@ -136,3 +136,12 @@ For every session, record:
 - Clarifications taught: ADLS Gen2 is a storage service with storage accounts, containers, directories and files; landing/Bronze/Silver/Gold are logical zones and need not be separate copies; Bronze is minimally transformed and may include technical ingestion metadata; retaining it supports replay after transformation defects.
 - Interview-ready answer and full review recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md.
 - Next action: distinguish transformation/processing from storage, using the SQL Server -> ADF -> ADLS -> Snowflake retail order flow.
+
+
+### Learning session — 14 December 2026 (Day 01, Lesson 2: transformation check)
+
+- Learner proposed deduplicating by OrderID, trimming customer names, converting text dates to a date type, and creating a Gold sales-by-customer view.
+- Assessment: correct core transformation steps and reporting intent.
+- Refinements taught: deduplication key must match table grain (OrderID alone is unsafe for order-line data); invalid dates require explicit handling; Silver is for cleansing/standardization/validation; Gold is for business metrics and aggregates; group by stable CustomerID rather than customer name; define the sales metric and its treatment of discounts, tax, cancellations and refunds.
+- Detailed review and interview-ready answer recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md.
+- Next action: explain the distinction between data serving and data consumption using a Gold sales model and Power BI.
