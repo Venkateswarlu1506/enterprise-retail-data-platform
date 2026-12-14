@@ -1844,3 +1844,141 @@ The services selected do not by themselves determine whether the design is cloud
 No quiz was given; the lesson used retail architecture diagrams and a comparison table.
 
 **Next topic:** requirements, SLAs and SLOs for a data pipeline, using a retail daily-sales report as the example.
+
+
+## Lesson — Data engineering requirements, SLA, SLO and SLI (14 December 2026)
+
+### Start with business requirements
+
+Before designing a pipeline, clarify what the business needs. Example request: "Provide a daily retail sales dashboard to management."
+
+Illustrative requirements (not approved commitments):
+
+| Requirement | Example |
+|---|---|
+| Sources | SQL Server orders and order details |
+| Frequency | Daily |
+| Delivery deadline | Dashboard available by 7:00 AM |
+| Data quality | No duplicate order lines |
+| Reconciliation | Sales totals reconcile with trusted source |
+| History | Retain three years of sales history |
+| Consumers | Sales managers and finance |
+| Security | Only authorized users can access sales data |
+
+```text
+BUSINESS REQUEST
+Daily sales dashboard
+       |
+       v
+GATHER REQUIREMENTS
+Sources, frequency, quality,
+availability, security, retention
+       |
+       v
+DESIGN PIPELINE
+ADF -> ADLS -> Snowflake -> dbt
+       |
+       v
+VALIDATE REQUIREMENTS
+Freshness, completeness, reconciliation
+       |
+       v
+PUBLISH
+Power BI
+```
+
+### SLA — Service Level Agreement
+
+An SLA is an agreed service commitment between a provider and customer/business stakeholders. It can define availability, delivery deadlines, support/incident response, measurement periods and remedies or consequences for missed commitments.
+
+Retail example: "The daily sales dashboard must be available by 7:00 AM on business days." This is an illustrative SLA requirement, not a real contractual commitment.
+
+### SLO — Service Level Objective
+
+An SLO is a measurable target used to manage service performance and help meet the SLA.
+
+Example:
+- SLA: dashboard available by 7:00 AM on business days.
+- SLO: engineering target is for the data to be ready by 6:30 AM on 99% of business days in the measurement period.
+
+The earlier engineering target provides a 30-minute buffer for validation, troubleshooting and recovery. The 99% target and schedule are examples, not commitments.
+
+Illustrative daily schedule:
+
+| Time | Activity |
+|---|---|
+| 2:00 AM | ADF ingestion starts |
+| 4:00 AM | Selected data loaded into Snowflake RAW |
+| 5:30 AM | dbt transformations complete |
+| 6:00 AM | Quality checks and reconciliation complete |
+| 6:30 AM | Engineering readiness target |
+| 7:00 AM | Business delivery deadline |
+
+Actual schedules must be based on measured volume, execution duration, dependencies and recovery time.
+
+### SLI — Service Level Indicator
+
+An SLI is the actual measurement used to assess performance against an SLO.
+
+Example: percentage of business days when data was ready by 6:30 AM.
+
+If 98 of 100 measured business days met the 6:30 AM target:
+
+`SLI = (98 / 100) * 100 = 98%`
+
+If the SLO was 99%, the measured SLI of 98% missed the target.
+
+### Data-pipeline SLIs
+
+A pipeline can complete successfully while delivering incomplete or incorrect data. Monitor the data product as well as the execution.
+
+| Indicator | What it measures | Retail example |
+|---|---|---|
+| Freshness | How recent data is | Orders available by 6:30 AM |
+| Completeness | Whether expected data arrived | Expected order records accounted for |
+| Accuracy | Whether values match trusted source data | Sales totals reconcile |
+| Uniqueness | Whether duplicate business records exist | No duplicate order lines at the defined grain |
+| Availability | Whether consumers can access the data | Power BI model is accessible |
+| Pipeline success | Whether technical execution completed | ADF and dbt jobs complete successfully |
+
+Example: ADF may report success after copying 8,000 records, even though 10,000 were expected. Technical execution succeeded, but the dataset is incomplete. Define expected counts or control totals and reconcile them; do not infer completeness from a green pipeline status.
+
+### End-to-end monitoring
+
+```text
+SQL SERVER
+    |
+    v
+ADF INGESTION
+    | Check extraction success and source counts
+    v
+ADLS BRONZE
+    | Check expected files, sizes and record counts
+    v
+SNOWFLAKE RAW
+    | Check loaded counts and rejected records
+    v
+DBT TRANSFORMATIONS
+    | Check execution, tests and freshness
+    v
+SNOWFLAKE MARTS
+    | Check business rules and sales reconciliation
+    v
+POWER BI
+      Check model/report availability and access
+```
+
+A successful ADF run alone does not prove that the final dashboard is complete, accurate or available. Monitor the full chain, including data quality and consumer access.
+
+### Key takeaways
+
+1. Requirements describe the business outcome and constraints.
+2. SLA is the agreed service commitment.
+3. SLO is a measurable engineering/service target.
+4. SLI is the actual measured result.
+5. Pipeline success is not the same as data correctness or completeness.
+6. Set realistic targets from measured performance and business impact; label examples as examples until stakeholders approve them.
+
+No quiz was given. The lesson used a retail dashboard example, schedule and end-to-end monitoring diagram.
+
+**Next topic:** structured, semi-structured and unstructured data, using retail SQL tables, JSON APIs and PDF invoices.
