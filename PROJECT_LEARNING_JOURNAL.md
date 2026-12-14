@@ -145,3 +145,12 @@ For every session, record:
 - Refinements taught: deduplication key must match table grain (OrderID alone is unsafe for order-line data); invalid dates require explicit handling; Silver is for cleansing/standardization/validation; Gold is for business metrics and aggregates; group by stable CustomerID rather than customer name; define the sales metric and its treatment of discounts, tax, cancellations and refunds.
 - Detailed review and interview-ready answer recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md.
 - Next action: explain the distinction between data serving and data consumption using a Gold sales model and Power BI.
+
+
+### Learning session — 14 December 2026 (Day 01, Lesson 2: serving vs consumption check)
+
+- Learner correctly identified the Gold SALES_BY_CUSTOMER_MONTH model in Snowflake as data serving.
+- Learner initially classified the sales manager viewing the Power BI dashboard as serving too.
+- Assessment: partially correct; clarified that publishing/exposing a trusted Gold model is serving, while Power BI and the manager querying/viewing/interpreting it are consumption.
+- Interview-ready distinction recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md.
+- Next action: recap all six lifecycle stages and complete an end-to-end knowledge check before marking Lesson 2 complete.
