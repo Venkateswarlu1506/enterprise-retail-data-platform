@@ -332,3 +332,16 @@ The README and curriculum already contained high-level architecture flow diagram
 - No quiz was given, respecting the learner's preference to avoid long/repetitive checks.
 - Documentation preference recorded: include useful Markdown diagrams/flowcharts in GitHub learning notes whenever a concept benefits from a visual explanation.
 - Exact next action: explain Data Lake vs Data Warehouse vs Lakehouse, with diagrams mapping ADLS Gen2 and Snowflake to those concepts.
+
+
+### Learning session — 14 December 2026 (Day 01: data lake, data warehouse and lakehouse)
+
+- Explained a data lake as flexible storage for varied source formats and mapped ADLS Gen2 to the lake role.
+- Explained a data warehouse as a managed analytical environment and mapped Snowflake to the warehouse role.
+- Explained the lakehouse as an architecture combining lake-oriented storage with warehouse-like table management, consistency, metadata, governance and analytical query capabilities. Clarified that a lakehouse is not merely a lake and warehouse placed next to each other.
+- Compared common storage patterns and schema-on-read/schema-on-write, noting these are common tendencies rather than absolute rules.
+- Distinguished storage from compute: ADLS Gen2 stores files; ADF/Python can process files; Snowflake stores analytical data and uses virtual warehouses for query/transform compute.
+- Documented the current target architecture as a data lake plus a data warehouse: SQL Server/APIs/files -> ADF -> ADLS Gen2 -> Snowflake -> dbt -> Power BI. The presence of both ADLS Gen2 and Snowflake does not by itself make the architecture a lakehouse.
+- Added visual diagrams and a tool-role mapping to the daily learning note.
+- No quiz was given, respecting the learner's preference for worked explanations instead of repeated checks.
+- Exact next action: explain medallion architecture and map Landing/Bronze/Silver/Gold lake zones to Snowflake RAW/STAGING/CORE/MARTS, including how to avoid unnecessary duplicate copies.
