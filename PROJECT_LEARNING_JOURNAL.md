@@ -213,3 +213,11 @@ For every session, record:
 - Explained reporting joins: FACT_SALES to DIM_CUSTOMER for sales by customer, to DIM_PRODUCT for sales by category, and to DIM_DATE for sales by month.
 - Detailed illustrative table structures and the fact-versus-dimension rule recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md.
 - Next action: ask the learner to classify columns into FACT_SALES, DIM_DATE, DIM_PRODUCT and DIM_CUSTOMER in their own words, then check understanding of joins and aggregation. Continue one question at a time.
+
+
+### Learning session — 14 December 2026 (Day 01, Lesson 3: star-schema design confirmation)
+
+- Learner confirmed understanding of the initial FACT_SALES and DIM_DATE, DIM_PRODUCT and DIM_CUSTOMER logical design.
+- Confirmed grain: one row per order line. Fact table holds order identifiers, dimension foreign keys and measures; dimensions hold descriptive date, product and customer context.
+- Status: initial fact/dimension responsibilities understood; physical SQL implementation and advanced dimensional-modeling topics are deferred to their curriculum phases.
+- Next action: run a column-classification check, then explain fact-to-dimension joins and safe aggregation. Continue one question at a time.
