@@ -193,3 +193,13 @@ For every session, record:
 - Concepts recorded: FACT_SALES contains measures and dimension keys; DIM_CUSTOMER, DIM_PRODUCT and DIM_DATE contain descriptive attributes; facts answer what happened/how much, while dimensions answer who/what/where/when.
 - Interview-ready answer and diagram recorded in the Day 01 worksheet.
 - Next action: compare OLTP and OLAP across workload patterns, data models, query shapes and concurrency; then reinforce the retail star schema and introduce fact-table grain. Continue one question at a time.
+
+
+### Learning session — 14 December 2026 (Day 01, Lesson 3: fact-table grain check)
+
+- Learner answer: "product line within the order."
+- Assessment: correct. The learner identified the FACT_SALES row grain as one product line/order line rather than one complete order.
+- Example reviewed: Order 1001 has two order lines and therefore contributes two fact rows; Order 1002 has one line and contributes one row.
+- Concepts reinforced: grain is the precise meaning of one fact row and must be defined before choosing keys/measures; OrderID + OrderLineID is a candidate key only if that combination is guaranteed unique; quantity and sales amount are measures; customer/product/date are examples of dimension references. Choosing order-level grain would lose product-line detail and can cause incorrect aggregation.
+- Interview-ready answer and example recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md.
+- Next action: identify the customer, product and date dimension keys/attributes around FACT_SALES, then reason about safe aggregation and avoiding double-counting. Continue one question at a time.
