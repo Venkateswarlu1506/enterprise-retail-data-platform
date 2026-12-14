@@ -242,3 +242,43 @@ Clarifications:
 ### Interview-ready answer
 
 "ADLS Gen2 provides durable data-lake storage for data captured from source systems. We preserve a minimally transformed Bronze copy so that if a downstream transformation has a defect, we can correct the logic and replay the retained data rather than depending on another extraction from the operational source. We organize data into logical zones such as landing, Bronze, Silver and Gold, while keeping ingestion metadata and access controls to support traceability and recovery."
+
+
+### Check 3 — Transformation and processing for retail orders
+
+Learner answer (faithfully recorded): identify and remove duplicates using OrderID; trim leading/trailing spaces from customer names; cast order dates from text to a date type; then provide the cleaned data to the processing/transformation layer; finally create a Gold view for total sales by customer name.
+
+Assessment: **Correct core approach, with important modeling refinements.** The learner correctly identified deduplication, text cleansing, type standardization and an analytical aggregation.
+
+Corrections and refinements:
+- Confirm the source table's grain before deduplicating. If each row represents an order header, OrderID may be unique. If each row represents an order line, OrderID alone is not unique; a key such as OrderID + OrderLineID (or a stable source line key) may be required. Removing duplicates using the wrong key can delete valid data.
+- Apply TRIM() (or equivalent) to remove leading/trailing whitespace. Additional casing, null and standardization rules should be explicit business rules rather than arbitrary cleanup.
+- Convert text dates into a proper DATE or TIMESTAMP type using a known format. Invalid values should be reported, quarantined or handled by an agreed rule; do not silently discard them.
+- Keep Silver focused on cleaning, standardization, validation, deduplication and integration. Gold should contain business-ready facts, dimensions, metrics and aggregates.
+- A clean Silver order-line dataset could feed a Gold model such as SALES_BY_CUSTOMER_MONTH.
+- Aggregate using a stable CustomerID, not customer name alone. Different customers can share a name, and a customer's name can change.
+- Sales metrics need a defined business rule: for example, whether total sales means gross amount, net amount after discounts, tax-inclusive revenue, or excludes cancelled/refunded orders. The metric's grain and definition must be agreed before reporting.
+
+### Example transformation design
+
+Silver:
+- Validate required order and customer keys.
+- Deduplicate at the correct row grain.
+- Trim and standardize customer attributes.
+- Convert order dates safely and isolate invalid values.
+- Validate quantities, prices and amounts.
+- Preserve traceability to source records.
+
+Gold:
+- Join to the customer dimension using CustomerID.
+- Group by customer and calendar month.
+- Calculate the agreed sales measure.
+- Publish a reporting-ready model/view with a documented grain.
+
+### Interview-ready answer
+
+"In the Silver transformation stage, I would first confirm the source grain and deduplicate using the correct business key—for an order-line table, that may be OrderID plus OrderLineID rather than OrderID alone. I would trim and standardize customer attributes, safely convert text dates to DATE/TIMESTAMP, validate required keys and numeric values, and quarantine invalid records according to defined rules. In Gold, I would join using a stable CustomerID and aggregate the agreed sales metric by customer and month, publishing a reporting-ready model or view. This keeps data quality work separate from business-level aggregation."
+
+### Next learning step
+
+Continue the lifecycle by distinguishing data serving from data consumption. Use the Gold sales model and Power BI as the example, then check the learner's understanding before moving on.
