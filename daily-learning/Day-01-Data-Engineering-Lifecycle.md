@@ -585,3 +585,11 @@ Question: Where should ProductCategory be stored?
 Learner answer: DIM_PRODUCT, explaining that categories such as Electronics and Clothing describe products and can be associated with product identifiers.
 Assessment: Correct. ProductCategory is descriptive product context, useful for grouping and filtering sales.
 Example: DIM_PRODUCT(ProductKey, ProductName, ProductCategory) can store categories directly in this initial design. A separate category dimension/key is optional when category hierarchies or additional category attributes justify it; it is not required merely because categories exist.
+
+
+### Fact vs dimension column classification — Check 4
+
+Question: Where should SalesAmount (money for a particular order line) be stored?
+Learner answer: In the fact table rather than the product dimension, because it is a quantitative value associated with a particular order line. Learner used the phrase "batch tables"; corrected terminology is "fact table."
+Assessment: Correct. SalesAmount is a numeric measure at the declared order-line grain and belongs in FACT_SALES. The same product can have different sales amounts across different order lines.
+Example: FACT_SALES can hold OrderID, OrderLineID, ProductKey, Quantity and SalesAmount.
