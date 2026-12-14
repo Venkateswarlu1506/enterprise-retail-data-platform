@@ -304,3 +304,14 @@ For every session, record:
 - Project's primary warehouse transformation pattern is ELT. ADF may still perform lightweight technical ingestion tasks; major business transformations happen after loading with dbt/Snowflake.
 - No quiz was given, respecting learner preference to avoid repetitive questions.
 - Exact next action: teach batch vs micro-batch vs streaming, with retail examples and practical trade-offs.
+
+
+### Learning session — 14 December 2026 (Day 01: batch, micro-batch and streaming)
+
+- Explained batch processing as scheduled groups, micro-batch as frequent small groups, and streaming as continuous event processing.
+- Compared freshness, complexity, operational overhead and cost considerations using retail examples: daily sales reporting, frequent inventory updates and payment fraud detection.
+- Project decision: begin with batch and incremental batch using ADF, ADLS Gen2, Snowflake and dbt. Evaluate micro-batches only where fresher data is required; use streaming only for a justified low-latency business need.
+- Key distinction: processing cadence (batch/micro-batch/streaming) is separate from record selection (full vs incremental). A batch pipeline can be incremental.
+- No quiz was given, respecting the learner's preference to avoid long/repetitive checks.
+- Detailed notes recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md.
+- Exact next action: explain data lake vs data warehouse vs lakehouse and map ADLS Gen2 and Snowflake to those concepts.
