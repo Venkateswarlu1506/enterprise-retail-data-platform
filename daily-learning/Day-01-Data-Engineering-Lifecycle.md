@@ -568,3 +568,12 @@ Question: Where should CustomerName be stored?
 Learner answer: DIM_CUSTOMER.
 Assessment: Correct. CustomerName is descriptive customer context, not a transactional measure. FACT_SALES stores CustomerKey as a foreign key to DIM_CUSTOMER rather than repeating the customer name on every order-line fact row.
 Example dimension attributes: CustomerKey, CustomerID, CustomerName, City.
+
+
+### Fact vs dimension column classification — Check 2
+
+Question: Where should Quantity (number of units sold) be stored?
+Learner answer: DIM_PRODUCT, reasoning that quantity is needed for each product.
+Assessment: Partially understandable reasoning, but incorrect table for sales quantity. Correct answer: FACT_SALES.
+Correction: Quantity is a measure of a particular order-line sale. The same product can be sold in many orders and with different quantities, so each order-line fact records its own Quantity alongside ProductKey. Example: ProductKey 501 sold as quantity 2 on Order 1001 and quantity 3 on Order 1002; total quantity sold is 5 when aggregated.
+Important distinction: current stock on hand is not the same as quantity sold. Inventory balances belong in an inventory fact/snapshot design; DIM_PRODUCT holds descriptive product attributes.
