@@ -345,3 +345,14 @@ The README and curriculum already contained high-level architecture flow diagram
 - Added visual diagrams and a tool-role mapping to the daily learning note.
 - No quiz was given, respecting the learner's preference for worked explanations instead of repeated checks.
 - Exact next action: explain medallion architecture and map Landing/Bronze/Silver/Gold lake zones to Snowflake RAW/STAGING/CORE/MARTS, including how to avoid unnecessary duplicate copies.
+
+
+### Learning session — 14 December 2026 (Day 01: ADLS zones vs Snowflake layers)
+
+- Learner asked why ADLS Gen2 has Landing/Bronze/Silver/Gold while Snowflake has RAW/STAGING/CORE/MARTS, and expressed confusion about apparently repeating the same processing.
+- Explained that ADLS Gen2 is file-based lake storage and Snowflake is the analytical warehouse; each set of layer names organizes data within its own environment and does not require two complete sets of physical copies.
+- Recommended initial project design: ADLS Landing/Bronze for arrival and durable source preservation; load selected data into Snowflake RAW; perform main analytical transformations with dbt in Snowflake STAGING/CORE/MARTS.
+- Clarified that ADLS Silver/Gold are optional when lake-based consumers or requirements need curated files directly from ADLS. Avoid building both sets without a justified consumer/use case because this adds storage, compute, orchestration and maintenance.
+- Explained logical layers versus physical copies, transient Landing versus retained Bronze, Snowflake views versus stored tables, and the need for lineage/run metadata and safe replay.
+- Added a complete text flow diagram to the daily learning note. No quiz was given, respecting the learner's preference for worked explanations.
+- Exact next action: deepen medallion architecture with one retail order example, distinguish logical zones from physical copies, and continue the foundations curriculum without a repetitive quiz.
