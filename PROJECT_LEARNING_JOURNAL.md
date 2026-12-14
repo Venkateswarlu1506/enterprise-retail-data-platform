@@ -257,3 +257,9 @@ For every session, record:
 - Question: Where should OrderDate be represented?
 - Learner answer: Both FACT_SALES and DIM_DATE, because the fact records the transaction and the date dimension provides time context.
 - Assessment: Correct concept. Refinement: FACT_SALES stores DateKey as a foreign key; DIM_DATE stores FullDate and calendar attributes (day/month/quarter/year). Avoid redundantly copying all calendar attributes into the fact.
+
+
+### Fact/dimension classification practice — Check 6
+- Question: Where does Brand belong?
+- Learner answer: DIM_PRODUCT, because brand describes the product.
+- Assessment: Correct. Brand is a descriptive product attribute; FACT_SALES references the product through ProductKey.
