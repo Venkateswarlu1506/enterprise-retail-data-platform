@@ -379,3 +379,14 @@ The README and curriculum already contained high-level architecture flow diagram
 - Decided not to build ADLS Silver/Gold by default. Add them only when lake-based consumers or other requirements need curated files directly from ADLS. Discussed views versus materialized tables and avoiding unnecessary storage/compute/maintenance.
 - Added a retail data-flow diagram and mapping table to the daily learning note. No quiz was given.
 - Exact next action: teach cloud, on-premises and hybrid deployment models with retail examples and a diagram.
+
+
+### Learning session — 14 December 2026 (Day 01: on-premises, cloud and hybrid)
+
+- Explained on-premises infrastructure as company-managed data-centre hardware and services; cloud as consuming provider infrastructure/managed services; and hybrid as combining both environments.
+- Compared benefits and trade-offs: control, hardware operations, scaling, usage charges, security responsibilities and connectivity.
+- Applied the concepts to the retail platform. If SQL Server is in the retailer's data centre while ADF, ADLS Gen2 and Snowflake are cloud services, the end-to-end design is hybrid. If SQL Server is also cloud-hosted, it may be a cloud architecture.
+- Explained that ADF can use Self-hosted Integration Runtime (SHIR) to connect to an on-premises SQL Server, with network, identity, firewall, high availability and monitoring design required.
+- Clarified that cloud is not automatically free and that no billable resources will be provisioned without cost explanation and explicit approval.
+- Added on-premises, cloud and hybrid diagrams and a comparison table to the daily learning note. No quiz was given.
+- Exact next action: teach data-platform requirements, SLAs and SLOs using a retail daily-sales report example.
