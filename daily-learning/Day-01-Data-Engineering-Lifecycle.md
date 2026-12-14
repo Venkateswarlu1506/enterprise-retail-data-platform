@@ -1641,3 +1641,96 @@ Orders + OrderDetails + Customers + Products
 **Why keep both Bronze and RAW?** They serve different operational purposes. Bronze is the retained lake copy of source files; RAW is the loaded warehouse representation used by downstream SQL models. We should retain both only with a clear purpose and appropriate retention/cost policy. We do not need to build ADLS Silver/Gold in this first implementation because dbt/Snowflake will perform the main analytical refinement.
 
 **Learner preference:** This was taught as a worked example with diagrams, not a quiz. Continue with one useful check-in at most after a substantial explanation.
+
+
+## Lesson — Medallion Architecture and practical layer mapping (14 December 2026)
+
+### What medallion architecture means
+
+Medallion Architecture organizes data into progressively refined layers:
+
+- **Bronze:** preserve source-aligned data with minimal changes and enough metadata to trace its origin.
+- **Silver:** clean, standardize, validate, deduplicate at the correct grain, and integrate data where appropriate.
+- **Gold:** publish business-ready models, facts, dimensions, aggregates and metrics for defined consumers.
+
+The layers represent data quality/refinement responsibilities. They do not inherently require separate physical copies or separate products.
+
+### Retail example
+
+Source order records:
+
+| OrderID | CustomerID | CustomerName | Quantity |
+|---|---|---|---:|
+| 1001 | C101 | ` Ravi ` | 1 |
+| 1002 | C102 | Priya | 2 |
+| 1003 | C101 | Ravi | 1 |
+
+- Bronze preserves the source-aligned representation, including the whitespace in `" Ravi "`, plus ingestion metadata.
+- Silver standardizes the customer name, validates keys and quantities, and handles duplicates according to the actual source grain and business key. Invalid records need an explicit reject/quarantine or correction rule.
+- Gold can aggregate valid sales/quantity by stable CustomerID and expose a business-ready result.
+
+Illustrative Gold result:
+
+| CustomerID | CustomerName | TotalQuantity |
+|---|---|---:|
+| C101 | Ravi | 2 |
+| C102 | Priya | 2 |
+
+### How our architecture implements the refinement
+
+Medallion describes the refinement pattern; ADLS Gen2 and Snowflake are the environments in which we implement selected responsibilities.
+
+```text
+SOURCE SYSTEMS
+      |
+      v
+ADF INGESTION
+      |
+      v
+ADLS GEN2
+  LANDING  -> incoming files
+      |
+  BRONZE   -> preserved source-aligned files
+      |
+      | selected data loaded by ADF
+      v
+SNOWFLAKE
+  RAW      -> loaded source representation
+      |
+  STAGING  -> cleaned/standardized source models
+      |
+  CORE     -> integrated business models
+      |
+  MARTS    -> business-ready analytics
+      |
+      v
+POWER BI
+```
+
+Purpose-based mapping (not an exact one-to-one equivalence):
+
+| Medallion concept | Initial project implementation |
+|---|---|
+| Bronze | ADLS Bronze; Snowflake RAW is the loaded warehouse representation |
+| Silver | Mainly Snowflake STAGING and CORE |
+| Gold | Mainly Snowflake MARTS |
+
+STAGING and CORE split responsibilities that may be grouped within a Silver layer in another design. MARTS is our main Gold-like reporting layer.
+
+### Why not build Silver and Gold in ADLS too?
+
+We will not build ADLS Silver/Gold by default. They are useful if another application, data-science workload or consumer needs curated files directly from the lake. Without that requirement, implementing the same refinement in both ADLS and Snowflake can create unnecessary copies, compute, orchestration and maintenance.
+
+A layer is a logical responsibility, not automatically a physical copy. Use views where a logical warehouse model is sufficient; materialize tables when performance, reuse, isolation or other requirements justify stored results. Retention and lineage should be deliberate.
+
+### Key takeaways
+
+1. Bronze protects source history and supports replay.
+2. Silver improves quality and consistency.
+3. Gold presents trusted business meaning.
+4. The platform and the layer are different concepts: ADLS is lake storage; Snowflake is the warehouse.
+5. Our first implementation uses ADLS Landing/Bronze and Snowflake RAW/STAGING/CORE/MARTS, with dbt performing the main warehouse transformations.
+
+No quiz was given; the lesson used a retail example and diagrams, respecting the learner's preference to avoid repetitive questions.
+
+**Next topic:** cloud, on-premises and hybrid data-platform deployment models, with examples and a diagram.
