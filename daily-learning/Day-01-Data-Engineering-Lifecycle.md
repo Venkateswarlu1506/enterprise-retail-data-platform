@@ -2131,3 +2131,181 @@ The original document is evidence; extracted fields make its contents queryable.
 No quiz was given. The lesson used SQL, JSON and invoice examples plus an end-to-end architecture diagram.
 
 **Next topic:** data formats—CSV, JSON, XML, Parquet, Avro and ORC—and why engineers choose one format over another.
+
+
+## Lesson — Data file formats: CSV, JSON, XML, Parquet, Avro and ORC (14 December 2026)
+
+### CSV — delimited text
+
+Example:
+
+```csv
+OrderID,CustomerID,OrderAmount
+1001,C101,80000
+1002,C102,42000
+1003,C103,15000
+```
+
+- Human-readable and widely supported.
+- Good for simple table exports and exchanges.
+- Does not inherently enforce column types or nested structures.
+- Delimiter, quoting, escaping, encoding, header and null conventions must be agreed.
+- Retail use: simple SQL Server orders/customer exports.
+
+### JSON — nested text records
+
+Example:
+
+```json
+{
+  "productId": "P101",
+  "productName": "Laptop",
+  "price": 80000,
+  "attributes": {
+    "brand": "ABC",
+    "ram": "16GB"
+  }
+}
+```
+
+- Human-readable key/value structure with nested objects and arrays.
+- Common for REST API payloads and events.
+- Flexible, but schema and data-type changes require validation and compatibility handling.
+- Retail use: product catalogue API responses.
+
+### XML — hierarchical tagged text
+
+Example:
+
+```xml
+<order>
+    <orderId>1001</orderId>
+    <customerId>C101</customerId>
+    <amount>80000</amount>
+</order>
+```
+
+- Hierarchical tags, attributes and namespaces.
+- Can be validated with an XSD schema.
+- More verbose than many alternatives.
+- Retail use: supplier or enterprise integrations that exchange XML.
+
+### Parquet — columnar binary format
+
+Parquet stores data by column within row groups rather than storing each complete row together. It is designed for analytical workloads, compression and efficient column reads. It stores schema/type information and is not intended for manual editing.
+
+Conceptual layout:
+
+```text
+OrderID:    1001, 1002, 1003
+CustomerID: C101, C102, C103
+Amount:     80000, 42000, 15000
+```
+
+For a query that only needs Amount, a compatible engine can read that column without reading all other columns (column pruning). Retail use: processed sales history and analytical lake datasets.
+
+### Avro — row-oriented binary serialization
+
+Avro serializes records according to a schema. The schema is often represented as JSON, but the serialized data itself is binary.
+
+Illustrative schema:
+
+```json
+{
+  "type": "record",
+  "name": "Order",
+  "fields": [
+    {"name": "orderId", "type": "long"},
+    {"name": "customerId", "type": "string"},
+    {"name": "amount", "type": "double"}
+  ]
+}
+```
+
+- Stores records in a row-oriented representation.
+- Schema-based serialization and defined schema-evolution compatibility rules.
+- Useful for record exchange and event-oriented systems.
+- Retail use: order event exchange between services where a schema-based record format is useful.
+
+### ORC — Optimized Row Columnar
+
+ORC is a columnar binary format designed for analytical processing. It supports compression, statistics and selective column reads/row-group or stripe skipping in compatible engines. It is often encountered in Hive-oriented ecosystems. Retail use: large analytical datasets where the processing engine supports ORC well.
+
+### Comparison
+
+| Format | Representation | Human-readable? | Common fit |
+|---|---|---|---|
+| CSV | Delimited text rows | Yes | Simple exports/exchange |
+| JSON | Nested text objects/arrays | Yes | APIs and event payloads |
+| XML | Hierarchical tagged text | Yes | Enterprise integrations |
+| Parquet | Columnar binary | No | Analytical lake storage |
+| Avro | Schema-based row-oriented binary | No | Record serialization/exchange |
+| ORC | Columnar binary | No | Large-scale analytics in compatible systems |
+
+### Row-oriented vs column-oriented
+
+```text
+ROW-ORIENTED (conceptual Avro record layout)
+Order 1001: C101, 80000
+Order 1002: C102, 42000
+Order 1003: C103, 15000
+
+COLUMN-ORIENTED (conceptual Parquet/ORC layout)
+OrderID:  1001, 1002, 1003
+Customer: C101, C102, C103
+Amount:   80000, 42000, 15000
+```
+
+Row-oriented formats are useful when records are serialized or consumed as whole records. Columnar formats are often efficient for analytics that scan many rows but need only a subset of columns. Actual performance depends on file layout, compression, engine, query and workload; neither format is universally best.
+
+### Initial format choices for our retail platform
+
+| Source or purpose | Starting format |
+|---|---|
+| Simple SQL Server exports | CSV |
+| REST API responses | JSON |
+| Supplier integration requiring it | XML |
+| Curated analytical lake files | Parquet, when justified |
+| Schema-based record/event exchange | Avro, if needed |
+| Analytical files in an ORC-compatible ecosystem | ORC, if needed |
+
+```text
+SQL SERVER
+    |
+    v
+   CSV -------------------+
+                          |
+REST API                  v
+    |                  ADLS GEN2
+    v                     |
+   JSON                   | preserve original source
+    |                     |
+    +---------------------+
+                          |
+                transform/curate if useful
+                          |
+                          v
+                       PARQUET
+                          |
+                          v
+                 ANALYTICAL CONSUMERS
+
+XML supplier feeds -> retain/parse as required
+Avro events        -> use if schema-based event exchange is needed
+ORC                -> use if the selected analytical ecosystem benefits
+```
+
+Do not convert every incoming file to Parquet automatically. Preserve original source files when audit, lineage or replay requires it; create curated Parquet outputs when an actual analytical or storage-efficiency benefit justifies the additional processing and copies. Snowflake supports loading/querying selected formats including CSV, JSON and Parquet; exact loading design depends on the source and target schema.
+
+### Key takeaways
+
+1. CSV is a simple tabular exchange format.
+2. JSON and XML represent hierarchical or nested information.
+3. Parquet and ORC are columnar analytical formats.
+4. Avro is a schema-based row-oriented serialization format.
+5. Choose a format based on producer, consumer, query pattern, schema evolution, interoperability and operational cost—not popularity alone.
+6. Preserve originals when needed; avoid needless conversion and duplicate storage.
+
+No quiz was given. The lesson used examples and row/column layout diagrams.
+
+**Next topic:** data engineering architecture patterns and how to choose between batch, incremental and event-driven ingestion at a high level before we move into SQL Server.
