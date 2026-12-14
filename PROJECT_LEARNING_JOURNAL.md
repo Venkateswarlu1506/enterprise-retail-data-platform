@@ -244,3 +244,10 @@ For every session, record:
 - Learner answer: DIM_PRODUCT; category values describe products and relate to product identifiers.
 - Assessment: Correct. ProductCategory is descriptive context used to group/filter sales.
 - Refinement: store the category name directly in DIM_PRODUCT for the initial design. A separate category dimension is optional when hierarchies or additional attributes warrant it.
+
+
+### Fact/dimension classification practice — Check 4
+- Question: Where does SalesAmount for a particular order line belong?
+- Learner answer: Fact table, because it is quantitative and belongs to an order line.
+- Assessment: Correct. SalesAmount is a measure at the order-line grain and belongs in FACT_SALES; it can vary for the same product across orders.
+- Terminology correction: "fact table" (not "batch table").
