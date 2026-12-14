@@ -237,3 +237,10 @@ For every session, record:
 - Correction: Sales Quantity belongs in FACT_SALES because it is measured per order line. The same product can have different quantities across orders; aggregate those fact rows to calculate total units sold.
 - Distinction: stock on hand is an inventory measure and belongs in an inventory fact/snapshot design, not in DIM_PRODUCT. Product dimension stores descriptive product attributes.
 - Next: continue with the next classification check after this correction.
+
+
+### Fact/dimension classification practice — Check 3
+- Question: Where does ProductCategory belong?
+- Learner answer: DIM_PRODUCT; category values describe products and relate to product identifiers.
+- Assessment: Correct. ProductCategory is descriptive context used to group/filter sales.
+- Refinement: store the category name directly in DIM_PRODUCT for the initial design. A separate category dimension is optional when hierarchies or additional attributes warrant it.
