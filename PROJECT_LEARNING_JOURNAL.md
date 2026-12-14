@@ -423,3 +423,16 @@ The README and curriculum already contained high-level architecture flow diagram
 - Emphasized retaining original files for audit/replay where required and avoiding automatic conversion or duplicate copies without a concrete benefit.
 - Added examples, comparison table and architecture diagram to the daily learning note. No quiz was given.
 - Exact next action: teach high-level data engineering architecture patterns and distinguish batch, incremental and event-driven ingestion before moving into SQL Server.
+
+
+### Learning session — 14 December 2026 (Day 01: data engineering architecture patterns)
+
+- Connected the platform components into a complete source-to-consumption architecture.
+- Explained scheduled batch processing with a nightly retail sales example.
+- Explained incremental ingestion as selecting new/changed records, distinguishing it from batch cadence; covered watermarks, SQL Server Change Tracking and CDC at a high level.
+- Reinforced that incremental selection still needs safe retries, idempotent target handling and reconciliation.
+- Explained event-driven processing with payment-confirmed events and clarified that event-driven triggers are not automatically continuous streaming.
+- Introduced Lambda (batch plus speed paths) and Kappa (retained event log plus stream processing/replay), including their complexity and operational trade-offs.
+- Chose scheduled incremental batch as the initial project pattern; defer Lambda, Kappa and streaming until a real latency requirement justifies them.
+- Added retail architecture diagrams and pattern comparison to the daily learning note. No quiz was given.
+- Exact next action: consolidate foundations and begin SQL Server fundamentals—relational databases, tables, rows, columns, data types, keys and relationships.
