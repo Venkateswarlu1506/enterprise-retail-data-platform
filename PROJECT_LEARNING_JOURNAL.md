@@ -221,3 +221,10 @@ For every session, record:
 - Confirmed grain: one row per order line. Fact table holds order identifiers, dimension foreign keys and measures; dimensions hold descriptive date, product and customer context.
 - Status: initial fact/dimension responsibilities understood; physical SQL implementation and advanced dimensional-modeling topics are deferred to their curriculum phases.
 - Next action: run a column-classification check, then explain fact-to-dimension joins and safe aggregation. Continue one question at a time.
+
+
+### Fact/dimension classification practice — Check 1
+- Question: Where does CustomerName belong?
+- Learner answer: DIM_CUSTOMER.
+- Assessment: Correct. CustomerName is descriptive customer context; FACT_SALES carries CustomerKey as the foreign key.
+- Next: classify the next column, one question at a time.
