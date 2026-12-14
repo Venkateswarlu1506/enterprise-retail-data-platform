@@ -601,3 +601,10 @@ Question: Where should OrderDate be represented?
 Learner answer: Both FACT_SALES and DIM_DATE, explaining that the fact records the sale and the date dimension provides the time context.
 Assessment: Correct concept (option C), with a modeling refinement.
 Correction/refinement: In this star-schema design, FACT_SALES stores DateKey as a foreign key to DIM_DATE. DIM_DATE stores FullDate and calendar attributes such as Day, Month, Quarter and Year. The fact table generally does not need to repeat all calendar attributes or a redundant full date when DateKey identifies the date. DateKey joins the fact to the date dimension for time-based analysis.
+
+
+### Fact vs dimension column classification — Check 6
+
+Question: Where should Brand (e.g., Samsung, Apple, Dell) be stored?
+Learner answer: DIM_PRODUCT, because products have different brands and brand describes the product.
+Assessment: Correct. Brand is a descriptive product attribute in DIM_PRODUCT and can be used to group/filter sales. FACT_SALES records the sale and references the product through ProductKey rather than repeating brand text on every order line.
