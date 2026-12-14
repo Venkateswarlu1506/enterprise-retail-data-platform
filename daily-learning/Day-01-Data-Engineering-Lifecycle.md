@@ -282,3 +282,25 @@ Gold:
 ### Next learning step
 
 Continue the lifecycle by distinguishing data serving from data consumption. Use the Gold sales model and Power BI as the example, then check the learner's understanding before moving on.
+
+
+### Check 4 — Data serving versus data consumption
+
+Learner answer (faithfully recorded): identified the Gold model SALES_BY_CUSTOMER_MONTH as data serving. The learner then described the sales manager viewing sales by customer in Power BI as data serving as well.
+
+Assessment: **Partially correct.** The Gold model was correctly identified as the serving layer. The Power BI dashboard being opened and used by the sales manager is consumption, not serving.
+
+Correction:
+- **Data serving** is the publication/exposure of trusted, prepared datasets for downstream users and tools. In this example, the Gold model SALES_BY_CUSTOMER_MONTH in Snowflake is the served analytical asset.
+- **Data consumption** is the use of that served data by a BI tool or person. Power BI connects to the model; the sales manager views, filters, compares and interprets the dashboard.
+- Easy distinction: serving = making trusted data available; consumption = using it to answer questions and make decisions.
+
+Example: when a manager uses the dashboard to identify customers whose monthly purchases are declining, the manager is consuming data.
+
+### Interview-ready answer
+
+"The Gold SALES_BY_CUSTOMER_MONTH model in Snowflake is part of data serving because it exposes trusted, business-ready data. Power BI and the sales manager represent data consumption: Power BI reads the model, and the manager uses the dashboard to analyze trends and make decisions."
+
+### Lesson 2 progress
+
+The learner has now reviewed generation, ingestion, storage, transformation/processing, serving and consumption through the retail order example. Continue with a lifecycle recap and a short end-to-end knowledge check before marking Lesson 2 complete.
