@@ -270,3 +270,9 @@ For every session, record:
 - Learner answer: FACT_SALES.
 - Assessment: Correct. With one row per order line, an order with multiple lines repeats OrderID across those fact rows; OrderLineID distinguishes each line.
 - Refinement: OrderID retained in the fact without a separate descriptive dimension is commonly called a degenerate dimension.
+
+
+### Fact/dimension classification practice — Check 8
+- Question: Where does CustomerKey belong?
+- Learner answer: Both FACT_SALES and DIM_CUSTOMER.
+- Assessment: Correct. DIM_CUSTOMER.CustomerKey is the primary key; FACT_SALES.CustomerKey is the foreign key referencing it. One customer key may appear in many fact rows.
