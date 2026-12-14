@@ -1272,3 +1272,197 @@ Incremental selection does not automatically guarantee idempotency. We must sepa
 Use **batch** when scheduled freshness is sufficient, **micro-batch** when frequent small updates are needed, and **streaming** when events must be processed continuously with low latency. Choose based on business requirements, reliability and cost—not because one pattern sounds more advanced.
 
 **Exact next topic:** Data Lake vs Data Warehouse vs Lakehouse, with diagrams showing how ADLS Gen2 and Snowflake fit into the architecture.
+
+
+## Lesson — Data Lake vs Data Warehouse vs Lakehouse (14 December 2026)
+
+### 1. Data Lake
+
+A data lake is a storage environment for data in many formats, often close to the format in which it arrived from its source. It can hold structured, semi-structured and unstructured data.
+
+Retail examples:
+- CSV extracts of orders and customers.
+- JSON responses from product catalogue APIs.
+- Parquet files containing processed sales data.
+- PDF invoices and text documents.
+- Historical source extracts retained for audit and replay.
+
+ADLS Gen2 is the data-lake storage service selected for this project.
+
+```text
+                ADLS GEN2
+                    |
+       +------------+------------+
+       |            |            |
+       v            v            v
+    LANDING       BRONZE       SILVER
+  Incoming files  Preserved    Cleaned and
+                  source data  standardized
+                                  |
+                                  v
+                                GOLD
+                         Curated data for use
+```
+
+A lake does not automatically make every stored file clean, integrated or ready for reporting. Processing, metadata, quality rules, access controls and governance are still required.
+
+**Schema-on-read:** commonly associated with data lakes. Data can be stored before every consumer applies a single rigid table structure. A processing engine interprets or applies structure when reading it. This does not mean lakes have no schemas or quality rules.
+
+### 2. Data Warehouse
+
+A data warehouse is designed to support analytical queries and reporting. Data is organized into managed structures with defined columns, data types, relationships and business meaning.
+
+Snowflake is the warehouse selected for this project.
+
+```text
+                 SNOWFLAKE
+                     |
+                     v
+                   RAW
+            Source-aligned data
+                     |
+                     v
+                 STAGING
+          Clean and standardize
+                     |
+                     v
+                   CORE
+          Integrated business data
+                     |
+                     v
+                  MARTS
+        Facts, dimensions, metrics
+                     |
+                     v
+                  POWER BI
+```
+
+Our retail sales mart can contain:
+- FACT_SALES — order-line sales, quantity and sales amount.
+- DIM_CUSTOMER — customer name and city.
+- DIM_PRODUCT — product name, category and brand.
+- DIM_DATE — date, month, quarter and year.
+
+This structure supports questions such as monthly sales by product category or total sales by customer.
+
+**Schema-on-write:** commonly associated with warehouses. Data is shaped into defined structures as it is loaded or prepared for analytical tables. A warehouse may still have raw or staging areas that are less refined.
+
+### 3. Lakehouse
+
+A lakehouse is an architecture that aims to combine flexible, file-oriented lake storage with capabilities often associated with warehouses: managed tables, metadata, transactional consistency, governance and efficient analytical queries.
+
+```text
+              DATA LAKEHOUSE
+                     |
+         +-----------+-----------+
+         |                       |
+         v                       v
+  Object/file storage      Table management
+  Parquet and other        Metadata, transactions,
+  open formats             schema and governance
+         |                       |
+         +-----------+-----------+
+                     |
+                     v
+              Query engines
+                     |
+                     v
+          Analytics and reporting
+```
+
+A lakehouse is not merely a lake and a warehouse placed next to each other. The architecture must deliberately provide the table-management, consistency, metadata, governance and query capabilities over lake-oriented storage.
+
+### 4. Comparison
+
+| Area | Data Lake | Data Warehouse | Lakehouse |
+|---|---|---|---|
+| Main purpose | Store varied data | Analytical queries and reporting | Combine lake flexibility with warehouse capabilities |
+| Typical storage | Files and objects | Managed analytical tables | Often files with managed table formats |
+| Formats | CSV, JSON, Parquet, PDF, etc. | Structured tables; may also support semi-structured data | Often open file and table formats |
+| Schema approach | Often schema-on-read | Often schema-on-write | Can support both patterns |
+| Main consideration | Needs processing and governance to make data useful | Requires modelling and compute-cost management | Requires deliberate architecture and operational design |
+
+These are common patterns, not strict rules. Modern platforms can support capabilities from more than one category.
+
+### 5. Storage versus compute
+
+- **Storage** holds the data.
+- **Compute** performs work on the data: filtering, joining, transforming and aggregating.
+
+```text
+             DATA PLATFORM
+                  |
+        +---------+---------+
+        |                   |
+        v                   v
+     STORAGE              COMPUTE
+  Keep the data       Process the data
+  ADLS files          ADF / Python
+  Snowflake tables    Snowflake virtual
+                      warehouses
+        |                   |
+        +---------+---------+
+                  |
+                  v
+          Useful data outputs
+```
+
+ADLS Gen2 stores files. ADF, Python or another processing engine can process files. Snowflake stores and manages warehouse data and uses virtual warehouses to execute queries and transformations. Storage and compute are distinct responsibilities, even when a service manages both.
+
+### 6. Our project architecture: lake plus warehouse
+
+```text
+       OPERATIONAL SOURCES
+ SQL Server | APIs | CSV | JSON | PDFs
+                  |
+                  v
+        AZURE DATA FACTORY
+          Ingestion/orchestration
+                  |
+                  v
+        +---------------------+
+        | ADLS GEN2           |
+        | DATA LAKE           |
+        |                     |
+        | Landing / Bronze    |
+        | Silver / Gold       |
+        +---------------------+
+                  |
+                  | Load selected data
+                  v
+        +---------------------+
+        | SNOWFLAKE           |
+        | DATA WAREHOUSE      |
+        |                     |
+        | RAW -> STAGING      |
+        | -> CORE -> MARTS    |
+        +---------------------+
+                  |
+                  v
+                POWER BI
+```
+
+Project decisions:
+1. ADLS Gen2 provides flexible file storage and preserves source data for replay and audit.
+2. Snowflake provides the managed analytical environment for SQL transformations and reporting models.
+3. dbt develops, tests and documents transformations executed in Snowflake.
+4. Power BI consumes trusted analytical models.
+5. The current design is a **data lake plus data warehouse** architecture. Having ADLS Gen2 and Snowflake together does not automatically make it a lakehouse. We would need to deliberately adopt lakehouse table-management and related capabilities to use that description.
+
+### 7. Tool mapping
+
+| Tool | Role in our platform |
+|---|---|
+| ADLS Gen2 | Data lake storage |
+| Snowflake | Data warehouse and analytical compute |
+| dbt Core | Transformation development, testing and documentation |
+| Azure Data Factory | Ingestion and orchestration |
+| Power BI | Analytics and consumption |
+
+### Key takeaway
+
+A data lake is primarily about flexible storage of varied data; a data warehouse is primarily about managed analytical data and queries; a lakehouse aims to combine lake storage with warehouse-like table and governance capabilities. Choose based on requirements, governance, skills, reliability and cost—not because one label sounds newer.
+
+### Exact next topic
+
+Medallion architecture — Landing, Bronze, Silver and Gold; how the lake zones differ from Snowflake RAW, STAGING, CORE and MARTS; and how to avoid unnecessary duplicate copies.
