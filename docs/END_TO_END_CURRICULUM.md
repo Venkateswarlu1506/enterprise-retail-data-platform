@@ -23,6 +23,27 @@ For each topic: define the business problem; explain why it matters; walk throug
 
 Each learning day ends with a GitHub update and verification. Target study time is approximately two hours per day, with pauses for questions.
 
+
+### Phase 01 visual learning path
+
+```text
+Sources -> Ingestion -> Storage -> Transformation
+       -> Serving -> Consumption
+
+OLTP (transactions) -> ingestion -> OLAP (analysis)
+
+Bronze (preserve) -> Silver (clean/integrate)
+                  -> Gold (business-ready)
+
+ETL: Extract -> Transform -> Load
+ELT: Extract -> Load -> Transform
+
+Batch | Micro-batch | Streaming
+(scheduled groups | frequent groups | continuous events)
+```
+
+Each daily lesson should expand the relevant line into a worked diagram and map it to the retail platform.
+
 ## Phase 01 — Data engineering foundations and architecture
 
 - Data engineer responsibilities and the end-to-end data lifecycle.
