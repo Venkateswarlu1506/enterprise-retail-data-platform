@@ -412,3 +412,14 @@ The README and curriculum already contained high-level architecture flow diagram
 - Worked through a supplier invoice extraction flow: retain original PDF, extract fields with Python/OCR, validate, quarantine uncertain results, load trusted fields and preserve lineage to the original document.
 - Added source-type and end-to-end pipeline diagrams to the daily learning note. No quiz was given.
 - Exact next action: teach data formats—CSV, JSON, XML, Parquet, Avro and ORC—and the trade-offs that guide format selection.
+
+
+### Learning session — 14 December 2026 (Day 01: data file formats)
+
+- Explained CSV as delimited tabular text, JSON as nested key/value text, XML as hierarchical tagged text, Parquet and ORC as columnar binary formats, and Avro as schema-based row-oriented binary serialization.
+- Compared readability, layout and typical use cases with retail examples.
+- Used row-oriented versus column-oriented diagrams to explain why columnar formats can be efficient when analytical queries read only selected columns. Qualified that actual performance depends on engine, file layout, compression and workload.
+- Recommended CSV for simple SQL Server exports, JSON for REST APIs, XML when required by suppliers, and Parquet for curated analytical lake files when justified. Avro and ORC remain optional choices for specific compatible use cases.
+- Emphasized retaining original files for audit/replay where required and avoiding automatic conversion or duplicate copies without a concrete benefit.
+- Added examples, comparison table and architecture diagram to the daily learning note. No quiz was given.
+- Exact next action: teach high-level data engineering architecture patterns and distinguish batch, incremental and event-driven ingestion before moving into SQL Server.
