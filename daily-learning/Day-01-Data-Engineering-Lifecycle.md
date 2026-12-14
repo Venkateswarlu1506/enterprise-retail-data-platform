@@ -608,3 +608,11 @@ Correction/refinement: In this star-schema design, FACT_SALES stores DateKey as 
 Question: Where should Brand (e.g., Samsung, Apple, Dell) be stored?
 Learner answer: DIM_PRODUCT, because products have different brands and brand describes the product.
 Assessment: Correct. Brand is a descriptive product attribute in DIM_PRODUCT and can be used to group/filter sales. FACT_SALES records the sale and references the product through ProductKey rather than repeating brand text on every order line.
+
+
+### Fact vs dimension column classification — Check 7
+
+Question: Where should OrderID be stored?
+Learner answer: FACT_SALES.
+Assessment: Correct. The fact grain is one row per order line, so an order containing multiple lines can have the same OrderID on multiple fact rows, with a different OrderLineID for each line.
+Refinement: OrderID is a transaction identifier retained in the fact table. When it has no separate descriptive dimension table, it is commonly called a degenerate dimension. This terminology will be taught in the dimensional-modeling phase.
