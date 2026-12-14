@@ -401,3 +401,14 @@ The README and curriculum already contained high-level architecture flow diagram
 - Emphasized that a technically successful ADF run can still produce incomplete data; validate expected counts/control totals and reconcile the final business result.
 - Added an end-to-end monitoring diagram from SQL Server through ADF, ADLS, Snowflake, dbt, MARTS and Power BI to the daily learning note. No quiz was given.
 - Exact next action: teach structured, semi-structured and unstructured data using retail SQL tables, JSON APIs and PDF invoices.
+
+
+### Learning session — 14 December 2026 (Day 01: structured, semi-structured and unstructured data)
+
+- Explained structured data using SQL Server orders tables, semi-structured data using nested product-catalogue JSON, and unstructured data using supplier PDF invoices.
+- Compared organization, schema patterns, examples and processing approaches.
+- Clarified that file extension alone does not determine structure: fixed-column CSV is generally structured, JSON is semi-structured, and a PDF invoice is generally treated as an unstructured document.
+- Mapped SQL Server, JSON API and PDF inputs through ADF/Python ingestion, ADLS source preservation, Snowflake tables/VARIANT/extracted metadata, dbt and Power BI.
+- Worked through a supplier invoice extraction flow: retain original PDF, extract fields with Python/OCR, validate, quarantine uncertain results, load trusted fields and preserve lineage to the original document.
+- Added source-type and end-to-end pipeline diagrams to the daily learning note. No quiz was given.
+- Exact next action: teach data formats—CSV, JSON, XML, Parquet, Avro and ORC—and the trade-offs that guide format selection.
