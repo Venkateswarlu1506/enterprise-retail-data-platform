@@ -390,3 +390,14 @@ The README and curriculum already contained high-level architecture flow diagram
 - Clarified that cloud is not automatically free and that no billable resources will be provisioned without cost explanation and explicit approval.
 - Added on-premises, cloud and hybrid diagrams and a comparison table to the daily learning note. No quiz was given.
 - Exact next action: teach data-platform requirements, SLAs and SLOs using a retail daily-sales report example.
+
+
+### Learning session — 14 December 2026 (Day 01: requirements, SLA, SLO and SLI)
+
+- Explained why business requirements must be gathered before designing the pipeline, using a daily retail sales dashboard request.
+- Distinguished SLA (agreed service commitment), SLO (measurable target) and SLI (actual measurement).
+- Used an illustrative 7:00 AM business deadline and 6:30 AM engineering readiness target, with a 99% example objective and a 98% measured result over 100 business days. These are examples, not project commitments.
+- Explained freshness, completeness, accuracy, uniqueness, availability and pipeline success as useful indicators.
+- Emphasized that a technically successful ADF run can still produce incomplete data; validate expected counts/control totals and reconcile the final business result.
+- Added an end-to-end monitoring diagram from SQL Server through ADF, ADLS, Snowflake, dbt, MARTS and Power BI to the daily learning note. No quiz was given.
+- Exact next action: teach structured, semi-structured and unstructured data using retail SQL tables, JSON APIs and PDF invoices.
