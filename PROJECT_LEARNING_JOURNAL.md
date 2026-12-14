@@ -228,3 +228,12 @@ For every session, record:
 - Learner answer: DIM_CUSTOMER.
 - Assessment: Correct. CustomerName is descriptive customer context; FACT_SALES carries CustomerKey as the foreign key.
 - Next: classify the next column, one question at a time.
+
+
+### Fact/dimension classification practice — Check 2
+- Question: Where does Quantity (units sold) belong?
+- Learner answer: DIM_PRODUCT, reasoning that quantity is needed for each product.
+- Assessment: Incorrect table, but the reasoning raises a useful distinction.
+- Correction: Sales Quantity belongs in FACT_SALES because it is measured per order line. The same product can have different quantities across orders; aggregate those fact rows to calculate total units sold.
+- Distinction: stock on hand is an inventory measure and belongs in an inventory fact/snapshot design, not in DIM_PRODUCT. Product dimension stores descriptive product attributes.
+- Next: continue with the next classification check after this correction.
