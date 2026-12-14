@@ -367,3 +367,15 @@ The README and curriculum already contained high-level architecture flow diagram
 - Illustrated a MARTS customer sales model and Power BI consumption. Clarified that production sales metrics need documented rules for discounts, tax, cancellations and refunds, and stable customer identifiers.
 - Added the complete retail-order walkthrough and text architecture diagram to the daily learning note. No quiz was used.
 - Exact next action: briefly consolidate the responsibilities of Landing, Bronze, RAW, STAGING, CORE and MARTS; then proceed to the next foundations topic without a repetitive quiz.
+
+
+### Learning session — 14 December 2026 (Day 01: Medallion Architecture)
+
+- Explained Medallion Architecture as progressive data refinement: Bronze preserves source-aligned data, Silver cleans/standardizes/validates/integrates it, and Gold publishes business-ready models and metrics.
+- Used a retail order example to show preservation of the original customer-name value in Bronze, cleanup and validation in Silver, and aggregation by stable CustomerID in Gold.
+- Clarified that medallion layers are logical responsibilities and do not automatically require separate physical copies.
+- Mapped the project's initial implementation: ADLS Landing/Bronze for arrival and source preservation; Snowflake RAW for loaded source data; dbt/Snowflake STAGING and CORE for most Silver-like refinement; MARTS for Gold-like reporting models.
+- Clarified this is purpose-based, not an exact one-to-one mapping: STAGING and CORE separate responsibilities that may be grouped in a Silver layer elsewhere.
+- Decided not to build ADLS Silver/Gold by default. Add them only when lake-based consumers or other requirements need curated files directly from ADLS. Discussed views versus materialized tables and avoiding unnecessary storage/compute/maintenance.
+- Added a retail data-flow diagram and mapping table to the daily learning note. No quiz was given.
+- Exact next action: teach cloud, on-premises and hybrid deployment models with retail examples and a diagram.
