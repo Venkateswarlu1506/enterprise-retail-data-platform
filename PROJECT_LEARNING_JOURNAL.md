@@ -164,3 +164,13 @@ For every session, record:
 - Detailed six-stage interview-ready answer and check-by-check assessment recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md.
 - Lesson 2 status: lifecycle understanding check complete. Day 01 foundations worksheet remains in progress.
 - Next action: begin OLTP vs OLAP, explaining the operational order workload versus analytical reporting workload; continue one concept and one learner check at a time.
+
+
+### Learning session — 14 December 2026 (Day 01, Lesson 3: OLTP vs OLAP)
+
+- Learner explained that OLTP is the live operational database supporting real-time business operations and that running dashboards directly on it can reduce performance; OLAP holds data for reporting and analysis.
+- Assessment: correct core understanding.
+- Refinements: OLTP is optimized for transactional operations, not merely defined as live data; OLAP is defined by analytical workloads (large reads, joins and aggregations), not only by historical data; OLAP can also contain recent/near-real-time data. Workload separation reduces contention between reports and operational transactions.
+- Retail mapping: SQL Server is the OLTP/source system; Snowflake is the OLAP warehouse; Power BI consumes analytical models.
+- Detailed explanation and interview-ready answer recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md under Lesson 3.
+- Next action: compare OLTP and OLAP by workload, data model and query examples, then introduce fact and dimension modeling.
