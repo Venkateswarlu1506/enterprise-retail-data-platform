@@ -276,3 +276,10 @@ For every session, record:
 - Question: Where does CustomerKey belong?
 - Learner answer: Both FACT_SALES and DIM_CUSTOMER.
 - Assessment: Correct. DIM_CUSTOMER.CustomerKey is the primary key; FACT_SALES.CustomerKey is the foreign key referencing it. One customer key may appear in many fact rows.
+
+
+### Session pause — 14 December 2026
+- Learner asked to stop the repeated classification questions and avoid too many questions on one topic.
+- Paused after fact/dimension Check 8. Check 9 (City -> DIM_CUSTOMER) was asked but not answered; it remains pending, not completed.
+- Covered classifications and concepts: CustomerName -> DIM_CUSTOMER; Quantity -> FACT_SALES (corrected); ProductCategory -> DIM_PRODUCT; SalesAmount -> FACT_SALES; OrderDate -> DateKey in FACT_SALES plus calendar attributes in DIM_DATE; Brand -> DIM_PRODUCT; OrderID -> FACT_SALES and degenerate-dimension concept; CustomerKey -> DIM_CUSTOMER PK and FACT_SALES FK.
+- Exact next action: resume with one worked SQL JOIN example using FACT_SALES and the three dimensions, then explain safe aggregation and avoiding double-counting. Avoid a long quiz; ask at most one check-in question after the worked example.
