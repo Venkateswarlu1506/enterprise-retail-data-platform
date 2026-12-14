@@ -79,6 +79,17 @@ Cloud signup and provisioning are deferred until the curriculum reaches those se
 - Validation: verify each published file and record the resulting commit.
 - Next action: begin Day 01, Lesson 1 — the data engineering lifecycle — after repository bootstrap verification.
 
+
+### Learning session — 14 December 2026 (Day 01, Lesson 1)
+
+- Status: Lesson 1 concepts discussed; three understanding checks reviewed. Day 01 remains in progress.
+- Concepts: data engineering purpose; retail source-to-report flow; Bronze/Silver/Gold; raw-data preservation and replay; idempotency; UPSERT/MERGE.
+- Learner demonstrated: ability to describe collection and integration across systems, layered refinement, operational controls, replay from Bronze, and duplicate prevention.
+- Corrections taught: landing/raw/Bronze are not necessarily separate copies; medallion layers are logical refinement stages that must be mapped to physical storage zones; Silver includes broader cleansing/standardization/integration beyond relational normalization; Gold includes analytical facts/dimensions/aggregates/marts; source-of-truth authority remains with the relevant business source; UPSERT is a technique while idempotency is the desired property.
+- Assessment: all three checks answered correctly. Understanding is good; distinctions above should be revisited in later lessons.
+- GitHub evidence: see the Day 01 worksheet section "Lesson 1 — What is Data Engineering?"
+- Next action: resume with the data engineering lifecycle stages and continue answer-by-answer review.
+
 ## Daily session record template
 
 For every session, record:
