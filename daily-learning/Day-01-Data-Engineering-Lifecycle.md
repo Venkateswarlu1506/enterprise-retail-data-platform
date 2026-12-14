@@ -577,3 +577,11 @@ Learner answer: DIM_PRODUCT, reasoning that quantity is needed for each product.
 Assessment: Partially understandable reasoning, but incorrect table for sales quantity. Correct answer: FACT_SALES.
 Correction: Quantity is a measure of a particular order-line sale. The same product can be sold in many orders and with different quantities, so each order-line fact records its own Quantity alongside ProductKey. Example: ProductKey 501 sold as quantity 2 on Order 1001 and quantity 3 on Order 1002; total quantity sold is 5 when aggregated.
 Important distinction: current stock on hand is not the same as quantity sold. Inventory balances belong in an inventory fact/snapshot design; DIM_PRODUCT holds descriptive product attributes.
+
+
+### Fact vs dimension column classification — Check 3
+
+Question: Where should ProductCategory be stored?
+Learner answer: DIM_PRODUCT, explaining that categories such as Electronics and Clothing describe products and can be associated with product identifiers.
+Assessment: Correct. ProductCategory is descriptive product context, useful for grouping and filtering sales.
+Example: DIM_PRODUCT(ProductKey, ProductName, ProductCategory) can store categories directly in this initial design. A separate category dimension/key is optional when category hierarchies or additional category attributes justify it; it is not required merely because categories exist.
