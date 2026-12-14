@@ -263,3 +263,10 @@ For every session, record:
 - Question: Where does Brand belong?
 - Learner answer: DIM_PRODUCT, because brand describes the product.
 - Assessment: Correct. Brand is a descriptive product attribute; FACT_SALES references the product through ProductKey.
+
+
+### Fact/dimension classification practice — Check 7
+- Question: Where does OrderID belong?
+- Learner answer: FACT_SALES.
+- Assessment: Correct. With one row per order line, an order with multiple lines repeats OrderID across those fact rows; OrderLineID distinguishes each line.
+- Refinement: OrderID retained in the fact without a separate descriptive dimension is commonly called a degenerate dimension.
