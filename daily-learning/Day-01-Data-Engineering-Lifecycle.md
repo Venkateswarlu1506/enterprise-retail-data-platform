@@ -486,3 +486,62 @@ Assessment result: **Correct understanding of fact-table grain.**
 ### Exact next learning step
 
 Continue dimensional modeling by identifying the dimension keys and descriptive attributes needed around FACT_SALES (customer, product and date). Then check how a report can aggregate order-line measures without double-counting. Ask one question at a time.
+
+
+### Dimension-table identification check — learner response and correction
+
+Learner proposed two tables:
+- A time/order dimension containing OrderID, OrderLineID, Quantity and SalesAmount.
+- A product table containing ProductID, OrderLineID, Quantity and SalesAmount.
+
+Assessment: **Partially correct.** The learner understood that data should be separated into related tables and identified time and product as useful reporting subjects. However, the proposed tables mix fact-table transaction identifiers/measures with descriptive dimension attributes, and the customer dimension was missing.
+
+Corrections:
+- `FACT_SALES` retains the declared order-line grain. It stores one row per order line, transaction identifiers (such as OrderID and OrderLineID), dimension foreign keys (such as DateKey, ProductKey and CustomerKey), and numeric measures (Quantity and SalesAmount).
+- `DIM_DATE` stores descriptive calendar attributes such as DateKey, FullDate, Day, Month, Quarter and Year. It does not store sales measures or order-line identifiers.
+- `DIM_PRODUCT` stores product descriptors such as ProductKey, ProductID, ProductName, Category and Brand. It does not store order-line quantities or sales amounts.
+- `DIM_CUSTOMER` stores customer descriptors such as CustomerKey, CustomerID, CustomerName, City and other approved attributes.
+- The fact table's foreign keys connect each sales event to its date, product and customer context. In a production dimensional model, surrogate dimension keys are commonly used; natural source identifiers such as ProductID and CustomerID are retained as attributes for traceability and business identification.
+
+Illustrative layout:
+
+```text
+FACT_SALES
+- OrderID
+- OrderLineID
+- DateKey
+- ProductKey
+- CustomerKey
+- Quantity
+- SalesAmount
+
+DIM_DATE
+- DateKey
+- FullDate
+- Month
+- Quarter
+- Year
+
+DIM_PRODUCT
+- ProductKey
+- ProductID
+- ProductName
+- Category
+
+DIM_CUSTOMER
+- CustomerKey
+- CustomerID
+- CustomerName
+- City
+```
+
+Example reporting relationships:
+- Sales by customer: join FACT_SALES to DIM_CUSTOMER, group by customer.
+- Sales by product category: join FACT_SALES to DIM_PRODUCT, group by Category.
+- Sales by month: join FACT_SALES to DIM_DATE, group by Year and Month.
+
+Key rule reinforced: **facts contain measurements and dimension keys; dimensions contain descriptive context.** Do not duplicate Quantity and SalesAmount into dimensions, or a join can create confusing or double-counted measures.
+
+### Exact next learning step
+
+Ask the learner to explain, in their own words, which columns belong in FACT_SALES and which belong in DIM_DATE, DIM_PRODUCT and DIM_CUSTOMER. Then use a small join/aggregation example to check how the three requested reports are produced. Continue one question at a time.
