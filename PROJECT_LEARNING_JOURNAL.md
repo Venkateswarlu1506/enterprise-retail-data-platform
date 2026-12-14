@@ -1,0 +1,107 @@
+# Project Learning Journal
+
+## Project agreement
+
+- Active repository: https://github.com/Venkateswarlu1506/enterprise-retail-data-platform
+- Default branch: `main`; use feature branches and pull requests for implementation.
+- Learning pace: approximately two hours per day; proceed step by step and pause for questions.
+- Budget: free-only. Explain costs before cloud activity and obtain explicit approval before provisioning anything billable or changing spending protections.
+- Daily rule: at the end of every learning day, update GitHub and verify the published changes.
+- Preserve the older `snowflake-dbt` repository; it is not the active workspace.
+
+## Target business platform
+
+Retail/e-commerce domains include customers, products, orders, order lines, payments, inventory, warehouses, delivery events, catalogue APIs, reviews and business documents.
+
+Target flow:
+
+```text
+SQL Server / CSV / REST APIs / JSON / PDF-TXT
+ -> Azure Data Factory
+ -> ADLS Gen2 (landing / raw / processed / curated / archive)
+ -> Snowflake (RAW / STAGING / CORE / MARTS / DOCUMENTS / AUDIT)
+ -> dbt Core + dbt-snowflake
+ -> Power BI
+```
+
+Python supports ingestion and document utilities. GitHub/GitHub Actions support source control and CI/CD. Security, quality, metadata, lineage, observability, audit, recovery and cost are cross-cutting.
+
+## Environment and constraints
+
+| Item | Current known status |
+|---|---|
+| Operating system | Windows 11 |
+| Python | Python 3.12.10 installed |
+| Git | Git 2.56.1 installed |
+| Git Credential Manager | 3.1.0 installed |
+| SQL Server | Not installed |
+| SQL Server Management Studio | Not installed |
+| Azure account | Not created |
+| Snowflake account | Not created |
+| Power BI Desktop | Not installed |
+| Budget | Free-only |
+| Study time | Approximately 2 hours/day |
+
+Before installing SQL Server, capture RAM and free C: drive space using:
+
+```powershell
+Get-CimInstance Win32_ComputerSystem |
+Select-Object @{Name="RAM_GB";Expression={
+    [math]::Round($_.TotalPhysicalMemory / 1GB, 1)
+}}
+
+Get-PSDrive C |
+Select-Object @{Name="FreeSpace_GB";Expression={
+    [math]::Round($_.Free / 1GB, 1)
+}}
+```
+
+Cloud signup and provisioning are deferred until the curriculum reaches those services. Free trials have time/credit limits; data movement, storage and compute can incur charges. Never upgrade a plan or remove a spending limit without a separate cost review and explicit approval.
+
+## Progress snapshot
+
+- Repository created and public access verified.
+- Initial README and 20-phase curriculum published in this bootstrap.
+- Day 01 worksheet published; lesson itself is not yet complete.
+- Local SQL Server environment: not started.
+- Azure, ADLS and ADF: deferred.
+- Snowflake and dbt: deferred.
+- Power BI: deferred.
+- AI extension: explicitly post-core and not started.
+
+## Session log
+
+### Repository restart and bootstrap
+
+- Status: repository access restored and bootstrap documentation being established.
+- Scope: confirm new repository, document architecture and learning roadmap, establish continuity record and Day 01 worksheet.
+- Implementation evidence: see README, curriculum and daily-learning/Day-01-Data-Engineering-Lifecycle.md.
+- Validation: verify each published file and record the resulting commit.
+- Next action: begin Day 01, Lesson 1 — the data engineering lifecycle — after repository bootstrap verification.
+
+## Daily session record template
+
+For every session, record:
+- Date and time spent.
+- Learning objectives and concepts/subtopics covered.
+- Architecture and alternatives compared.
+- Project decisions and rationale.
+- Implementation steps and repository paths.
+- Commands, configuration and code added.
+- Tests/validation run and actual results.
+- Errors, troubleshooting and resolutions.
+- Interview questions and answers.
+- Knowledge-check results and remaining gaps.
+- Commit/PR identifier and verified GitHub links.
+- Exact next action and where to resume.
+
+## Definition of done for each learning day
+
+1. Planned concepts taught and understanding checked.
+2. Practical task implemented, or explicitly deferred with a reason.
+3. Validation run; actual results recorded.
+4. Daily note and this journal updated.
+5. Changes reviewed for secrets, personal/production data, logs and generated artefacts.
+6. Changes committed and pushed using the agreed branch/PR workflow.
+7. Published files and commit verified on GitHub.
+8. Exact next-session starting point recorded.
