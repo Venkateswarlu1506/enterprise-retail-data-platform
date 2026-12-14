@@ -154,3 +154,13 @@ For every session, record:
 - Assessment: partially correct; clarified that publishing/exposing a trusted Gold model is serving, while Power BI and the manager querying/viewing/interpreting it are consumption.
 - Interview-ready distinction recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md.
 - Next action: recap all six lifecycle stages and complete an end-to-end knowledge check before marking Lesson 2 complete.
+
+
+### Learning session — 14 December 2026 (Day 01, Lesson 2: end-to-end recap)
+
+- Learner explained the complete six-stage retail flow: website order generation, SQL Server storage/source, ADF ingestion, ADLS Gen2 storage, dbt/Snowflake transformation, business-ready serving models and Power BI consumption.
+- Assessment: correct overall; all six lifecycle stages and tool responsibilities were connected coherently.
+- Refinements: application generates the business event while SQL Server is the operational source; ADLS Gen2 is a storage service organized into containers/directories rather than simply one container; ADLS lake zones and Snowflake RAW/STAGING/CORE/MARTS are distinct layer structures; ADF/ingestion loads data into Snowflake while dbt executes warehouse transformations; Snowflake MARTS are served and Power BI/dashboard use is consumption.
+- Detailed six-stage interview-ready answer and check-by-check assessment recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md.
+- Lesson 2 status: lifecycle understanding check complete. Day 01 foundations worksheet remains in progress.
+- Next action: begin OLTP vs OLAP, explaining the operational order workload versus analytical reporting workload; continue one concept and one learner check at a time.
