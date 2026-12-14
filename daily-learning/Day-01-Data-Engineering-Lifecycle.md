@@ -724,6 +724,326 @@ Exact next topic: batch vs micro-batch vs streaming data processing, with retail
 
 
 
+
+## Visual revision guide — all earlier lessons
+
+This section adds visual summaries to the concepts already taught. It supplements the detailed explanations, learner answers, corrections and SQL examples above; it does not replace or remove them.
+
+### Lesson 1 — What data engineering does
+
+A data engineer builds the reliable path that takes data from business systems and makes it usable for trusted decisions.
+
+```text
+Business systems
+(orders, customers, products, payments)
+             |
+             v
+       Collect data
+             |
+             v
+     Preserve source data
+             |
+             v
+   Clean, validate, integrate
+             |
+             v
+   Build trusted business data
+             |
+             v
+ Reports, dashboards, decisions
+```
+
+**Medallion layers — how data becomes more useful**
+
+```text
++-----------------------------+
+| BRONZE                      |
+| Source-preserved data       |
+| Minimal business changes    |
++-----------------------------+
+              |
+              v
++-----------------------------+
+| SILVER                      |
+| Cleaned, typed, validated,  |
+| deduplicated and integrated |
++-----------------------------+
+              |
+              v
++-----------------------------+
+| GOLD                        |
+| Facts, dimensions, metrics, |
+| aggregates and data marts   |
++-----------------------------+
+              |
+              v
+       BI and analytics
+```
+
+Remember: Bronze supports replay, Silver improves data quality and consistency, and Gold presents business-ready data. These are logical layers; they do not automatically require three separate physical copies.
+
+### Lesson 2 — The six stages of the data engineering lifecycle
+
+```text
++----------------------+
+| 1. GENERATION        |
+| Website creates order|
++----------------------+
+           |
+           v
++----------------------+
+| 2. INGESTION         |
+| ADF captures/copies  |
+| source data          |
++----------------------+
+           |
+           v
++----------------------+
+| 3. STORAGE           |
+| ADLS Gen2 / Snowflake|
++----------------------+
+           |
+           v
++----------------------+
+| 4. TRANSFORMATION    |
+| dbt + Snowflake      |
+| clean and model data |
++----------------------+
+           |
+           v
++----------------------+
+| 5. SERVING           |
+| Trusted marts/models |
++----------------------+
+           |
+           v
++----------------------+
+| 6. CONSUMPTION       |
+| Power BI and users   |
++----------------------+
+```
+
+**Tool responsibility in our example**
+
+```text
+Website -> SQL Server -> ADF -> ADLS Gen2
+                              |
+                              v
+                         Snowflake RAW
+                              |
+                              v
+                         dbt transformations
+                              |
+                              v
+                       STAGING / CORE / MARTS
+                              |
+                              v
+                           Power BI
+```
+
+The website/application creates the order event; SQL Server captures the operational transaction. ADF handles ingestion/orchestration. ADLS Gen2 preserves lake data. dbt executes warehouse transformations in Snowflake. Snowflake marts are served to Power BI, and dashboard use is consumption.
+
+**Cross-cutting controls apply throughout**
+
+```text
+Security | Quality | Metadata | Lineage
+Logging | Monitoring | Audit | Recovery
+Retries | Reconciliation | Performance | Cost
+        apply across every lifecycle stage
+```
+
+### Lesson 3 — OLTP versus OLAP
+
+The same business data supports two different workloads. Keep operational transactions and heavy analytics from unnecessarily competing for the same resources.
+
+```text
+Customer places an order
+          |
+          v
++--------------------------+
+| SQL Server — OLTP        |
+| Insert order             |
+| Update payment/status    |
+| Manage current inventory |
++--------------------------+
+          |
+          | ingestion / replication
+          v
++--------------------------+
+| Snowflake — OLAP         |
+| Join historical data     |
+| Aggregate sales          |
+| Analyse trends            |
++--------------------------+
+          |
+          v
++--------------------------+
+| Power BI                 |
+| Reports and dashboards   |
++--------------------------+
+```
+
+- **OLTP:** many small transactional operations, such as inserting an order or updating its status.
+- **OLAP:** analytical reads, joins and aggregations, such as calculating monthly sales by customer.
+- OLAP is defined by analytical purpose, not only by old/historical data; it can include recent data too.
+
+### Lesson 3 — Star schema: fact table and dimensions
+
+Our agreed initial grain is **one row per order line**.
+
+```text
+                   +-------------------+
+                   | DIM_DATE          |
+                   | PK DateKey        |
+                   | FullDate, Month   |
+                   | Quarter, Year     |
+                   +---------+---------+
+                             |
+                             | DateKey
+                             |
++-------------------+        v       +-------------------+
+| DIM_CUSTOMER      |   +------------+| DIM_PRODUCT       |
+| PK CustomerKey    |-->| FACT_SALES || PK ProductKey    |
+| CustomerID        |   |------------|| ProductID         |
+| CustomerName      |   | OrderID     || ProductName       |
+| City              |   | OrderLineID || Category          |
++-------------------+   | DateKey FK  || Brand             |
+        CustomerKey     | CustomerKey|+---------+---------+
+             ---------->| ProductKey |<---------- ProductKey
+                        | Quantity    |
+                        | SalesAmount |
+                        +------------+
+```
+
+**Read the diagram this way:**
+- FACT_SALES is in the centre. It records what happened at order-line grain and how much.
+- DIM_CUSTOMER describes who bought.
+- DIM_PRODUCT describes what was sold.
+- DIM_DATE describes when it happened.
+- The fact table stores foreign keys that point to the dimensions, plus measures such as Quantity and SalesAmount.
+
+**Example:** Order 1001 has two product lines, so it creates two FACT_SALES rows. OrderID can repeat; OrderLineID distinguishes the lines. Quantity and SalesAmount belong in the fact, not in the product dimension.
+
+### Worked SQL join — how the tables connect
+
+```text
+FACT_SALES.CustomerKey
+          |
+          | matches
+          v
+DIM_CUSTOMER.CustomerKey
+          |
+          v
+Add CustomerName and City
+to each matching sales row
+```
+
+The same pattern joins ProductKey to DIM_PRODUCT and DateKey to DIM_DATE.
+
+```sql
+SELECT
+    c.CustomerName,
+    SUM(f.SalesAmount) AS TotalSales
+FROM FACT_SALES AS f
+INNER JOIN DIM_CUSTOMER AS c
+    ON f.CustomerKey = c.CustomerKey
+GROUP BY
+    c.CustomerName;
+```
+
+**What SQL does**
+
+```text
+FACT_SALES rows
+      |
+      | JOIN on CustomerKey
+      v
+Matching customer descriptions
+      |
+      | GROUP BY customer
+      v
+SUM(SalesAmount)
+      |
+      v
+One total per customer
+```
+
+With the sample values, Ravi's two order lines total 80,000 + 15,000 = 95,000. In production, group by a stable customer identifier as well as the display name. Before aggregating, check join cardinality: a one-to-many join can multiply fact rows and inflate totals.
+
+### ETL versus ELT — two transformation orders
+
+**ETL: transform before loading the target**
+
+```text
+Source systems
+     |
+     v
+EXTRACT
+     |
+     v
+TRANSFORM
+(clean, validate, standardize)
+     |
+     v
+LOAD
+     |
+     v
+Target warehouse
+```
+
+**ELT: load first, then transform in the target**
+
+```text
+Source systems
+     |
+     v
+EXTRACT
+     |
+     v
+LOAD source-aligned data
+     |
+     v
+Target RAW layer
+     |
+     v
+TRANSFORM with dbt / warehouse SQL
+     |
+     v
+STAGING -> CORE -> MARTS
+```
+
+Our main warehouse pattern is ELT: ADF ingests/copies data into the lake and warehouse; dbt performs the major business transformations in Snowflake. ADF can still do lightweight technical work during ingestion, such as format handling or basic validation.
+
+### Quick visual map — concepts together
+
+```text
+SQL Server / APIs / files
+          |
+          v
+     ADF ingestion
+          |
+          v
+   ADLS Gen2 Bronze
+          |
+          v
+   Snowflake RAW
+          |
+          v
+  dbt + Snowflake ELT
+          |
+          v
+  STAGING -> CORE -> MARTS
+          |
+          v
+       Power BI
+
+Operational workload: SQL Server (OLTP)
+Analytical workload:  Snowflake (OLAP)
+Reporting model:     FACT_SALES + dimensions
+Processing cadence:  start with batch/incremental batch
+```
+
+
 ## Lesson — Batch, micro-batch and streaming (14 December 2026)
 
 **Status:** Explained with retail examples and diagrams. No quiz was given, respecting the learner's preference to avoid long or repetitive checks.
