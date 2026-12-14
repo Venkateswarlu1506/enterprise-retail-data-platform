@@ -307,6 +307,20 @@ For every session, record:
 
 
 
+
+## Visual documentation review — earlier lessons
+
+A visual revision guide was added to `daily-learning/Day-01-Data-Engineering-Lifecycle.md` without removing the original explanations or learner-answer history. It contains diagrams for:
+- Data engineering purpose and Bronze -> Silver -> Gold refinement.
+- The six lifecycle stages and tool responsibilities.
+- OLTP operational flow versus OLAP analytical flow.
+- FACT_SALES at order-line grain and its customer, product and date dimensions.
+- Fact-to-dimension joins and customer-level aggregation.
+- ETL versus ELT transformation order.
+- The complete target retail data-platform flow.
+
+The README and curriculum already contained high-level architecture flow diagrams; those were reviewed and retained. Future lessons should include a diagram in the relevant lesson note whenever the concept benefits from a visual explanation.
+
 ### Learning session — 14 December 2026 (Day 01: batch, micro-batch and streaming)
 
 - Explained batch as scheduled group processing, micro-batch as frequent small-group processing, and streaming as continuous event processing.
