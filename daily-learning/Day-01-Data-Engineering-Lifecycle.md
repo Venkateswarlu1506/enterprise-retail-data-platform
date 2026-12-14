@@ -625,3 +625,10 @@ Learner answer: Both FACT_SALES and DIM_CUSTOMER.
 Assessment: Correct.
 Explanation: DIM_CUSTOMER.CustomerKey is the primary key (PK) identifying a customer row. FACT_SALES.CustomerKey is a foreign key (FK) referencing that dimension row. The same customer key can occur in multiple fact rows when the customer makes multiple purchases.
 Example: CustomerKey 101 in DIM_CUSTOMER identifies Ravi; CustomerKey 101 can appear on several FACT_SALES order-line rows.
+
+
+### Session pause — fact vs dimension practice
+
+Learner requested to stop the repeated classification questions and avoid overloading one topic. The practice round is paused after Check 8. Check 9 (City -> DIM_CUSTOMER) was presented but not answered; do not mark it complete or assume an answer.
+Progress covered: CustomerName -> DIM_CUSTOMER; Quantity -> FACT_SALES (correction); ProductCategory -> DIM_PRODUCT; SalesAmount -> FACT_SALES; OrderDate represented through DateKey in FACT_SALES and calendar attributes in DIM_DATE; Brand -> DIM_PRODUCT; OrderID -> FACT_SALES (degenerate dimension concept introduced); CustomerKey -> primary key in DIM_CUSTOMER and foreign key in FACT_SALES.
+Next session: do not continue with a long classification quiz. Resume gently with one worked SQL JOIN example showing FACT_SALES joined to DIM_CUSTOMER, DIM_PRODUCT and DIM_DATE, then explain safe aggregation and how to avoid double-counting. Ask at most one check-in question after teaching the example.
