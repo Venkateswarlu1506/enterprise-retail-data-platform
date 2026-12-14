@@ -127,3 +127,12 @@ For every session, record:
 - Interview-ready answer and detailed correction: recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md under Lesson 2.
 - GitHub evidence: daily-learning/Day-01-Data-Engineering-Lifecycle.md.
 - Next action: continue Lesson 2 with storage versus ingestion, then processing, serving and consumption. Resume by asking the learner to explain the next stage in the retail order flow.
+
+
+### Learning session — 14 December 2026 (Day 01, Lesson 2: storage check)
+
+- Learner explained that ADLS Gen2 stores ingested data and that preserving original Bronze data allows recovery when a transformation goes wrong.
+- Assessment: correct core understanding.
+- Clarifications taught: ADLS Gen2 is a storage service with storage accounts, containers, directories and files; landing/Bronze/Silver/Gold are logical zones and need not be separate copies; Bronze is minimally transformed and may include technical ingestion metadata; retaining it supports replay after transformation defects.
+- Interview-ready answer and full review recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md.
+- Next action: distinguish transformation/processing from storage, using the SQL Server -> ADF -> ADLS -> Snowflake retail order flow.
