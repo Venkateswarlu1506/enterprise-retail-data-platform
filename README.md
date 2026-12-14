@@ -78,6 +78,7 @@ The daily learning notes include deeper concept diagrams, table relationships an
 | Path | Purpose |
 |---|---|
 | `docs/END_TO_END_CURRICULUM.md` | Master learning roadmap |
+| `phases/README.md` | Index of the 20 phase-by-phase learning documents and review structure |
 | `docs/decisions/` | Architecture decision records |
 | `daily-learning/` | Daily lessons, exercises and evidence |
 | `PROJECT_LEARNING_JOURNAL.md` | Progress, environment and session continuity |
