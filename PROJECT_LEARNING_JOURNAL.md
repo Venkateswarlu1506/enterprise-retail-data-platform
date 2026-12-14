@@ -116,3 +116,14 @@ For every session, record:
 6. Changes committed and pushed using the agreed branch/PR workflow.
 7. Published files and commit verified on GitHub.
 8. Exact next-session starting point recorded.
+
+
+### Learning session — 14 December 2026 (Day 01, Lesson 2: Lifecycle)
+
+- Status: lifecycle stages introduced; first understanding check reviewed. Day 01 remains in progress.
+- Concepts: generation, ingestion, storage, transformation/processing, serving and consumption; ADF's ingestion role; incremental vs full ingestion; cross-cutting security, quality, lineage, observability, recovery and cost.
+- Learner answer: correctly identified the SQL Server-to-ADLS Gen2 ADF copy as data ingestion. Explained that preserving copied source data allows downstream retrieval and recognized that only new/changed rows may be passed forward.
+- Assessment: mostly correct. Reinforced that preserving raw data enables audit/replay; filtering new or changed rows is incremental ingestion; idempotency is a separate property that makes retries/replays safe and duplicate-free. Covered watermarks, Change Tracking/CDC, stable keys, deduplication, run tracking and safe upsert/merge as implementation considerations.
+- Interview-ready answer and detailed correction: recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md under Lesson 2.
+- GitHub evidence: daily-learning/Day-01-Data-Engineering-Lifecycle.md.
+- Next action: continue Lesson 2 with storage versus ingestion, then processing, serving and consumption. Resume by asking the learner to explain the next stage in the retail order flow.
