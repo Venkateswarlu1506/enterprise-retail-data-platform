@@ -304,3 +304,41 @@ Example: when a manager uses the dashboard to identify customers whose monthly p
 ### Lesson 2 progress
 
 The learner has now reviewed generation, ingestion, storage, transformation/processing, serving and consumption through the retail order example. Continue with a lifecycle recap and a short end-to-end knowledge check before marking Lesson 2 complete.
+
+
+### Check 5 — End-to-end retail order lifecycle recap
+
+Learner answer (faithfully recorded): the retail website generates the order; SQL Server stores the transaction and acts as the source/data generator; ADF orchestrates and ingests by copying data from SQL Server to ADLS Gen2; ADLS Gen2 stores ingested data and can be organized into landing/Bronze/Silver/Gold layers; dbt transforms data in Snowflake; business-ready tables/models are served; Power BI consumes those tables/views through dashboards and reports.
+
+Assessment: **Correct overall.** The learner connected all six lifecycle stages and correctly assigned the primary roles of ADF, ADLS Gen2, dbt, Snowflake and Power BI.
+
+Architecture refinements:
+- The retail website/application generates the business event (the customer order). SQL Server captures and stores the transaction and is the operational source system from which this pipeline extracts data. In an interview, distinguish the event-generating application from the database source.
+- ADF is the orchestration and ingestion tool in this flow: it coordinates pipeline activities and copies/extracts data from SQL Server into the lake.
+- ADLS Gen2 is a storage service with storage accounts, containers and hierarchical directories/files; it is not itself just one container.
+- ADLS Gen2 can be organized into logical lake zones such as landing, raw/Bronze, processed/Silver and curated/Gold. In this project's target architecture, Snowflake also has its own logical layers: RAW, STAGING, CORE and MARTS. These are separate environments/layering conventions; define their responsibilities and avoid unnecessary duplicate copies.
+- ADF (or another selected ingestion mechanism) loads data into Snowflake. dbt generally executes SQL transformations inside Snowflake; it is not the component that copies raw files from ADLS into Snowflake.
+- Snowflake Gold/MARTS models are served analytical assets. Power BI connects to them, and business users consume the data through reports and dashboards.
+
+### Consolidated interview-ready lifecycle answer
+
+1. **Generation:** The retail application generates an order event when a customer places an order. SQL Server stores the operational transaction and acts as the source system for our pipeline.
+2. **Ingestion:** Azure Data Factory orchestrates extraction/copying of order data from SQL Server into ADLS Gen2. The pipeline may use full or incremental ingestion depending on the source and requirements.
+3. **Storage:** ADLS Gen2 durably stores ingested files in organized lake zones, preserving source data for audit and replay. Data is subsequently loaded into Snowflake's RAW layer for warehouse processing.
+4. **Transformation and processing:** dbt runs SQL transformations in Snowflake to validate, standardize, deduplicate and integrate data, building models through STAGING and CORE toward MARTS.
+5. **Serving:** Snowflake MARTS/Gold models expose trusted business-ready facts, dimensions and aggregates, such as monthly sales by customer.
+6. **Consumption:** Power BI connects to the served models and presents dashboards/reports. Business users analyze trends and make decisions.
+
+### Lesson 2 understanding-check summary
+
+- Correctly identified ADF copy as ingestion; refined incremental ingestion versus idempotency.
+- Correctly explained ADLS Gen2 storage and Bronze replay; refined service/container and logical-zone terminology.
+- Correctly proposed deduplication, trimming and date conversion; refined grain-aware keys, invalid-value handling, stable customer keys and metric definitions.
+- Correctly identified the Gold model as serving; corrected Power BI/dashboard use as consumption.
+- Connected the complete six-stage retail flow; refined application event generation versus SQL Server source role, and ADF loading versus dbt transformation responsibilities.
+
+**Status:** The six-stage lifecycle has been taught and the end-to-end recap reviewed. Lesson 2 understanding check is complete. The broader Day 01 foundations worksheet is still in progress.
+
+### Next learning step
+
+Proceed to the next foundations topic: **OLTP vs OLAP**. Start with why the retail order application uses an operational database while business analysts need a separate analytical workload. Continue one concept and one learner check at a time.
