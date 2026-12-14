@@ -306,12 +306,15 @@ For every session, record:
 - Exact next action: teach batch vs micro-batch vs streaming, with retail examples and practical trade-offs.
 
 
+
 ### Learning session — 14 December 2026 (Day 01: batch, micro-batch and streaming)
 
-- Explained batch processing as scheduled groups, micro-batch as frequent small groups, and streaming as continuous event processing.
-- Compared freshness, complexity, operational overhead and cost considerations using retail examples: daily sales reporting, frequent inventory updates and payment fraud detection.
-- Project decision: begin with batch and incremental batch using ADF, ADLS Gen2, Snowflake and dbt. Evaluate micro-batches only where fresher data is required; use streaming only for a justified low-latency business need.
-- Key distinction: processing cadence (batch/micro-batch/streaming) is separate from record selection (full vs incremental). A batch pipeline can be incremental.
+- Explained batch as scheduled group processing, micro-batch as frequent small-group processing, and streaming as continuous event processing.
+- Included Markdown flow diagrams in the Day 01 learning note for each pattern and for the proposed retail-platform batch flow.
+- Retail examples: overnight daily sales report (batch), inventory/order updates every few minutes (micro-batch), and rapid payment-risk evaluation (streaming).
+- Compared processing cadence, freshness, complexity and cost considerations. Latency examples are illustrative, not service-level guarantees.
+- Project decision: begin with scheduled batch and incremental batch using SQL Server -> ADF -> ADLS Gen2 -> Snowflake -> dbt -> Power BI. Consider micro-batches if the business requires more frequent updates. Introduce streaming only for a justified low-latency use case.
+- Important distinction: batch/micro-batch/streaming describe when/how often data is processed; full/incremental describes which records are selected. A scheduled batch can be incremental. Incremental selection alone does not guarantee idempotency.
 - No quiz was given, respecting the learner's preference to avoid long/repetitive checks.
-- Detailed notes recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md.
-- Exact next action: explain data lake vs data warehouse vs lakehouse and map ADLS Gen2 and Snowflake to those concepts.
+- Documentation preference recorded: include useful Markdown diagrams/flowcharts in GitHub learning notes whenever a concept benefits from a visual explanation.
+- Exact next action: explain Data Lake vs Data Warehouse vs Lakehouse, with diagrams mapping ADLS Gen2 and Snowflake to those concepts.
