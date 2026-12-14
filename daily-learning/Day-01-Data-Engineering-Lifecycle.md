@@ -451,3 +451,38 @@ Assessment result: **Partially correct; core intuition is good.** Revisit fact-t
 ### Exact next learning step
 
 Continue Lesson 3 by comparing OLTP and OLAP across workload patterns, data models, query shapes and concurrency. Then reinforce the star schema with a concrete retail example and introduce fact-table grain. Ask one question at a time.
+
+
+### Fact-table grain check — retail sales
+
+Learner answer: **"product line within the order."**
+
+Assessment: **Correct.** The learner correctly identified that one row in the proposed FACT_SALES table represents one product line (order line), not one complete order.
+
+Example reviewed:
+
+| OrderID | OrderLineID | ProductID | Quantity | SalesAmount |
+|---|---|---|---:|---:|
+| 1001 | 1 | P101 | 2 | 500 |
+| 1001 | 2 | P205 | 1 | 300 |
+| 1002 | 1 | P101 | 1 | 250 |
+
+The first order contributes two fact rows because it contains two product lines; the second order contributes one fact row.
+
+Concepts reinforced:
+- **Grain** is the precise business meaning of one row in a fact table. It must be declared before choosing columns, keys or measures.
+- For this design, the grain is **one row per order line**.
+- A likely candidate key is the combination `OrderID + OrderLineID`, provided the source guarantees that combination is unique. A stable source order-line identifier is preferable when available.
+- Measures include `Quantity` and `SalesAmount`.
+- Dimension foreign keys can identify the customer, product, order date and other relevant context.
+- Defining the grain as one row per order would lose product-line detail and could cause incorrect aggregation or duplication when joining order-level and line-level data.
+
+Interview-ready answer:
+
+"`FACT_SALES` has a transaction-level order-line grain: each row represents one product line within one customer order. Therefore, an order with two product lines contributes two fact rows. I would use a stable order-line key—often OrderID plus OrderLineID if that combination is unique—and store measures such as quantity and sales amount alongside the relevant dimension keys. I define the grain first because it determines the table's keys, measures and safe aggregation behavior."
+
+Assessment result: **Correct understanding of fact-table grain.**
+
+### Exact next learning step
+
+Continue dimensional modeling by identifying the dimension keys and descriptive attributes needed around FACT_SALES (customer, product and date). Then check how a report can aggregate order-line measures without double-counting. Ask one question at a time.
