@@ -251,3 +251,9 @@ For every session, record:
 - Learner answer: Fact table, because it is quantitative and belongs to an order line.
 - Assessment: Correct. SalesAmount is a measure at the order-line grain and belongs in FACT_SALES; it can vary for the same product across orders.
 - Terminology correction: "fact table" (not "batch table").
+
+
+### Fact/dimension classification practice — Check 5
+- Question: Where should OrderDate be represented?
+- Learner answer: Both FACT_SALES and DIM_DATE, because the fact records the transaction and the date dimension provides time context.
+- Assessment: Correct concept. Refinement: FACT_SALES stores DateKey as a foreign key; DIM_DATE stores FullDate and calendar attributes (day/month/quarter/year). Avoid redundantly copying all calendar attributes into the fact.
