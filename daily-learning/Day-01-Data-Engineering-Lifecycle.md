@@ -224,3 +224,21 @@ Corrections and refinements:
 ### Next learning step
 
 Continue the lifecycle lesson by examining the difference between **data storage** and **data ingestion**, then distinguish **transformation/processing**, **serving** and **consumption** with the retail order example. Ask the learner to explain the next stage before advancing.
+
+
+### Check 2 — ADLS Gen2 storage and preserving Bronze
+
+Learner answer (faithfully recorded): ADLS Gen2 stores data received through ingestion. The original data should not be transformed away because, if something goes wrong, the team needs the original Bronze data to take corrective action; otherwise, the original state cannot simply be undone.
+
+Assessment: **Correct core understanding.** The learner identified ADLS Gen2's storage role and correctly connected Bronze preservation with recovery and reprocessing.
+
+Clarifications:
+- ADLS Gen2 is a storage service, not just one container. A storage account can contain containers, directories and files; hierarchical namespace support provides filesystem-like organization.
+- Landing, Bronze, Silver and Gold are useful logical zones/layers. They do not necessarily require four separate physical copies or containers.
+- Bronze is normally retained with minimal transformation so downstream data can be rebuilt from preserved source data. Ingestion may still add technical metadata (for example, source filename, ingestion timestamp, batch/run ID) and perform basic file validation.
+- Storage and transformation are distinct responsibilities, but some lightweight validation or format handling may occur during ingestion. The key principle is to preserve a recoverable source representation before applying business transformations.
+- Reprocessing from Bronze is possible when the required source data has been retained and the transformation process is designed to be repeatable and safe.
+
+### Interview-ready answer
+
+"ADLS Gen2 provides durable data-lake storage for data captured from source systems. We preserve a minimally transformed Bronze copy so that if a downstream transformation has a defect, we can correct the logic and replay the retained data rather than depending on another extraction from the operational source. We organize data into logical zones such as landing, Bronze, Silver and Gold, while keeping ingestion metadata and access controls to support traceability and recovery."
