@@ -183,3 +183,13 @@ For every session, record:
 - Refinements taught: OLTP includes transactional inserts, updates, deletes and operational reads; OLAP is defined by analytical workload and purpose, not simply by use of SUM/GROUP BY or by historical data alone. Heavy analytical queries can compete with operational transactions for compute, memory, storage I/O and concurrency.
 - Interview-ready explanation and both SQL examples recorded in daily-learning/Day-01-Data-Engineering-Lifecycle.md.
 - Next action: compare OLTP and OLAP by workload patterns, data models, query shapes and concurrency; then introduce fact and dimension tables. Continue one question at a time.
+
+
+### Learning session — 14 December 2026 (Day 01, Lesson 3: star-schema understanding check)
+
+- Learner recognized that facts and dimensions are separated into tables and joined for reporting.
+- Assessment: partially correct; the core idea of separating measures from descriptive attributes was understood.
+- Refinement taught: the primary benefit is not avoiding self-joins. A star schema uses a central fact table with direct joins to descriptive dimensions, generally simplifying reporting compared with navigating multiple normalized OLTP tables.
+- Concepts recorded: FACT_SALES contains measures and dimension keys; DIM_CUSTOMER, DIM_PRODUCT and DIM_DATE contain descriptive attributes; facts answer what happened/how much, while dimensions answer who/what/where/when.
+- Interview-ready answer and diagram recorded in the Day 01 worksheet.
+- Next action: compare OLTP and OLAP across workload patterns, data models, query shapes and concurrency; then reinforce the retail star schema and introduce fact-table grain. Continue one question at a time.
