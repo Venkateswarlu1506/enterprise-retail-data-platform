@@ -698,3 +698,13 @@ VALUES
 
 - The seed script is not safe to rerun unchanged after successful insertion because the explicit primary-key values already exist. Before retrying any failed or interrupted insert script, inspect table contents/counts and insert only missing records; do not blindly rerun the full script.
 - **Exact next learning step:** begin practical SELECT queries against this dataset, starting with selecting columns and filtering rows, then move to joins using the actual retail relationships. Phase 2 remains in progress.
+
+
+### Project direction update — 15 December 2026
+
+- Learner confirmed existing SQL querying knowledge and requested to move directly into project implementation rather than repeat basic SELECT/WHERE lessons.
+- SQL querying fundamentals will be treated as known. Explain or revisit syntax only when a project task requires a new pattern.
+- Project-first SQL work will focus on source exploration, extraction-ready queries, relational joins, business-level data-quality checks, reconciliations, incremental extraction patterns and preparing source data for downstream pipelines.
+- First project artifact: `sql/sql-server/01_source_data_quality_checks.sql`. It contains read-only checks for orders without lines, order/payment total differences, stock at/below reorder level, customers without orders, and differences between order status and the latest delivery event.
+- These are review queries, not automatic assertions that every reported difference is an error. Business rules such as partial payments, refunds, shipping/tax and status mapping must be confirmed before treating differences as failures.
+- Exact next action: run the new SQL script against local `RetailDB`, inspect each result set, and discuss any findings before building the next project component.
