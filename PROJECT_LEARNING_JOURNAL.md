@@ -480,3 +480,15 @@ The README and curriculum already contained high-level architecture flow diagram
 - Learner correctly stated that Customer 101 appears once in Customers and three times in Orders when that customer has three orders.
 - GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, Session 1.
 - Exact next action: design the retail order-line table and composite key, then learn UNIQUE, NOT NULL, CHECK and DEFAULT constraints before implementing tables.
+
+
+### Learning session — 15 December 2026 (Phase 2: Orders and OrderDetails design)
+
+- Designed an order-header table (`sales.Orders`) separately from order-line details (`sales.OrderDetails`).
+- Demonstrated why OrderID alone cannot uniquely identify multiple lines in the same order.
+- Introduced the composite primary key `(OrderID, OrderLineID)`.
+- Added foreign keys from order lines to Orders and Products, plus CHECK constraints for positive quantity and non-negative unit price.
+- Explained why UnitPrice is stored on the order line: it preserves the historical transaction price when the product's current price changes.
+- Added an illustrative SQL Server implementation to the Phase 2 learning record.
+- GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, Session 2.
+- Exact next action: learn UNIQUE, DEFAULT and NOT NULL constraints, then prepare to create foundational tables after checking local machine RAM and free C: drive space.
