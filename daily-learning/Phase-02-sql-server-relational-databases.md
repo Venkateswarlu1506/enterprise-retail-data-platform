@@ -532,3 +532,29 @@ GO
 
 After execution, expand RetailDB > Security > Schemas in Object Explorer and refresh. Confirm that all three schema names appear. Do not create the tables yet; we will do that in dependency order.
 
+
+
+### 5. Select a database context with USE
+
+```sql
+USE RetailDB;
+GO
+```
+
+- `USE RetailDB` changes the current database context for the session/batch connection in SSMS.
+- Subsequent unqualified object references are resolved in that database.
+- `GO` ends the batch in SSMS.
+
+### 6. Create a schema
+
+```sql
+USE RetailDB;
+GO
+
+CREATE SCHEMA sales;
+GO
+```
+
+- `CREATE SCHEMA schema_name` creates a schema in the current database.
+- A schema is a namespace for objects such as tables and views.
+- Create each schema only once; rerunning `CREATE SCHEMA sales` when it already exists produces an error.
