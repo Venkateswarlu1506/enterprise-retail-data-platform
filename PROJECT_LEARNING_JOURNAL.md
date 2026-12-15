@@ -34,8 +34,8 @@ Python supports ingestion and document utilities. GitHub/GitHub Actions support 
 | Python | Python 3.12.10 installed |
 | Git | Git 2.56.1 installed |
 | Git Credential Manager | 3.1.0 installed |
-| SQL Server | Not installed |
-| SQL Server Management Studio | Not installed |
+| SQL Server | Installed locally: SQL Server 2025 Standard Developer Edition (64-bit), 17.0.1000.7; default instance |
+| SQL Server Management Studio | Installed: SSMS 22 |
 | Azure account | Not created |
 | Snowflake account | Not created |
 | Power BI Desktop | Not installed |
@@ -520,3 +520,14 @@ Learner reasoned that email should be mandatory and unique; this is valid if the
 - Proposed local learning setup: SQL Server Developer Edition (development/learning only) with Database Engine initially, plus SSMS separately. Confirm the correct Developer edition/Windows support on the installer before choosing.
 - No software has been installed; no paid or cloud resources have been provisioned.
 - Next action: guide the learner through obtaining the local installer, one step at a time, only after they say they are ready.
+
+
+### Local SQL Server installation and SSMS connection — 15 December 2026
+
+- Installed SQL Server 2025 Standard Developer Edition (64-bit), version 17.0.1000.7, with Database Engine Services only. The default instance (MSSQLSERVER) is configured for Windows Authentication.
+- Installed SSMS 22 with core components; optional workloads were left unselected.
+- Successfully connected from SSMS to the local server. Verification returned server name `Venky1506`, edition `Standard Developer Edition (64-bit)` and product version `17.0.1000.7`.
+- Local environment checkpoint passed: 7.8 GB RAM and 156.9 GB free on C: (user-reported).
+- Developer Edition is restricted to development, testing and learning; it is not for production. No cloud resources or billable services were provisioned.
+- GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, Local SQL Server setup and connection verification.
+- **Exact next action:** create `RetailDB` locally, then create the project schemas and foundational retail tables step by step.
