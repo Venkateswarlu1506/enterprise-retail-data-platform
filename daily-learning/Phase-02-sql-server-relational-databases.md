@@ -636,3 +636,12 @@ GO
 - Keep hands-on implementation aligned with the retail data platform. Continue the consolidated SQL syntax register, but include only syntax relevant to the learning and project goals.
 - Index metadata deep dive is skipped for now. The filtered unique email index is recorded as implemented; no further index internals are required at this stage.
 - Next practical step: design and create `inventory.Products` with the columns, data types, primary key and essential constraints needed by the retail platform.
+
+
+### Learning progress — 15 December 2026: Products table created
+
+- Learner confirmed successful execution of the `CREATE TABLE` script for `inventory.Products` in `RetailDB`.
+- Table columns: `ProductID INT`, `ProductName VARCHAR(150)`, `Category VARCHAR(100)`, `UnitPrice DECIMAL(10,2)`, and `IsActive BIT`.
+- `ProductID` is the primary key; required text and price fields are `NOT NULL`; `IsActive` defaults to `1`; `CK_Products_UnitPrice` prevents negative prices.
+- Data-engineering relevance: this is the product master/dimension-like reference data that order lines and inventory records will reference. `DECIMAL` is used for exact price representation rather than floating-point approximation.
+- Next: move to `sales.Orders`, defining the order header and its customer relationship. Introduce only the essential concepts needed for the retail pipeline.
