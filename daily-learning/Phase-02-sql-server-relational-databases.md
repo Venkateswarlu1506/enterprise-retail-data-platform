@@ -589,3 +589,10 @@ GO
 - `NOT NULL` makes a value mandatory; `NULL` allows a missing/unknown value.
 - `CONSTRAINT constraint_name PRIMARY KEY (...)` defines a named primary-key constraint.
 - This is the initial Customers table definition for the exercise. Email uniqueness will be added with a filtered unique index so multiple customers can have no email address.
+
+
+### Learning progress — 15 December 2026 (sales.Customers table created)
+
+- Learner confirmed successful creation of `sales.Customers` inside `RetailDB`.
+- The table has `CustomerID` as its primary key; `CustomerName` is mandatory; `Email` and `City` are nullable.
+- Next: verify the table definition and constraints, then add a filtered unique index for non-NULL email addresses so multiple customers can omit email while supplied email values remain unique.
