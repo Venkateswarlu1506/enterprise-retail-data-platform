@@ -496,3 +496,13 @@ The README and curriculum already contained high-level architecture flow diagram
 
 #### Learner response — composite key (Phase 2)
 The learner correctly recognised that one order may have multiple product lines, making OrderID alone insufficient as the OrderDetails primary key. Clarified the distinction between ProductID (the product) and OrderLineID (the line), and explained when (OrderID, ProductID) could be used instead. The flexible project design retains (OrderID, OrderLineID).
+
+
+### Learning session — 15 December 2026 (Phase 2: SQL Server constraints)
+
+- Explained NOT NULL, UNIQUE, DEFAULT and CHECK constraints with retail examples and SQL Server syntax.
+- Distinguished a primary key from a UNIQUE constraint and explained that DEFAULT applies when a column is omitted or DEFAULT is requested, not when an explicit NULL is supplied.
+- Explained GETDATE() as a date-time function and how a DATE column stores only the date portion.
+- Reinforced that database constraints protect data regardless of which application or user writes it.
+- GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, Session 3.
+- Exact next action: review foundational table design and check local machine RAM and free C: drive space before considering SQL Server installation.
