@@ -121,3 +121,63 @@ _Complete this section only after the phase is finished._
 
 ### Next phase
 - _Record the next phase and the first lesson to begin._
+
+
+### Session 1 — 15 December 2026: Primary keys, foreign keys and relationships
+
+#### Primary key (PK)
+A primary key uniquely identifies each row in a table. It must be unique and cannot be NULL. A primary key constraint may use one column or a combination of columns.
+
+Example: `sales.Customers.CustomerID` identifies each customer; `sales.Orders.OrderID` identifies each order.
+
+#### Foreign key (FK)
+A foreign key references a primary key or another suitable unique key in a related table. It enforces referential integrity: an order cannot refer to a customer ID that does not exist in the referenced Customers table. In the illustrated design, `Orders.CustomerID` is also NOT NULL, so every order must reference a customer.
+
+Illustrative SQL:
+
+```sql
+CREATE TABLE sales.Customers
+(
+    CustomerID INT PRIMARY KEY,
+    CustomerName VARCHAR(100) NOT NULL,
+    City VARCHAR(50)
+);
+
+CREATE TABLE sales.Orders
+(
+    OrderID INT PRIMARY KEY,
+    CustomerID INT NOT NULL,
+    OrderAmount DECIMAL(12,2),
+    CONSTRAINT FK_Orders_Customers
+        FOREIGN KEY (CustomerID)
+        REFERENCES sales.Customers(CustomerID)
+);
+```
+
+#### Relationship types
+
+1. **One-to-one (1:1):** one customer relates to one customer profile. A separate profile table may be useful for security or organisational reasons.
+2. **One-to-many (1:N):** one customer can have many orders; each order belongs to one customer in the simplified project model. The learner correctly explained that CustomerID appears once in Customers and can appear in multiple Orders rows.
+3. **Many-to-many (M:N):** one order can contain many products and one product can appear in many orders. Relational designs implement this using a junction table such as `sales.OrderDetails`, with OrderID, ProductID and line-level attributes such as Quantity.
+
+Illustrative many-to-many structure:
+
+```text
+ORDERS                 ORDER_DETAILS              PRODUCTS
++---------+            +--------------+           +----------+
+| OrderID | 1 --------<| OrderID      |            | ProductID|
++---------+            | ProductID    |>----------1| ProductName
+                       | Quantity     |           +----------+
+                       +--------------+
+                         Junction table
+```
+
+Example: Order 1001 contains Laptop (ProductID 501) and two Mouse units (ProductID 502); Product 501 can also appear in another order. Each order line is a separate row in OrderDetails.
+
+#### Learner understanding
+- Correctly answered that if Customer 101 has three orders, Customers contains one row for that customer and Orders contains three rows with CustomerID 101 as the foreign key.
+- Demonstrated understanding of the one-to-many relationship.
+- Relationship examples and diagrams were taught as worked explanations; no extended quiz was used.
+
+#### Exact next step
+Continue with the retail table design and composite keys for order lines, then introduce other constraints (UNIQUE, NOT NULL, CHECK and DEFAULT) before creating the database tables.
