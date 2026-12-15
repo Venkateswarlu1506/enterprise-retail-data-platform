@@ -596,3 +596,12 @@ GO
 - Learner confirmed successful creation of `sales.Customers` inside `RetailDB`.
 - The table has `CustomerID` as its primary key; `CustomerName` is mandatory; `Email` and `City` are nullable.
 - Next: verify the table definition and constraints, then add a filtered unique index for non-NULL email addresses so multiple customers can omit email while supplied email values remain unique.
+
+
+### Learning clarification — 15 December 2026: Verifying the Customers schema
+
+- Learner shared the exact `CREATE TABLE sales.Customers` statement; it correctly schema-qualifies the table name.
+- The learner ran a verification query joining `sys.tables` to `sys.schemas`. The result was `SchemaName = sales`, `TableName = Customers`, `object_id = 1221579390`, confirming that the table exists in the intended schema in RetailDB.
+- Corrected an earlier misinterpretation of the final `sp_help` result: its `Owner = dbo` field is not the table's schema name. The catalog-view verification is authoritative for the schema-qualified location; the table is `sales.Customers`.
+- No table changes were needed. The columns and clustered primary-key index shown by `sp_help` remain consistent with the supplied CREATE TABLE definition.
+- Exact next action: proceed to the filtered unique index on `sales.Customers.Email`, after explaining its purpose and syntax.
