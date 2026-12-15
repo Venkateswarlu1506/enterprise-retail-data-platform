@@ -459,3 +459,13 @@ The README and curriculum already contained high-level architecture flow diagram
 - Removed the old Day-01 file and the mistakenly created separate `phases/` documents. Added `daily-learning/README.md` as the index and updated the repository README.
 - Going forward: append each learning day/session to the current phase file; never create separate Day-XX notes. At phase completion, write a simple, concise summary at the bottom and then begin the next phase's file.
 - Exact next action: continue Phase 2 in `daily-learning/Phase-02-sql-server-relational-databases.md`, beginning with relational database fundamentals.
+
+
+### Learning session — 15 December 2026 (Phase 2, Session 1: relational database fundamentals)
+
+- Introduced database, schema, table, row, column and data types using the planned retail `RetailDB`.
+- Proposed logical schemas: `sales`, `inventory` and `finance`; demonstrated a `sales.Customers` table with sample customer rows.
+- Compared SQL Server types `INT`, `VARCHAR`, `DATE` and `DECIMAL`; explained why exact decimal types are preferred for financial values over approximate `FLOAT`.
+- This was a conceptual lesson only. SQL Server and SSMS remain uninstalled; no cloud resources were provisioned.
+- GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, Session 1.
+- Exact next action: explain primary keys and foreign keys with the retail tables, then collect RAM and free C: drive space before deciding on local SQL Server installation.
