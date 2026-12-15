@@ -531,3 +531,11 @@ Learner reasoned that email should be mandatory and unique; this is valid if the
 - Developer Edition is restricted to development, testing and learning; it is not for production. No cloud resources or billable services were provisioned.
 - GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, Local SQL Server setup and connection verification.
 - **Exact next action:** create `RetailDB` locally, then create the project schemas and foundational retail tables step by step.
+
+
+### Documentation rule — complete SQL syntax register
+
+- Learner requested that all SQL syntax used during learning be documented in GitHub.
+- Agreed to maintain a living **SQL syntax register** inside `daily-learning/Phase-02-sql-server-relational-databases.md`. Every new SQL statement, clause, function, data type and reusable pattern will be added with a complete runnable example and a concise explanation as it is taught.
+- Dated session notes will continue to preserve the context, worked examples and learner understanding. The syntax register provides a consolidated reference; it does not replace session notes.
+- Initial entries include database existence checks and creation, IF/ELSE and PRINT, DROP/CREATE safety comparison, GO batch separator, and server-version verification.
