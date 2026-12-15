@@ -645,3 +645,12 @@ GO
 - `ProductID` is the primary key; required text and price fields are `NOT NULL`; `IsActive` defaults to `1`; `CK_Products_UnitPrice` prevents negative prices.
 - Data-engineering relevance: this is the product master/dimension-like reference data that order lines and inventory records will reference. `DECIMAL` is used for exact price representation rather than floating-point approximation.
 - Next: move to `sales.Orders`, defining the order header and its customer relationship. Introduce only the essential concepts needed for the retail pipeline.
+
+
+### Learning progress — 15 December 2026: Orders table created
+
+- Learner confirmed successful creation of `sales.Orders` in `RetailDB`.
+- Table stores the order header: `OrderID INT` primary key, `CustomerID INT` foreign key to `sales.Customers(CustomerID)`, `OrderDate DATETIME2` with a `SYSDATETIME()` default, and `OrderStatus VARCHAR(30)` defaulting to `Processing`.
+- Data-engineering relevance: the foreign key maintains valid customer references in the source relational model; the order header is kept separate from product line items, which will be stored in `sales.OrderDetails`.
+- SQL constructs recorded: `DATETIME2`, `SYSDATETIME()`, string `DEFAULT`, and a foreign-key reference in `CREATE TABLE`.
+- Next: design `sales.OrderDetails` as the order-line table connecting Orders to Products, including quantity and the price captured at the time of purchase.
