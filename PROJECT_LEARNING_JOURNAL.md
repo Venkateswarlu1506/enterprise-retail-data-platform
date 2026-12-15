@@ -564,3 +564,11 @@ Learner reasoned that email should be mandatory and unique; this is valid if the
 - Learner confirmed successful creation of all three RetailDB schemas: `sales`, `inventory` and `finance`.
 - Next practical object: create and verify `sales.Customers`, then continue in dependency order.
 - GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, “RetailDB schemas created”.
+
+
+### Learning progress — 15 December 2026 (sales.Customers created)
+
+- Learner confirmed successful creation of the first project table, `RetailDB.sales.Customers`.
+- Initial design: `CustomerID` primary key, `CustomerName` NOT NULL, and nullable `Email` and `City`.
+- Exact next action: inspect the table columns and primary-key constraint, then add and verify the filtered unique index on non-NULL Email values.
+- Phase 2 remains in progress; no cloud resources or billable services were used.
