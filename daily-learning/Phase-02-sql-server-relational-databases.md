@@ -420,3 +420,86 @@ SELECT
 - `AS` assigns a result-column alias.
 
 **Ongoing rule:** whenever we use a new SQL construct in a lesson or project task, add its complete runnable example and a short explanation here. Also preserve the relevant worked examples in the dated session notes.
+
+
+### Session — 15 December 2026: Finding databases, tables, views and other objects
+
+SQL Server exposes metadata through **system catalog views**. These are built-in views that describe databases and objects; they are not ordinary business tables.
+
+#### List databases on the connected SQL Server instance
+
+```sql
+SELECT
+    name AS DatabaseName,
+    database_id,
+    state_desc
+FROM sys.databases
+ORDER BY name;
+```
+
+#### List user tables and views in the current database
+
+```sql
+SELECT
+    s.name AS SchemaName,
+    o.name AS ObjectName,
+    o.type_desc AS ObjectType
+FROM sys.objects AS o
+INNER JOIN sys.schemas AS s
+    ON o.schema_id = s.schema_id
+WHERE o.type IN ('U', 'V')
+ORDER BY s.name, o.name;
+```
+
+- `sys.objects` describes schema-scoped objects in the current database.
+- `sys.schemas` provides the schema name for each object.
+- `U` means user table; `V` means view.
+- `INNER JOIN` matches each object to its schema using `schema_id`.
+- This query lists objects in the database to which the query window is currently connected. To inspect another database, change the query window's database context first (or explicitly qualify the catalog view with that database name).
+
+#### Dedicated lists
+
+```sql
+-- User tables in the current database
+SELECT
+    s.name AS SchemaName,
+    t.name AS TableName
+FROM sys.tables AS t
+INNER JOIN sys.schemas AS s
+    ON t.schema_id = s.schema_id
+ORDER BY s.name, t.name;
+
+-- Views in the current database
+SELECT
+    s.name AS SchemaName,
+    v.name AS ViewName
+FROM sys.views AS v
+INNER JOIN sys.schemas AS s
+    ON v.schema_id = s.schema_id
+ORDER BY s.name, v.name;
+```
+
+#### Other useful catalog views
+
+| Catalog view | What it helps find |
+|---|---|
+| `sys.databases` | Databases on the SQL Server instance |
+| `sys.tables` | User tables in the current database |
+| `sys.views` | Views in the current database |
+| `sys.objects` | Many kinds of schema-scoped objects |
+| `sys.schemas` | Schemas in the current database |
+| `sys.columns` | Columns belonging to objects |
+| `sys.types` | Data types |
+| `sys.indexes` | Indexes |
+| `sys.foreign_keys` | Foreign-key constraints |
+| `sys.key_constraints` | Primary-key and unique constraints |
+
+**Important distinction:** `sys.databases` is instance-level metadata, while `sys.tables`, `sys.views` and `sys.objects` describe objects in a particular database. Metadata visibility depends on the permissions of the connected login.
+
+#### Learner-facing takeaway
+
+For a quick inventory, use `sys.databases` to find databases and `sys.objects` (or the dedicated `sys.tables` / `sys.views`) to find objects inside the selected database. Object names can repeat in different schemas, so include the schema name in your results.
+
+#### Exact next step
+
+Return to the planned RetailDB setup only after confirming whether the database-creation script has been run successfully. Then create the project schemas and tables one step at a time.
