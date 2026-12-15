@@ -626,3 +626,12 @@ Learner reasoned that email should be mandatory and unique; this is valid if the
 - Added the multi-row `INSERT INTO ... VALUES` pattern and its rerun-safety note to the Phase 2 SQL syntax register.
 - GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, “all nine project tables created and sample data verified”.
 - **Exact next action:** start practical SELECT and WHERE queries using the verified RetailDB sample data; Phase 2 remains in progress.
+
+
+### Project direction update — SQL querying knowledge and first source-quality artifact
+
+- Learner stated that SQL querying is already familiar and requested project implementation rather than repeating basic query lessons.
+- Agreed to skip routine SELECT/WHERE instruction and teach SQL syntax only when needed for a practical project deliverable.
+- Created `sql/sql-server/01_source_data_quality_checks.sql` in the new project repository. The read-only script checks orders without order lines, differences between order-line totals and completed payment totals, stock at/below reorder levels, customers without orders, and differences between order header status and latest delivery-event status.
+- These checks surface review conditions; a difference is not automatically a defect until business rules for partial payments, refunds, shipping/tax and status mapping are established.
+- Exact next action: execute the script against local RetailDB, review its result sets, and use the findings to shape the next project task.
