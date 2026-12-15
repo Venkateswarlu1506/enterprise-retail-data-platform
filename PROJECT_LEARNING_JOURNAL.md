@@ -469,3 +469,14 @@ The README and curriculum already contained high-level architecture flow diagram
 - This was a conceptual lesson only. SQL Server and SSMS remain uninstalled; no cloud resources were provisioned.
 - GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, Session 1.
 - Exact next action: explain primary keys and foreign keys with the retail tables, then collect RAM and free C: drive space before deciding on local SQL Server installation.
+
+
+### Learning session — 15 December 2026 (Phase 2: primary keys, foreign keys and relationship types)
+
+- Explained primary keys as unique, non-NULL row identifiers and foreign keys as references that enforce referential integrity.
+- Demonstrated the Customers and Orders relationship, including illustrative SQL Server CREATE TABLE definitions.
+- Covered one-to-one, one-to-many and many-to-many relationships with retail examples and diagrams.
+- Explained the OrderDetails junction table for the many-to-many relationship between Orders and Products; it stores order-line attributes such as Quantity.
+- Learner correctly stated that Customer 101 appears once in Customers and three times in Orders when that customer has three orders.
+- GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, Session 1.
+- Exact next action: design the retail order-line table and composite key, then learn UNIQUE, NOT NULL, CHECK and DEFAULT constraints before implementing tables.
