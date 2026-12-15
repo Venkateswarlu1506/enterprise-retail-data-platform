@@ -565,3 +565,27 @@ GO
 - Learner confirmed that all three schemas were successfully created in `RetailDB`: `sales`, `inventory` and `finance`.
 - The logical namespace structure is now ready for the first project tables.
 - Next: create the `sales.Customers` table, then verify its columns and constraints before moving to Products and Orders.
+
+
+### 7. Create a table with a primary key and nullable columns
+
+```sql
+USE RetailDB;
+GO
+
+CREATE TABLE sales.Customers
+(
+    CustomerID INT NOT NULL,
+    CustomerName VARCHAR(100) NOT NULL,
+    Email VARCHAR(150) NULL,
+    City VARCHAR(50) NULL,
+    CONSTRAINT PK_Customers PRIMARY KEY (CustomerID)
+);
+GO
+```
+
+- `CREATE TABLE schema_name.table_name` creates a table in the named schema.
+- `INT` stores whole numbers; `VARCHAR(n)` stores variable-length text up to the specified length.
+- `NOT NULL` makes a value mandatory; `NULL` allows a missing/unknown value.
+- `CONSTRAINT constraint_name PRIMARY KEY (...)` defines a named primary-key constraint.
+- This is the initial Customers table definition for the exercise. Email uniqueness will be added with a filtered unique index so multiple customers can have no email address.
