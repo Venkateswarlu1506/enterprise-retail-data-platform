@@ -708,3 +708,13 @@ VALUES
 - First project artifact: `sql/sql-server/01_source_data_quality_checks.sql`. It contains read-only checks for orders without lines, order/payment total differences, stock at/below reorder level, customers without orders, and differences between order status and the latest delivery event.
 - These are review queries, not automatic assertions that every reported difference is an error. Business rules such as partial payments, refunds, shipping/tax and status mapping must be confirmed before treating differences as failures.
 - Exact next action: run the new SQL script against local `RetailDB`, inspect each result set, and discuss any findings before building the next project component.
+
+### Project validation review — 15 December 2026
+
+- Learner executed all five read-only source data-quality checks against local `RetailDB`.
+- Four result sets were empty: no orders without order lines, no stock at/below reorder level, no customers without orders, and no order/latest-delivery status differences were returned.
+- Payment reconciliation returned OrderID `1004`: order-line total 13,000.00, completed-payment total 0.00, difference -13,000.00.
+- Follow-up query confirmed PaymentID `5004`, OrderID `1004`, status `Pending`, amount 13,000.00. This explains the difference: the original reconciliation intentionally sums only `Completed` payments. It is an outstanding payment, not evidence of an incorrect payment amount.
+- Key data-engineering lesson: a technical exception must be interpreted using business status and payment lifecycle rules; a flagged row is a review candidate, not automatically a defect.
+- Extended the SQL artifact with a separate pending-payment diagnostic that reports order totals split by Completed, Pending and other payment statuses.
+- **Next action:** run the new section `2b` of `01_source_data_quality_checks.sql` and confirm it reports Order 1004 with 13,000.00 pending. Then we will move to a practical extraction-ready source query.
