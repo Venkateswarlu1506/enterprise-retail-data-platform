@@ -351,3 +351,72 @@ The learner initially chose NOT NULL plus UNIQUE, reasoning that email is normal
 - Verified the connection with `@@SERVERNAME`, `@@VERSION` and `SERVERPROPERTY`. The returned server name was `Venky1506`; Edition was `Standard Developer Edition (64-bit)`; ProductVersion was `17.0.1000.7`.
 - Developer Edition is for development, testing and learning, not production. No Azure or other cloud resources were created and no cloud charges were incurred.
 - **Next practical step:** create the local `RetailDB` database, then create the `sales`, `inventory` and `finance` schemas.
+
+
+## SQL syntax register — living reference
+
+This section records the SQL syntax used in lessons and project exercises. It will be expanded as new statements, clauses, functions, data types and patterns are introduced. Examples are kept in SQL Server (T-SQL) syntax and include brief notes about their purpose and safety.
+
+### 1. Check whether a database exists, then create it
+
+```sql
+IF DB_ID(N'RetailDB') IS NULL
+BEGIN
+    CREATE DATABASE RetailDB;
+END;
+GO
+```
+
+- `DB_ID(N'RetailDB')` returns the database ID when the database exists; otherwise it returns NULL.
+- `IS NULL` tests for a missing value.
+- `IF ... BEGIN ... END` runs the enclosed statements only when the condition is true.
+- `CREATE DATABASE` creates the database.
+- `GO` is a batch separator recognized by tools such as SSMS; it is not a T-SQL statement sent to the Database Engine.
+
+### 2. Print a message depending on whether the database exists
+
+```sql
+IF DB_ID(N'RetailDB') IS NULL
+BEGIN
+    CREATE DATABASE RetailDB;
+    PRINT 'RetailDB created successfully.';
+END
+ELSE
+BEGIN
+    PRINT 'RetailDB already exists.';
+END;
+GO
+```
+
+### 3. Database replacement syntax and safe alternatives
+
+SQL Server does not support `CREATE OR REPLACE DATABASE`. The create-if-missing pattern above preserves an existing database. Dropping and recreating is destructive:
+
+```sql
+DROP DATABASE RetailDB;
+GO
+CREATE DATABASE RetailDB;
+GO
+```
+
+Do not run this destructive example against a database containing data you need. SQL Server supports `CREATE OR ALTER` for selected programmable objects, such as procedures, views and functions; it is not a general database replacement command.
+
+### 4. Verify the connected SQL Server
+
+```sql
+SELECT
+    @@SERVERNAME AS ServerName,
+    @@VERSION AS SQLServerVersion;
+
+SELECT
+    SERVERPROPERTY('Edition') AS Edition,
+    SERVERPROPERTY('ProductVersion') AS ProductVersion;
+```
+
+- `SELECT` returns query results.
+- `@@SERVERNAME` reports the configured server name.
+- `@@VERSION` returns version/build information.
+- `SERVERPROPERTY(...)` returns a named server property.
+- `AS` assigns a result-column alias.
+
+**Ongoing rule:** whenever we use a new SQL construct in a lesson or project task, add its complete runnable example and a short explanation here. Also preserve the relevant worked examples in the dated session notes.
