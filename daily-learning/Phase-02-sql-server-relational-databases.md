@@ -605,3 +605,24 @@ GO
 - Corrected an earlier misinterpretation of the final `sp_help` result: its `Owner = dbo` field is not the table's schema name. The catalog-view verification is authoritative for the schema-qualified location; the table is `sales.Customers`.
 - No table changes were needed. The columns and clustered primary-key index shown by `sp_help` remain consistent with the supplied CREATE TABLE definition.
 - Exact next action: proceed to the filtered unique index on `sales.Customers.Email`, after explaining its purpose and syntax.
+
+
+### Learning progress — 15 December 2026: Filtered unique email index created
+
+- Explained the purpose of an index using a book-index analogy, then distinguished a unique index from a filtered unique index.
+- Applied the rule to the customer registration scenario: supplied email addresses must be unique, while email may be omitted by multiple customers.
+- Learner confirmed that the filtered unique index was created successfully and verified its presence in the SSMS UI.
+- SQL used:
+
+```sql
+USE RetailDB;
+GO
+
+CREATE UNIQUE INDEX UX_Customers_Email
+ON sales.Customers(Email)
+WHERE Email IS NOT NULL;
+GO
+```
+
+- `CREATE UNIQUE INDEX` enforces uniqueness for indexed values; the `WHERE` predicate filters the index to rows whose Email is not NULL.
+- Next: introduce SQL Server index metadata (`sys.indexes` and `sys.index_columns`) and verify the index definition with a catalog query before designing the Products table.
