@@ -558,3 +558,10 @@ GO
 - `CREATE SCHEMA schema_name` creates a schema in the current database.
 - A schema is a namespace for objects such as tables and views.
 - Create each schema only once; rerunning `CREATE SCHEMA sales` when it already exists produces an error.
+
+
+### Session — 15 December 2026: RetailDB schemas created
+
+- Learner confirmed that all three schemas were successfully created in `RetailDB`: `sales`, `inventory` and `finance`.
+- The logical namespace structure is now ready for the first project tables.
+- Next: create the `sales.Customers` table, then verify its columns and constraints before moving to Products and Orders.
