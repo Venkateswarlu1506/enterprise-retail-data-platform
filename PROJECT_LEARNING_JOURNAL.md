@@ -645,3 +645,15 @@ Learner reasoned that email should be mandatory and unique; this is valid if the
 - Updated `sql/sql-server/01_source_data_quality_checks.sql` with a separate diagnostic that splits payment amounts into Completed, Pending and other statuses, making the business interpretation explicit.
 - Learning: data-quality checks surface conditions for investigation; business context determines whether a condition is an error, an expected state or an operational exception.
 - Exact next action: run section 2b of the updated SQL script and verify the pending-payment breakdown for Order 1004; then build an extraction-ready source query.
+
+
+### SQL validation refinement — 15 December 2026
+
+- Reviewed the pending-payment diagnostic after sharing the updated SQL script.
+- Identified a potential fan-out issue in the initial section 2b: directly joining OrderDetails and Payments can multiply rows when an order has multiple lines and multiple payment records, inflating aggregate amounts.
+- Corrected the query by aggregating OrderDetails and Payments independently to one row per OrderID, then joining the order-level aggregates.
+- Added the conditional payment-status totals for Completed, Pending and other statuses while preserving the order-line total.
+- Documented the grain-alignment principle in the Phase 2 learning notes: aggregate each child dataset to the intended join grain before combining it.
+- GitHub evidence: `sql/sql-server/01_source_data_quality_checks.sql` and `daily-learning/Phase-02-sql-server-relational-databases.md`.
+- The corrected query has been committed but has **not yet been executed by the learner**. Do not record the expected result as verified.
+- **Exact next action:** run section 2b alone in SSMS and share the five-column output; then design the extraction-ready source query.
