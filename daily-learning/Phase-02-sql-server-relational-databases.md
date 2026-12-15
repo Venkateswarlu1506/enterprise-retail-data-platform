@@ -262,3 +262,7 @@ The Products table may hold the current selling price, but that price can change
 
 #### Exact next step
 Study the remaining common constraints—UNIQUE, DEFAULT and NOT NULL—in more detail, then design and create the foundational retail tables in a safe local SQL Server environment after checking RAM and free C: drive space.
+
+
+#### Learner response and clarification — composite primary key
+The learner correctly identified that one OrderID can have multiple product lines, so OrderID alone is not unique in OrderDetails. Clarification: ProductID identifies the product on a line, while OrderLineID identifies the particular line within an order. ProductID itself may repeat within the same order (for example, if the same product is split across separate lines for different discounts or fulfilment). Therefore, (OrderID, OrderLineID) supports this flexible design. (OrderID, ProductID) would be a valid alternative only if the business rule guarantees at most one line per product per order.
