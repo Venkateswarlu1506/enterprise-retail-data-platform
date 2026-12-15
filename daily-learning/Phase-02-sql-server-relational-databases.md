@@ -626,3 +626,13 @@ GO
 
 - `CREATE UNIQUE INDEX` enforces uniqueness for indexed values; the `WHERE` predicate filters the index to rows whose Email is not NULL.
 - Next: introduce SQL Server index metadata (`sys.indexes` and `sys.index_columns`) and verify the index definition with a catalog query before designing the Products table.
+
+
+### Learning scope adjustment — 15 December 2026
+
+- Learner clarified that the goal is practical Data Engineering capability, not deep SQL Server administration or database-internals study.
+- Teaching scope is now intentionally focused on SQL skills directly useful for data engineering: relational modelling, keys and constraints, practical DDL/DML, joins, aggregations, filtering, transformations, data validation, incremental-load patterns and query fundamentals needed by pipelines.
+- Explain each new concept briefly using: what it is, why a data engineer uses it, and a practical project example. Avoid lengthy theory and low-value internals unless a real project need arises.
+- Keep hands-on implementation aligned with the retail data platform. Continue the consolidated SQL syntax register, but include only syntax relevant to the learning and project goals.
+- Index metadata deep dive is skipped for now. The filtered unique email index is recorded as implemented; no further index internals are required at this stage.
+- Next practical step: design and create `inventory.Products` with the columns, data types, primary key and essential constraints needed by the retail platform.
