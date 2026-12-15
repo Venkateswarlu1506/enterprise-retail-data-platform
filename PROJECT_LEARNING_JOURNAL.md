@@ -616,3 +616,13 @@ Learner reasoned that email should be mandatory and unique; this is valid if the
 - Next: create `sales.OrderDetails` to store product line items, quantities and transaction-time unit prices.
 - Phase 2 remains in progress; no cloud resources or billable services used.
 - GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, “Orders table created”.
+
+
+### Learning progress — 15 December 2026 (RetailDB project schema and sample data verified)
+
+- Learner confirmed creation of all nine project tables: `sales.Customers`, `sales.Orders`, `sales.OrderDetails`, `sales.DeliveryEvents`, `sales.CustomerReviews`, `inventory.Products`, `inventory.Warehouses`, `inventory.Stock` and `finance.Payments`.
+- Learner shared successful row-count verification for the sample dataset: Customers 5, Products 8, Orders 8, OrderDetails 14, Warehouses 3, Stock 10, Payments 8, DeliveryEvents 8 and CustomerReviews 5 — **69 rows total**.
+- This dataset is now the practical foundation for SQL querying, joins, aggregations, data-quality checks and subsequent pipeline work.
+- Added the multi-row `INSERT INTO ... VALUES` pattern and its rerun-safety note to the Phase 2 SQL syntax register.
+- GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, “all nine project tables created and sample data verified”.
+- **Exact next action:** start practical SELECT and WHERE queries using the verified RetailDB sample data; Phase 2 remains in progress.
