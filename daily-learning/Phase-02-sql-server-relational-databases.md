@@ -654,3 +654,47 @@ GO
 - Data-engineering relevance: the foreign key maintains valid customer references in the source relational model; the order header is kept separate from product line items, which will be stored in `sales.OrderDetails`.
 - SQL constructs recorded: `DATETIME2`, `SYSDATETIME()`, string `DEFAULT`, and a foreign-key reference in `CREATE TABLE`.
 - Next: design `sales.OrderDetails` as the order-line table connecting Orders to Products, including quantity and the price captured at the time of purchase.
+
+
+### Learning progress — 15 December 2026 (all nine project tables created and sample data verified)
+
+- Learner confirmed that all nine RetailDB project tables have been created across the `sales`, `inventory` and `finance` schemas:
+  - `sales.Customers`
+  - `sales.Orders`
+  - `sales.OrderDetails`
+  - `sales.DeliveryEvents`
+  - `sales.CustomerReviews`
+  - `inventory.Products`
+  - `inventory.Warehouses`
+  - `inventory.Stock`
+  - `finance.Payments`
+- Learner ran the sample-data insertion exercise and shared the resulting row counts. All counts match the expected dataset:
+
+| Table | Verified rows |
+|---|---:|
+| Customers | 5 |
+| Products | 8 |
+| Orders | 8 |
+| OrderDetails | 14 |
+| Warehouses | 3 |
+| Stock | 10 |
+| Payments | 8 |
+| DeliveryEvents | 8 |
+| CustomerReviews | 5 |
+| **Total** | **69** |
+
+- The dataset now provides related customer, product, order-line, warehouse, stock, payment, delivery-event and review records for practical SQL exercises. It will support joins, aggregations, data-quality checks and later pipeline extraction/transformation tasks.
+- Verification was performed with a `UNION ALL` query that applies `COUNT(*)` to each table. The learner supplied the result counts above; no claim is made about additional validation beyond those counts.
+- **SQL syntax register — INSERT:** the project exercise used `INSERT INTO schema.table (column_list) VALUES (...), (...);` to add explicit sample records. Explicit column lists make the target mapping clear; values must follow the listed column order and satisfy keys, foreign keys and constraints. Multi-row VALUES is useful for small seed datasets, not a substitute for scalable bulk ingestion.
+- Example pattern:
+
+```sql
+INSERT INTO sales.Customers
+    (CustomerID, CustomerName, Email, City)
+VALUES
+    (101, 'Rahul Sharma', 'rahul@gmail.com', 'Hyderabad'),
+    (102, 'Priya Reddy', 'priya@gmail.com', 'Guntur');
+```
+
+- The seed script is not safe to rerun unchanged after successful insertion because the explicit primary-key values already exist. Before retrying any failed or interrupted insert script, inspect table contents/counts and insert only missing records; do not blindly rerun the full script.
+- **Exact next learning step:** begin practical SELECT queries against this dataset, starting with selecting columns and filtering rows, then move to joins using the actual retail relationships. Phase 2 remains in progress.
