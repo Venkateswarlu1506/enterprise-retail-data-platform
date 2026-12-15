@@ -657,3 +657,13 @@ Learner reasoned that email should be mandatory and unique; this is valid if the
 - GitHub evidence: `sql/sql-server/01_source_data_quality_checks.sql` and `daily-learning/Phase-02-sql-server-relational-databases.md`.
 - The corrected query has been committed but has **not yet been executed by the learner**. Do not record the expected result as verified.
 - **Exact next action:** run section 2b alone in SSMS and share the five-column output; then design the extraction-ready source query.
+
+
+### Pending-payment diagnostic verified — 15 December 2026
+
+- Learner executed the corrected section 2b query in SSMS.
+- Verified output for OrderID 1004: OrderLineTotal 13,000.00; CompletedPaymentTotal 0.00; PendingPaymentTotal 13,000.00; OtherStatusPaymentTotal 0.00.
+- This confirms the earlier reconciliation difference is explained by a pending payment matching the full order-line total. It is not a confirmed amount mismatch.
+- The corrected query pre-aggregates OrderDetails and Payments independently to order grain, avoiding duplicated sums from joining multiple order lines to multiple payment records.
+- GitHub evidence: `sql/sql-server/01_source_data_quality_checks.sql` and `daily-learning/Phase-02-sql-server-relational-databases.md`.
+- **Exact next action:** design an extraction-ready source query for the retail orders dataset, explicitly defining one row per order line and the required joins/columns for downstream ingestion.
