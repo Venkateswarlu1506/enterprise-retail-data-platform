@@ -607,3 +607,12 @@ Learner reasoned that email should be mandatory and unique; this is valid if the
 - Next Phase 2 task: design the `sales.Orders` header table and its relationship to `sales.Customers`.
 - Phase 2 remains in progress; work remains local with no cloud resources or billable services.
 - GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, “Products table created”.
+
+
+### Learning progress — 15 December 2026 (sales.Orders created)
+
+- Learner confirmed successful creation of `RetailDB.sales.Orders`.
+- Order header includes OrderID primary key, CustomerID foreign key to Customers, OrderDate with a current-timestamp default, and OrderStatus defaulting to Processing.
+- Next: create `sales.OrderDetails` to store product line items, quantities and transaction-time unit prices.
+- Phase 2 remains in progress; no cloud resources or billable services used.
+- GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, “Orders table created”.
