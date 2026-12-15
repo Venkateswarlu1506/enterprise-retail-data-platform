@@ -506,3 +506,7 @@ The learner correctly recognised that one order may have multiple product lines,
 - Reinforced that database constraints protect data regardless of which application or user writes it.
 - GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, Session 3.
 - Exact next action: review foundational table design and check local machine RAM and free C: drive space before considering SQL Server installation.
+
+
+#### Learner response — nullable unique email (Phase 2)
+Learner reasoned that email should be mandatory and unique; this is valid if the business requires email during registration. The exercise instead allowed customers to omit email, so clarified nullable email with uniqueness for supplied values. Also corrected the data type/constraint distinction (VARCHAR versus UNIQUE). Important SQL Server nuance recorded in the phase notes: a UNIQUE constraint on a nullable single column permits only one NULL; use a filtered unique index WHERE Email IS NOT NULL if multiple customers may omit email.
