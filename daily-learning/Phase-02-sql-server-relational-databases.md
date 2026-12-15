@@ -181,3 +181,84 @@ Example: Order 1001 contains Laptop (ProductID 501) and two Mouse units (Product
 
 #### Exact next step
 Continue with the retail table design and composite keys for order lines, then introduce other constraints (UNIQUE, NOT NULL, CHECK and DEFAULT) before creating the database tables.
+
+
+### Session 2 — 15 December 2026: Designing Orders and OrderDetails
+
+#### Separate order header from order lines
+- `sales.Orders` represents the overall order: OrderID, CustomerID and OrderDate. Each row represents one order.
+- `sales.OrderDetails` represents the product lines within an order: OrderID, OrderLineID, ProductID, Quantity and UnitPrice. An order can therefore have multiple OrderDetails rows.
+
+Example data:
+
+**Orders**
+
+| OrderID | CustomerID | OrderDate |
+|---:|---:|---|
+| 1001 | 101 | 2026-12-10 |
+| 1002 | 102 | 2026-12-11 |
+
+**OrderDetails**
+
+| OrderID | OrderLineID | ProductID | Quantity | UnitPrice |
+|---:|---:|---:|---:|---:|
+| 1001 | 1 | 501 | 1 | 65000.00 |
+| 1001 | 2 | 502 | 2 | 500.00 |
+| 1002 | 1 | 501 | 1 | 64000.00 |
+
+#### Composite primary key
+OrderID alone cannot uniquely identify a row in OrderDetails because one order can contain multiple lines. The pair `(OrderID, OrderLineID)` uniquely identifies each line and is a composite primary key.
+
+- (1001, 1) = first line of order 1001
+- (1001, 2) = second line of order 1001
+- (1002, 1) = first line of order 1002
+
+#### SQL Server implementation
+
+Assuming `sales.Customers` and `inventory.Products` already exist:
+
+```sql
+CREATE TABLE sales.Orders
+(
+    OrderID INT PRIMARY KEY,
+    CustomerID INT NOT NULL,
+    OrderDate DATE NOT NULL,
+    CONSTRAINT FK_Orders_Customers
+        FOREIGN KEY (CustomerID)
+        REFERENCES sales.Customers(CustomerID)
+);
+
+CREATE TABLE sales.OrderDetails
+(
+    OrderID INT NOT NULL,
+    OrderLineID INT NOT NULL,
+    ProductID INT NOT NULL,
+    Quantity INT NOT NULL,
+    UnitPrice DECIMAL(12,2) NOT NULL,
+    CONSTRAINT PK_OrderDetails
+        PRIMARY KEY (OrderID, OrderLineID),
+    CONSTRAINT FK_OrderDetails_Orders
+        FOREIGN KEY (OrderID)
+        REFERENCES sales.Orders(OrderID),
+    CONSTRAINT FK_OrderDetails_Products
+        FOREIGN KEY (ProductID)
+        REFERENCES inventory.Products(ProductID),
+    CONSTRAINT CK_OrderDetails_Quantity
+        CHECK (Quantity > 0),
+    CONSTRAINT CK_OrderDetails_UnitPrice
+        CHECK (UnitPrice >= 0)
+);
+```
+
+#### Why retain UnitPrice on the order line?
+The Products table may hold the current selling price, but that price can change over time. OrderDetails.UnitPrice preserves the price charged at the time of the transaction, so historical orders remain accurate.
+
+#### Concepts introduced
+- Order header versus order lines.
+- Composite primary keys.
+- Multiple foreign keys on one table.
+- CHECK constraints for business rules.
+- Historical transaction values versus current product attributes.
+
+#### Exact next step
+Study the remaining common constraints—UNIQUE, DEFAULT and NOT NULL—in more detail, then design and create the foundational retail tables in a safe local SQL Server environment after checking RAM and free C: drive space.
