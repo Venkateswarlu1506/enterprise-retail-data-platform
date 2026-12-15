@@ -778,3 +778,18 @@ ORDER BY p.OrderID;
 - The corrected section has been committed to `sql/sql-server/01_source_data_quality_checks.sql`.
 - The learner has not yet run this corrected version; its output remains to be verified in SSMS.
 - **Exact next action:** execute only section 2b from the updated script and share its five-column result. Then proceed to the extraction-ready source query.
+
+
+### Pending-payment diagnostic verified — 15 December 2026
+
+- Learner executed the corrected section 2b query in SSMS and shared the result:
+  
+| OrderID | OrderLineTotal | CompletedPaymentTotal | PendingPaymentTotal | OtherStatusPaymentTotal |
+|---:|---:|---:|---:|---:|
+| 1004 | 13,000.00 | 0.00 | 13,000.00 | 0.00 |
+
+- This confirms that Order 1004's 13,000.00 order-line total is represented by a payment currently in Pending status; there is no completed payment amount or other-status amount for this order in the result.
+- The corrected query's independent pre-aggregation produces the expected order-level totals without the join fan-out risk.
+- Four earlier source-quality checks returned no rows; the payment reconciliation exception is explained by the pending payment lifecycle state.
+- Learning outcome: distinguish completed cash/payment reconciliation from pending operational obligations, and aggregate each dataset to the intended grain before joining.
+- **Exact next action:** build an extraction-ready SQL source query for the retail orders dataset, defining its row grain, selected columns and joins before using it in a downstream ingestion process.
