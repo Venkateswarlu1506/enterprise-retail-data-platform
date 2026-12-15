@@ -718,3 +718,63 @@ VALUES
 - Key data-engineering lesson: a technical exception must be interpreted using business status and payment lifecycle rules; a flagged row is a review candidate, not automatically a defect.
 - Extended the SQL artifact with a separate pending-payment diagnostic that reports order totals split by Completed, Pending and other payment statuses.
 - **Next action:** run the new section `2b` of `01_source_data_quality_checks.sql` and confirm it reports Order 1004 with 13,000.00 pending. Then we will move to a practical extraction-ready source query.
+
+
+### Project validation refinement — 15 December 2026
+
+#### Avoiding duplicated totals in multi-table joins
+
+While refining section 2b of the source data-quality script, we identified a general aggregation risk: joining order lines directly to payment records can multiply rows. For example, an order with three order lines and two payment records can produce six joined rows. Summing line amounts and payment amounts after that join would overstate both totals.
+
+The safer pattern is to aggregate each one-to-many child table to the required grain first, then join those aggregates:
+
+- Aggregate `sales.OrderDetails` to one row per `OrderID`.
+- Aggregate `finance.Payments` to one row per `OrderID`, splitting amounts by payment status.
+- Join the two order-level result sets only after each has one row per order.
+
+This is a grain-alignment principle used frequently in data engineering and analytics: before joining and aggregating, establish what one row represents in each input.
+
+#### Corrected SQL pattern
+
+```sql
+WITH OrderTotals AS
+(
+    SELECT
+        OrderID,
+        SUM(Quantity * UnitPrice) AS OrderLineTotal
+    FROM sales.OrderDetails
+    GROUP BY OrderID
+),
+PaymentStatusTotals AS
+(
+    SELECT
+        OrderID,
+        SUM(CASE WHEN PaymentStatus = 'Completed' THEN Amount ELSE 0 END)
+            AS CompletedPaymentTotal,
+        SUM(CASE WHEN PaymentStatus = 'Pending' THEN Amount ELSE 0 END)
+            AS PendingPaymentTotal,
+        SUM(CASE WHEN PaymentStatus NOT IN ('Completed', 'Pending')
+                  OR PaymentStatus IS NULL THEN Amount ELSE 0 END)
+            AS OtherStatusPaymentTotal
+    FROM finance.Payments
+    GROUP BY OrderID
+)
+SELECT
+    p.OrderID,
+    COALESCE(o.OrderLineTotal, 0) AS OrderLineTotal,
+    p.CompletedPaymentTotal,
+    p.PendingPaymentTotal,
+    p.OtherStatusPaymentTotal
+FROM PaymentStatusTotals AS p
+LEFT JOIN OrderTotals AS o
+    ON o.OrderID = p.OrderID
+WHERE p.PendingPaymentTotal > 0
+ORDER BY p.OrderID;
+```
+
+- `GROUP BY OrderID` establishes one row per order in each CTE.
+- `SUM(CASE WHEN ... THEN Amount ELSE 0 END)` conditionally totals payment amounts by lifecycle status.
+- The final join combines order-grain aggregates without multiplying detail rows.
+- The corrected section has been committed to `sql/sql-server/01_source_data_quality_checks.sql`.
+- The learner has not yet run this corrected version; its output remains to be verified in SSMS.
+- **Exact next action:** execute only section 2b from the updated script and share its five-column result. Then proceed to the extraction-ready source query.
