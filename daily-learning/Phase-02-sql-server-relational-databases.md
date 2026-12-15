@@ -336,3 +336,7 @@ Constraints are enforced by the database, not merely by one application. They th
 
 #### Exact next step
 Review the foundational table design and prepare to create the retail database locally. Before installing SQL Server, obtain the machine's RAM and free C: drive space using the PowerShell checks already provided. No installation should begin until those requirements are checked.
+
+
+#### Learner response and clarification — nullable unique email
+The learner initially chose NOT NULL plus UNIQUE, reasoning that email is normally mandatory in web registration and should be unique. This is correct when the business requirement makes email mandatory. The scenario in this exercise explicitly allowed registration without an email, so the appropriate design is a nullable Email column with a UNIQUE constraint (for example, `Email VARCHAR(150) NULL UNIQUE`). Clarified that INT is a data type, whereas UNIQUE is a constraint; email should use a text type such as VARCHAR. If the business rule changes to require email, use NOT NULL plus UNIQUE. SQL Server allows multiple NULL values in a single-column UNIQUE constraint only in the sense that a unique index treats NULL as a value; in SQL Server, a UNIQUE constraint permits only one NULL. If multiple customers may omit email, use a filtered unique index instead, for example `CREATE UNIQUE INDEX UX_Customers_Email ON sales.Customers(Email) WHERE Email IS NOT NULL;`.
