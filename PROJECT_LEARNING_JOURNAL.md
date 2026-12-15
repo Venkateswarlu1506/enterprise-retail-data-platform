@@ -598,3 +598,12 @@ Learner reasoned that email should be mandatory and unique; this is valid if the
 - Keep the SQL syntax register focused on useful, runnable project syntax. Skip the proposed index-metadata deep dive for now.
 - Next Phase 2 task: design and create `inventory.Products` using only the essential columns, data types, key and constraints for the retail platform.
 - Phase 2 remains in progress.
+
+
+### Learning progress — 15 December 2026 (inventory.Products created)
+
+- Learner confirmed successful creation of `RetailDB.inventory.Products`.
+- Includes product identifier, name, category, price and active flag; primary key, non-negative price check and default active status are defined.
+- Next Phase 2 task: design the `sales.Orders` header table and its relationship to `sales.Customers`.
+- Phase 2 remains in progress; work remains local with no cloud resources or billable services.
+- GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, “Products table created”.
