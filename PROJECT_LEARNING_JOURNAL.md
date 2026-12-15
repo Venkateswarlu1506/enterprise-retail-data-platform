@@ -510,3 +510,13 @@ The learner correctly recognised that one order may have multiple product lines,
 
 #### Learner response — nullable unique email (Phase 2)
 Learner reasoned that email should be mandatory and unique; this is valid if the business requires email during registration. The exercise instead allowed customers to omit email, so clarified nullable email with uniqueness for supplied values. Also corrected the data type/constraint distinction (VARCHAR versus UNIQUE). Important SQL Server nuance recorded in the phase notes: a UNIQUE constraint on a nullable single column permits only one NULL; use a filtered unique index WHERE Email IS NOT NULL if multiple customers may omit email.
+
+
+### Local SQL Server readiness check — 15 December 2026
+
+- User-reported system memory: 7.8 GB RAM.
+- User-reported free system-drive space: 156.9 GB on C:.
+- Assessment against Microsoft's SQL Server 2025 published requirements: the reported RAM exceeds the 4 GB recommendation for non-Express editions, and available disk space comfortably exceeds the 6 GB installer minimum. Actual performance will still be constrained by Windows and other running applications sharing approximately 8 GB RAM.
+- Proposed local learning setup: SQL Server Developer Edition (development/learning only) with Database Engine initially, plus SSMS separately. Confirm the correct Developer edition/Windows support on the installer before choosing.
+- No software has been installed; no paid or cloud resources have been provisioned.
+- Next action: guide the learner through obtaining the local installer, one step at a time, only after they say they are ready.
