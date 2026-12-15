@@ -110,3 +110,24 @@ INNER JOIN LatestDeliveryEvent AS d
    AND d.rn = 1
 WHERE o.OrderStatus <> d.EventStatus
 ORDER BY o.OrderID;
+
+-- 2b. Orders with pending payments: distinguish outstanding amounts from
+-- completed-payment reconciliation differences.
+SELECT
+    o.OrderID,
+    SUM(od.Quantity * od.UnitPrice) AS OrderLineTotal,
+    SUM(CASE WHEN p.PaymentStatus = 'Completed' THEN p.Amount ELSE 0 END)
+        AS CompletedPaymentTotal,
+    SUM(CASE WHEN p.PaymentStatus = 'Pending' THEN p.Amount ELSE 0 END)
+        AS PendingPaymentTotal,
+    SUM(CASE WHEN p.PaymentStatus NOT IN ('Completed', 'Pending')
+              OR p.PaymentStatus IS NULL THEN p.Amount ELSE 0 END)
+        AS OtherStatusPaymentTotal
+FROM sales.Orders AS o
+INNER JOIN sales.OrderDetails AS od
+    ON od.OrderID = o.OrderID
+INNER JOIN finance.Payments AS p
+    ON p.OrderID = o.OrderID
+GROUP BY o.OrderID
+HAVING SUM(CASE WHEN p.PaymentStatus = 'Pending' THEN p.Amount ELSE 0 END) > 0
+ORDER BY o.OrderID;
