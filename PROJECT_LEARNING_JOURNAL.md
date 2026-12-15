@@ -635,3 +635,13 @@ Learner reasoned that email should be mandatory and unique; this is valid if the
 - Created `sql/sql-server/01_source_data_quality_checks.sql` in the new project repository. The read-only script checks orders without order lines, differences between order-line totals and completed payment totals, stock at/below reorder levels, customers without orders, and differences between order header status and latest delivery-event status.
 - These checks surface review conditions; a difference is not automatically a defect until business rules for partial payments, refunds, shipping/tax and status mapping are established.
 - Exact next action: execute the script against local RetailDB, review its result sets, and use the findings to shape the next project task.
+
+### Project validation review — 15 December 2026
+
+- Learner ran the initial read-only SQL source-quality script against `RetailDB`.
+- Four checks returned empty result sets: orders without order lines, stock at/below reorder level, customers without orders, and order header/latest delivery status differences.
+- Payment reconciliation flagged Order 1004 because the order-line total was 13,000.00 while completed payments totalled 0.00.
+- Follow-up confirmed PaymentID 5004 is Pending for exactly 13,000.00. The difference is therefore explained by the payment lifecycle status; it is not a confirmed amount mismatch.
+- Updated `sql/sql-server/01_source_data_quality_checks.sql` with a separate diagnostic that splits payment amounts into Completed, Pending and other statuses, making the business interpretation explicit.
+- Learning: data-quality checks surface conditions for investigation; business context determines whether a condition is an error, an expected state or an operational exception.
+- Exact next action: run section 2b of the updated SQL script and verify the pending-payment breakdown for Order 1004; then build an extraction-ready source query.
