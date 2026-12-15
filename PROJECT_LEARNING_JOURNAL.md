@@ -557,3 +557,10 @@ Learner reasoned that email should be mandatory and unique; this is valid if the
 - No cloud resources or billable services were used.
 - Next step: create the `sales`, `inventory` and `finance` schemas inside RetailDB, verify them in SSMS, and only then proceed to table creation.
 - GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, “RetailDB creation confirmed and schema setup”.
+
+
+### Learning progress — 15 December 2026 (RetailDB schemas created)
+
+- Learner confirmed successful creation of all three RetailDB schemas: `sales`, `inventory` and `finance`.
+- Next practical object: create and verify `sales.Customers`, then continue in dependency order.
+- GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, “RetailDB schemas created”.
