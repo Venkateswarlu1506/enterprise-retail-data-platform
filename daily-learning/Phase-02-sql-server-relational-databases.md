@@ -340,3 +340,14 @@ Review the foundational table design and prepare to create the retail database l
 
 #### Learner response and clarification — nullable unique email
 The learner initially chose NOT NULL plus UNIQUE, reasoning that email is normally mandatory in web registration and should be unique. This is correct when the business requirement makes email mandatory. The scenario in this exercise explicitly allowed registration without an email, so the appropriate design is a nullable Email column with a UNIQUE constraint (for example, `Email VARCHAR(150) NULL UNIQUE`). Clarified that INT is a data type, whereas UNIQUE is a constraint; email should use a text type such as VARCHAR. If the business rule changes to require email, use NOT NULL plus UNIQUE. SQL Server allows multiple NULL values in a single-column UNIQUE constraint only in the sense that a unique index treats NULL as a value; in SQL Server, a UNIQUE constraint permits only one NULL. If multiple customers may omit email, use a filtered unique index instead, for example `CREATE UNIQUE INDEX UX_Customers_Email ON sales.Customers(Email) WHERE Email IS NOT NULL;`.
+
+
+### Local SQL Server setup and connection verification — 15 December 2026
+
+- Checked the local machine before installation: 7.8 GB RAM and 156.9 GB free on C:.
+- Installed SQL Server 2025 Standard Developer Edition (64-bit), version 17.0.1000.7, with Database Engine Services only. Used the default instance (MSSQLSERVER), Windows Authentication and the default virtual service account. Azure Extension and FILESTREAM were not enabled.
+- Installed SQL Server Management Studio 22 separately, using the core SSMS components only; optional workloads were not required for the initial learning setup.
+- Connected successfully from SSMS to the local server using Windows Authentication. SSMS displayed the local machine/server name as VENKY1506.
+- Verified the connection with `@@SERVERNAME`, `@@VERSION` and `SERVERPROPERTY`. The returned server name was `Venky1506`; Edition was `Standard Developer Edition (64-bit)`; ProductVersion was `17.0.1000.7`.
+- Developer Edition is for development, testing and learning, not production. No Azure or other cloud resources were created and no cloud charges were incurred.
+- **Next practical step:** create the local `RetailDB` database, then create the `sales`, `inventory` and `finance` schemas.
