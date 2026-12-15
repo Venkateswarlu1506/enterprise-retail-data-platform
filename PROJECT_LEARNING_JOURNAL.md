@@ -580,3 +580,12 @@ Learner reasoned that email should be mandatory and unique; this is valid if the
 - Clarified that the `Owner = dbo` field in the final `sp_help` result is not the schema name; the earlier concern about accidental creation under dbo was incorrect. No repair or table recreation was needed.
 - GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, “Verifying the Customers schema”.
 - Exact next action: explain and create the filtered unique index for non-NULL customer email values.
+
+
+### Learning progress — 15 December 2026 (filtered unique email index created)
+
+- Explained indexes, unique indexes and filtered unique indexes before the learner ran the SQL.
+- Learner created `UX_Customers_Email` on `sales.Customers(Email)` with `WHERE Email IS NOT NULL` and confirmed it in the SSMS UI.
+- This enforces uniqueness for supplied email addresses while allowing multiple NULL email values.
+- Phase 2 remains in progress. Next: learn SQL Server index metadata and verify the index definition, then design the Products table.
+- GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, “Filtered unique email index created”.
