@@ -266,3 +266,73 @@ Study the remaining common constraints—UNIQUE, DEFAULT and NOT NULL—in more 
 
 #### Learner response and clarification — composite primary key
 The learner correctly identified that one OrderID can have multiple product lines, so OrderID alone is not unique in OrderDetails. Clarification: ProductID identifies the product on a line, while OrderLineID identifies the particular line within an order. ProductID itself may repeat within the same order (for example, if the same product is split across separate lines for different discounts or fulfilment). Therefore, (OrderID, OrderLineID) supports this flexible design. (OrderID, ProductID) would be a valid alternative only if the business rule guarantees at most one line per product per order.
+
+
+### Session 3 — 15 December 2026: SQL Server constraints
+
+Constraints are database-enforced rules that protect data quality and enforce business requirements.
+
+#### NOT NULL
+Requires a value in a column. Example: CustomerName is mandatory in the chosen retail design, while City may be unknown and nullable.
+
+```sql
+CREATE TABLE sales.Customers
+(
+    CustomerID INT NOT NULL,
+    CustomerName VARCHAR(100) NOT NULL,
+    City VARCHAR(50)
+);
+```
+
+#### UNIQUE
+Prevents duplicate values for a column or combination of columns. Example: a customer email address may be constrained to be unique.
+
+```sql
+CREATE TABLE sales.Customers
+(
+    CustomerID INT PRIMARY KEY,
+    CustomerName VARCHAR(100) NOT NULL,
+    Email VARCHAR(150) UNIQUE
+);
+```
+
+A table has one primary key constraint (which may consist of multiple columns), but can have multiple UNIQUE constraints. A primary key must be unique and non-NULL. A UNIQUE constraint is not the same as a primary key; SQL Server's handling of NULLs in unique constraints differs from the primary-key rule.
+
+#### DEFAULT
+Supplies a value when an INSERT omits the column or explicitly requests DEFAULT.
+
+```sql
+CREATE TABLE sales.Orders
+(
+    OrderID INT PRIMARY KEY,
+    CustomerID INT NOT NULL,
+    OrderDate DATE NOT NULL DEFAULT (GETDATE())
+);
+```
+
+GETDATE() returns the current date and time; when used as the default for a DATE column, only the date is stored. A DEFAULT does not replace an explicitly supplied NULL.
+
+#### CHECK
+Requires a value to satisfy a condition.
+
+```sql
+CONSTRAINT CK_OrderDetails_Quantity CHECK (Quantity > 0)
+```
+
+This rejects zero or negative quantities. A related business rule is `CHECK (UnitPrice >= 0)` for order-line prices.
+
+#### Constraint comparison
+
+| Constraint | Purpose | Retail example |
+|---|---|---|
+| NOT NULL | Value is mandatory | Customer name |
+| UNIQUE | Prevents duplicates | Customer email |
+| DEFAULT | Supplies omitted value | Order date |
+| CHECK | Enforces a condition | Quantity greater than zero |
+| PRIMARY KEY | Uniquely identifies a row | CustomerID |
+| FOREIGN KEY | Enforces a valid relationship | Orders.CustomerID |
+
+Constraints are enforced by the database, not merely by one application. They therefore protect data when different applications or users write to the same database.
+
+#### Exact next step
+Review the foundational table design and prepare to create the retail database locally. Before installing SQL Server, obtain the machine's RAM and free C: drive space using the PowerShell checks already provided. No installation should begin until those requirements are checked.
