@@ -492,3 +492,7 @@ The README and curriculum already contained high-level architecture flow diagram
 - Added an illustrative SQL Server implementation to the Phase 2 learning record.
 - GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, Session 2.
 - Exact next action: learn UNIQUE, DEFAULT and NOT NULL constraints, then prepare to create foundational tables after checking local machine RAM and free C: drive space.
+
+
+#### Learner response — composite key (Phase 2)
+The learner correctly recognised that one order may have multiple product lines, making OrderID alone insufficient as the OrderDetails primary key. Clarified the distinction between ProductID (the product) and OrderLineID (the line), and explained when (OrderID, ProductID) could be used instead. The flexible project design retains (OrderID, OrderLineID).
