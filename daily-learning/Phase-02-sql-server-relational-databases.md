@@ -503,3 +503,32 @@ For a quick inventory, use `sys.databases` to find databases and `sys.objects` (
 #### Exact next step
 
 Return to the planned RetailDB setup only after confirming whether the database-creation script has been run successfully. Then create the project schemas and tables one step at a time.
+
+
+### Session — 15 December 2026: RetailDB creation confirmed and schema setup
+
+- Learner confirmed that the local SQL Server database `RetailDB` was created successfully.
+- Next implementation step is to create the logical schemas `sales`, `inventory` and `finance` inside `RetailDB`.
+- Schema responsibilities: `sales` for Customers, Orders and OrderDetails; `inventory` for Products and Stock; `finance` for Payments.
+- The schema-creation script is the next guided action; table creation will follow only after the schemas are confirmed.
+
+#### Next action — create the three schemas
+
+Run this script while connected to the `RetailDB` database in SSMS:
+
+```sql
+USE RetailDB;
+GO
+
+CREATE SCHEMA sales;
+GO
+
+CREATE SCHEMA inventory;
+GO
+
+CREATE SCHEMA finance;
+GO
+```
+
+After execution, expand RetailDB > Security > Schemas in Object Explorer and refresh. Confirm that all three schema names appear. Do not create the tables yet; we will do that in dependency order.
+
