@@ -572,3 +572,11 @@ Learner reasoned that email should be mandatory and unique; this is valid if the
 - Initial design: `CustomerID` primary key, `CustomerName` NOT NULL, and nullable `Email` and `City`.
 - Exact next action: inspect the table columns and primary-key constraint, then add and verify the filtered unique index on non-NULL Email values.
 - Phase 2 remains in progress; no cloud resources or billable services were used.
+
+
+### Learning clarification — 15 December 2026 (Phase 2: Customers schema verified)
+
+- Learner's exact CREATE TABLE statement used `sales.Customers`, and a query joining `sys.tables` with `sys.schemas` returned `sales | Customers`, confirming the correct schema.
+- Clarified that the `Owner = dbo` field in the final `sp_help` result is not the schema name; the earlier concern about accidental creation under dbo was incorrect. No repair or table recreation was needed.
+- GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, “Verifying the Customers schema”.
+- Exact next action: explain and create the filtered unique index for non-NULL customer email values.
