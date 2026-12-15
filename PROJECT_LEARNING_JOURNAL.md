@@ -539,3 +539,13 @@ Learner reasoned that email should be mandatory and unique; this is valid if the
 - Agreed to maintain a living **SQL syntax register** inside `daily-learning/Phase-02-sql-server-relational-databases.md`. Every new SQL statement, clause, function, data type and reusable pattern will be added with a complete runnable example and a concise explanation as it is taught.
 - Dated session notes will continue to preserve the context, worked examples and learner understanding. The syntax register provides a consolidated reference; it does not replace session notes.
 - Initial entries include database existence checks and creation, IF/ELSE and PRINT, DROP/CREATE safety comparison, GO batch separator, and server-version verification.
+
+
+### Learning session — 15 December 2026 (Phase 2: discovering databases and database objects)
+
+- Introduced SQL Server system catalog views as the built-in metadata interface for inspecting databases and objects.
+- Demonstrated `sys.databases` for instance databases, and `sys.objects`, `sys.tables`, `sys.views` and `sys.schemas` for objects in the current database.
+- Explained object type codes `U` (user table) and `V` (view), schema-qualified names, and the distinction between instance-level and database-level metadata.
+- Added complete runnable examples and a catalog-view reference table to the Phase 2 SQL syntax register.
+- GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, “Finding databases, tables, views and other objects”.
+- Exact next action: confirm whether the local `RetailDB` creation script has been executed; then proceed to schemas and tables.
