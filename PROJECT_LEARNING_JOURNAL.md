@@ -589,3 +589,12 @@ Learner reasoned that email should be mandatory and unique; this is valid if the
 - This enforces uniqueness for supplied email addresses while allowing multiple NULL email values.
 - Phase 2 remains in progress. Next: learn SQL Server index metadata and verify the index definition, then design the Products table.
 - GitHub evidence: `daily-learning/Phase-02-sql-server-relational-databases.md`, “Filtered unique email index created”.
+
+
+### Learning scope adjustment — 15 December 2026
+
+- Learner clarified that the curriculum should teach only what is useful for practical Data Engineering, avoiding excessive SQL Server internals or administration detail.
+- Going forward, teach each concept briefly: what it is, why data engineers use it, and a relevant project example. Prioritize relational modelling, practical SQL, ingestion/transformation, validation and pipeline patterns.
+- Keep the SQL syntax register focused on useful, runnable project syntax. Skip the proposed index-metadata deep dive for now.
+- Next Phase 2 task: design and create `inventory.Products` using only the essential columns, data types, key and constraints for the retail platform.
+- Phase 2 remains in progress.
