@@ -113,21 +113,38 @@ ORDER BY o.OrderID;
 
 -- 2b. Orders with pending payments: distinguish outstanding amounts from
 -- completed-payment reconciliation differences.
+-- Aggregate order lines and payments separately to avoid multiplying values
+-- when an order has multiple lines and multiple payment records.
+WITH OrderTotals AS
+(
+    SELECT
+        OrderID,
+        SUM(Quantity * UnitPrice) AS OrderLineTotal
+    FROM sales.OrderDetails
+    GROUP BY OrderID
+),
+PaymentStatusTotals AS
+(
+    SELECT
+        OrderID,
+        SUM(CASE WHEN PaymentStatus = 'Completed' THEN Amount ELSE 0 END)
+            AS CompletedPaymentTotal,
+        SUM(CASE WHEN PaymentStatus = 'Pending' THEN Amount ELSE 0 END)
+            AS PendingPaymentTotal,
+        SUM(CASE WHEN PaymentStatus NOT IN ('Completed', 'Pending')
+                  OR PaymentStatus IS NULL THEN Amount ELSE 0 END)
+            AS OtherStatusPaymentTotal
+    FROM finance.Payments
+    GROUP BY OrderID
+)
 SELECT
-    o.OrderID,
-    SUM(od.Quantity * od.UnitPrice) AS OrderLineTotal,
-    SUM(CASE WHEN p.PaymentStatus = 'Completed' THEN p.Amount ELSE 0 END)
-        AS CompletedPaymentTotal,
-    SUM(CASE WHEN p.PaymentStatus = 'Pending' THEN p.Amount ELSE 0 END)
-        AS PendingPaymentTotal,
-    SUM(CASE WHEN p.PaymentStatus NOT IN ('Completed', 'Pending')
-              OR p.PaymentStatus IS NULL THEN p.Amount ELSE 0 END)
-        AS OtherStatusPaymentTotal
-FROM sales.Orders AS o
-INNER JOIN sales.OrderDetails AS od
-    ON od.OrderID = o.OrderID
-INNER JOIN finance.Payments AS p
-    ON p.OrderID = o.OrderID
-GROUP BY o.OrderID
-HAVING SUM(CASE WHEN p.PaymentStatus = 'Pending' THEN p.Amount ELSE 0 END) > 0
-ORDER BY o.OrderID;
+    p.OrderID,
+    COALESCE(o.OrderLineTotal, 0) AS OrderLineTotal,
+    p.CompletedPaymentTotal,
+    p.PendingPaymentTotal,
+    p.OtherStatusPaymentTotal
+FROM PaymentStatusTotals AS p
+LEFT JOIN OrderTotals AS o
+    ON o.OrderID = p.OrderID
+WHERE p.PendingPaymentTotal > 0
+ORDER BY p.OrderID;
